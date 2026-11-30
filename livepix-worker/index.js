@@ -48,6 +48,17 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     const url = new URL(request.url);
 
+    if (url.pathname === "/api/config-check" && request.method === "GET") {
+      return json({
+        ok: true,
+        hasClientId: Boolean(env?.LIVEPIX_CLIENT_ID),
+        hasClientSecret: Boolean(env?.LIVEPIX_CLIENT_SECRET),
+        hasEventsBinding: Boolean(env?.EVENTS),
+        eventsHasGet: typeof env?.EVENTS?.get === "function",
+        eventsHasPut: typeof env?.EVENTS?.put === "function"
+      });
+    }
+
     if (!env.LIVEPIX_CLIENT_ID || !env.LIVEPIX_CLIENT_SECRET || !env.EVENTS) {
       return json({ ok: false, error: "Configuração incompleta: secrets e binding EVENTS são obrigatórios." }, 503);
     }
