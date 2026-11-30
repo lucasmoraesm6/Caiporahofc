@@ -24,7 +24,10 @@ async function accessToken(env) {
     body
   });
   const result = await response.json().catch(() => ({}));
-  if (!response.ok || !result.access_token) throw new Error("LivePix OAuth falhou: HTTP " + response.status);
+  if (!response.ok || !result.access_token) {
+    const detail = JSON.stringify(result).slice(0, 500);
+    throw new Error("ETAPA=oauth; HTTP " + response.status + "; resposta=" + detail);
+  }
   await env.EVENTS.put("oauth:token", JSON.stringify({
     access_token: result.access_token,
     expires_at: Date.now() + Math.max(60, Number(result.expires_in || 3600)) * 1000
@@ -39,7 +42,11 @@ async function livepix(path, token, init = {}) {
   });
   if (response.status === 204) return {};
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error("LivePix API HTTP " + response.status);
+  if (!response.ok) {
+    const detail = JSON.stringify(data).slice(0, 500);
+    const retryAfter = response.headers.get("Retry-After");
+    throw new Error("ETAPA=" + path + "; HTTP " + response.status + "; Retry-After=" + (retryAfter || "não informado") + "; resposta=" + detail);
+  }
   return data;
 }
 
@@ -67,13 +74,21 @@ export default {
       try {
         const token = await accessToken(env);
         const account = await livepix("/v2/account", token);
-        const webhookUrl = new URL("/webhook/livepix", url.origin).toString();
+        return json({ ok: true, connected: true, stage: "account", account: account.data || null,
+          note: "OAuth e consulta da conta funcionaram. Webhook será verificado separadamente." });
+      } catch (error) {
+        return json({ ok: false, error: error.message }, 502);
+      }
+    }
+
+    if (url.pathname === "/api/webhook-check" && request.method === "GET") {
+      try {
+        const token = await accessToken(env);
         const existing = await livepix("/v2/webhooks?limit=100", token);
+        const webhookUrl = new URL("/webhook/livepix", url.origin).toString();
         const hooks = Array.isArray(existing.data) ? existing.data : [];
-        if (!hooks.some(h => h.url === webhookUrl)) {
-          await livepix("/v2/webhooks", token, { method: "POST", body: JSON.stringify({ url: webhookUrl }) });
-        }
-        return json({ ok: true, connected: true, account: account.data || null, webhook: webhookUrl });
+        return json({ ok: true, stage: "webhooks-read", registered: hooks.some(h => h.url === webhookUrl),
+          webhook: webhookUrl, total: hooks.length });
       } catch (error) {
         return json({ ok: false, error: error.message }, 502);
       }
