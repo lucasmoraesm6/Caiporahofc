@@ -150,6 +150,45 @@ radial-gradient(ellipse 28% 1px at 50% 87%,#c4b5fd44,transparent 75%);opacity:.7
 @keyframes qr-burst{0%,45%,100%{opacity:0;transform:scale(.2)}48%{opacity:1;transform:scale(1);box-shadow:0 0 0 8px #c4b5fd33,0 0 0 18px #c4b5fd15,0 0 22px 8px #a78bfa}68%{opacity:0;transform:scale(.1)}}
 @keyframes qr-spark{0%,100%{opacity:0;transform:translateY(12px) scale(.4)}45%{opacity:.9}70%{opacity:0;transform:translateY(-25px) scale(1.4)}}
 @media(prefers-reduced-motion:reduce){.qr-fx *{animation:none!important}}
+
+/* MOLDURAS QR: 16 IDENTIDADES VISUAIS DISTINTAS */
+.qr-card{isolation:isolate}
+.qr-card:before,.qr-card:after{content:"";position:absolute;pointer-events:none;z-index:0}
+.qr-card:before{inset:3px;border:1px solid var(--qr-accent);border-radius:inherit;opacity:.72}
+.qr-card:after{top:5px;right:9px;width:28%;height:3px;border-radius:9px;background:var(--qr-accent);box-shadow:0 0 12px var(--qr-accent);opacity:.9}
+.qr-card.qr-classico{--qr-accent:#a78bfa;background:linear-gradient(145deg,#211536,#0b0912 58%,#191326)!important;border:2px solid #a78bfa!important;box-shadow:0 12px 38px #000b,0 0 22px #8b5cf655!important}
+.qr-card.qr-neon{--qr-accent:#e879f9;background:repeating-linear-gradient(135deg,#10091b 0 8px,#1c0b2b 8px 10px)!important;border:2px solid #e879f9!important;box-shadow:0 0 9px #e879f9,0 0 28px #a855f7,0 0 65px #7c3aed88!important;animation:qr-neon-pulse 2.2s ease-in-out infinite alternate}
+.qr-card.qr-neon:before{inset:5px;border:1px solid #f5d0fe;box-shadow:inset 0 0 15px #c084fc66,0 0 14px #c084fc66}
+.qr-card.qr-prata{--qr-accent:#e2e8f0;background:linear-gradient(135deg,#f8fafc 0%,#687080 9%,#17191f 22%,#343844 72%,#aeb7c5 100%)!important;border:3px ridge #d1d5db!important;box-shadow:0 14px 40px #000c,inset 0 0 18px #fff5!important}
+.qr-card.qr-glass{--qr-accent:#e9d5ff;background:linear-gradient(135deg,#ffffff38,#b8a6df18 40%,#171326eF)!important;border:1px solid #ffffff99!important;backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #fff9,0 18px 55px #0009!important}
+.qr-card.qr-esports{--qr-accent:#a78bfa;border:0!important;border-radius:3px!important;background:linear-gradient(120deg,#090711,#21143b 52%,#090711)!important;box-shadow:inset 0 0 0 3px #8b5cf6,inset 0 0 0 7px #17102b,0 0 24px #7c3aed55!important}
+.qr-card.qr-esports:before{inset:0;border:0;border-top:5px solid #c4b5fd;border-bottom:5px solid #6d28d9;clip-path:polygon(0 0,38% 0,43% 5%,57% 5%,62% 0,100% 0,100% 100%,62% 100%,57% 95%,43% 95%,38% 100%,0 100%)}
+.qr-card.qr-minimal{--qr-accent:#d1d5db;background:#09090d!important;border:1px solid #77718b!important;box-shadow:0 5px 18px #0008!important}
+.qr-card.qr-minimal:before{inset:6px;border:1px solid #ffffff22}
+.qr-card.qr-cyber{--qr-accent:#22d3ee;background:repeating-linear-gradient(0deg,#07131b 0 9px,#0a1c27 10px 11px)!important;border:2px solid #22d3ee!important;border-radius:2px!important;box-shadow:0 0 22px #22d3ee55,inset 0 0 22px #0891b233!important}
+.qr-card.qr-cyber:before{inset:4px;border:1px dashed #67e8f9}
+.qr-card.qr-pulse{--qr-accent:#d8b4fe;background:radial-gradient(ellipse at center,#382052,#160d24 65%,#090811)!important;border:2px solid #d8b4fe!important;border-radius:24px!important;box-shadow:0 0 0 5px #d8b4fe18,0 0 32px #c084fc88!important;animation:qr-pulse-ring 2.8s ease-out infinite}
+.qr-card.qr-royal{--qr-accent:#f5d0fe;background:linear-gradient(135deg,#2b1742,#100b1c 45%,#38234d)!important;border:4px double #c4b5fd!important;border-radius:17px!important;box-shadow:inset 0 0 0 3px #f5d0fe22,0 12px 38px #000b,0 0 25px #c4b5fd55!important}
+.qr-card.qr-holo{--qr-accent:#bae6fd;background:linear-gradient(115deg,#14243b,#38234c,#123b43,#302044)!important;border:2px solid transparent!important;background-clip:padding-box!important;box-shadow:0 0 0 2px #a5b4fc,0 0 25px #67e8f955!important}
+.qr-card.qr-holo:before{inset:2px;border:2px solid transparent;border-image:linear-gradient(120deg,#67e8f9,#f0abfc,#fef08a,#67e8f9) 1;opacity:1}
+.qr-card.qr-matrix{--qr-accent:#4ade80;background:repeating-linear-gradient(90deg,#03130d 0 7px,#082016 8px 9px)!important;border:2px solid #34d399!important;border-radius:3px!important;box-shadow:0 0 22px #10b98155,inset 0 0 24px #064e3b!important}
+.qr-card.qr-matrix:after{content:"0101 0010";width:auto;height:auto;top:7px;right:10px;background:none;color:#86efac;font:700 7px monospace;letter-spacing:2px;box-shadow:none}
+.qr-card.qr-orbit{--qr-accent:#c4b5fd;background:radial-gradient(circle at 50% 50%,#24203b,#0d0b18 70%)!important;border:2px solid #8b5cf6!important;border-radius:28px!important;box-shadow:0 0 0 5px #8b5cf622,0 0 30px #8b5cf666!important}
+.qr-card.qr-orbit:before{inset:-5px;border:1px dashed #c4b5fd;border-radius:35px;animation:qr-orbit-spin 18s linear infinite}
+.qr-card.qr-diamond{--qr-accent:#e5e7eb;background:linear-gradient(145deg,#25252e,#111118 45%,#34343e)!important;border:3px double #d1d5db!important;border-radius:8px!important;box-shadow:inset 0 0 0 3px #ffffff12,0 14px 36px #000b!important}
+.qr-card.qr-diamond:before{inset:4px;border:1px solid #e5e7eb66;clip-path:polygon(0 0,12% 0,0 12%,0 0,100% 0,88% 0,100% 12%,100% 0,100% 100%,88% 100%,100% 88%,100% 100%,0 100%,12% 100%,0 88%)}
+.qr-card.qr-shadow{--qr-accent:#8b5cf6;background:linear-gradient(160deg,#08070d,#100b1b 60%,#050408)!important;border:1px solid #4c1d95!important;box-shadow:0 18px 45px #000,0 0 0 1px #2e1060,0 0 30px #4c1d9577!important}
+.qr-card.qr-shadow:before{inset:0;border:0;border-left:5px solid #6d28d9;border-right:5px solid #2e1060;opacity:.8}
+.qr-card.qr-aurora{--qr-accent:#a5b4fc;background:linear-gradient(125deg,#14213d,#27204a 35%,#16404a 70%,#321b43)!important;border:2px solid #818cf8!important;box-shadow:0 0 26px #818cf855,inset 0 0 22px #c4b5fd22!important;animation:qr-aurora 7s ease-in-out infinite alternate}
+.qr-card.qr-aurora:before{inset:3px;border:1px solid #a5f3fc88}
+.qr-card.qr-plasma{--qr-accent:#f0abfc;background:radial-gradient(ellipse at 15% 15%,#581c87,#190b20 55%,#3b123f)!important;border:2px solid #d946ef!important;border-radius:16px!important;box-shadow:0 0 12px #d946ef,0 0 38px #a21caf88,inset 0 0 22px #f0abfc22!important}
+.qr-card.qr-plasma:before{inset:5px;border:1px solid #f0abfc;box-shadow:0 0 14px #d946ef,inset 0 0 14px #d946ef44}
+@keyframes qr-neon-pulse{to{box-shadow:0 0 16px #f0abfc,0 0 42px #a855f7,0 0 75px #7c3aedaa}}
+@keyframes qr-pulse-ring{0%,100%{box-shadow:0 0 0 3px #d8b4fe12,0 0 20px #c084fc55}50%{box-shadow:0 0 0 7px #d8b4fe25,0 0 38px #c084fcaa}}
+@keyframes qr-orbit-spin{to{transform:rotate(360deg)}}
+@keyframes qr-aurora{from{filter:hue-rotate(-12deg) brightness(.95)}to{filter:hue-rotate(18deg) brightness(1.12)}}
+@media(prefers-reduced-motion:reduce){.qr-card,.qr-card:before{animation:none!important}}
+
 </style></head><body>
 <div class="shell">
 <section class="hero"><div class="eyebrow">STREAM GRAPHICS WORKSHOP</div><h1>CAIPORAH OVERLAYS</h1><p class="muted"><span id="heroN"></span> overlays prontos, com editor individual, prévia ao vivo, animações e links independentes.</p></section>
@@ -335,6 +374,7 @@ function runLivePixOverlay(){
  const scale=kind==='livepix-qr'?1:Math.max(10,Math.min(200,Number(p('escala','100'))))/100;
  const opacity=kind==='livepix-qr'?1:Math.max(0,Math.min(100,Number(p('opacidade','100'))))/100;
  const card=document.createElement('div');
+ if(kind==='livepix-qr')card.className='qr-card qr-'+design;
  card.style.cssText='position:absolute;left:'+x+'%;top:'+y+'%;width:'+width+'%;height:'+height+'%;transform:scale('+scale+');transform-origin:top left;opacity:'+opacity+';overflow:hidden;pointer-events:none;visibility:hidden;';
  const themes={
  classico:{border:'1px solid #a78bfa',background:'linear-gradient(135deg,#171126,#090811)',shadow:'0 14px 45px #000a',radius:'18px',padding:'10px'},
