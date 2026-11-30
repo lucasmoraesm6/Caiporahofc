@@ -359,14 +359,14 @@ function runLivePixOverlay(){
    const look=qrLooks[design]||qrLooks.classico;
    card.style.cssText+=';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.4vh,16px);padding:clamp(8px,2vw,22px);color:#fff;text-align:center;font-family:Arial,sans-serif;';
    const heading=document.createElement('div');heading.textContent=p('tituloqr',look.label);heading.style.cssText='font-weight:900;letter-spacing:.12em;font-size:clamp(10px,2vw,22px);color:'+look.accent+';text-shadow:0 0 14px '+look.accent+'66;';
-   const qrShell=document.createElement('div');qrShell.style.cssText='width:min(78%,48vh);max-height:72%;aspect-ratio:1;background:#fff;border:7px solid #fff;border-radius:8px;padding:5px;display:grid;place-items:center;box-shadow:0 0 0 2px '+look.accent+',0 8px 28px #0009;';
-   const qrNode=document.createElement('div');qrNode.style.cssText='width:100%;height:100%;display:grid;place-items:center;';qrShell.appendChild(qrNode);
+   const qrShell=document.createElement('div');qrShell.style.cssText='box-sizing:border-box;flex:0 1 58%;width:min(78%,48vh);height:auto;max-width:100%;max-height:58%;min-height:0;aspect-ratio:1;background:#fff;border:7px solid #fff;border-radius:8px;padding:5px;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px '+look.accent+',0 8px 28px #0009;';
+   const qrNode=document.createElement('div');qrNode.style.cssText='box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden;';qrShell.appendChild(qrNode);
    const footer=document.createElement('div');footer.textContent=p('rodapeqr','ESCANEIE E ENVIE SEU PIX');footer.style.cssText='font-size:clamp(8px,1.5vw,15px);font-weight:800;letter-spacing:.1em;color:#f4f2fb;';
    
    card.style.border=look.border;card.style.background=look.bg;card.style.borderRadius=look.radius;
    qrShell.style.boxShadow='0 0 0 2px '+look.accent+',0 8px 28px #0009';
    card.append(heading,qrShell,footer);
-   const renderQR=()=>{if(!window.QRCode){qrNode.textContent='Não foi possível carregar o gerador do QR Code';qrNode.style.cssText='color:#111;font-size:12px;text-align:center;padding:8px';return;}new QRCode(qrNode,{text:safeDonation,width:420,height:420,colorDark:look.ink,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});};
+   const renderQR=()=>{if(!window.QRCode){qrNode.textContent='Não foi possível carregar o gerador do QR Code';qrNode.style.cssText='color:#111;font-size:12px;text-align:center;padding:8px';return;}new QRCode(qrNode,{text:safeDonation,width:420,height:420,colorDark:look.ink,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});const fit=()=>{qrNode.querySelectorAll('canvas,img').forEach(el=>{el.style.setProperty('width','100%','important');el.style.setProperty('height','100%','important');el.style.setProperty('max-width','100%','important');el.style.setProperty('max-height','100%','important');el.style.setProperty('object-fit','contain','important');el.style.setProperty('display','block','important');});};fit();requestAnimationFrame(fit);};
    if(window.QRCode)renderQR();else{const lib=document.createElement('script');lib.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';lib.onload=renderQR;lib.onerror=()=>{qrNode.textContent='Falha ao carregar QR Code. Verifique a conexão.';qrNode.style.cssText='color:#111;font-size:12px;text-align:center;padding:8px';};document.head.appendChild(lib);}
   }
  }else{
