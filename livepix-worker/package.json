@@ -1,0 +1,10 @@
+{
+  "name": "caiporah-livepix-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check index.js && node --check test/worker.test.js"
+  },
+  "engines": { "node": ">=22" }
+}

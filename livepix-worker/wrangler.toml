@@ -5,3 +5,11 @@ compatibility_date = "2026-11-30"
 [[kv_namespaces]]
 binding = "EVENTS"
 id = "7d2577195b5740728ec49dc943fd7187"
+
+[[durable_objects.bindings]]
+name = "EVENT_STORE"
+class_name = "LivePixEventStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LivePixEventStore"]
