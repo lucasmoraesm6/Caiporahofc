@@ -68,32 +68,47 @@ ul,ol{margin:.4em 0 0;padding-left:1.2em;font-weight:700}.mono{font-family:monos
 .m-retro .box{border-radius:0;border:3px solid var(--a);box-shadow:6px 6px 0 var(--a)}
 .m-tech .box{border-radius:2px;border-left:7px solid var(--a)}
 
-/* ===== LOGIN CAIPORAH: PRETO / ROXO / PRATA ===== */
-.login{position:relative;isolation:isolate;max-width:430px;margin:clamp(34px,7vh,76px) auto 50px;padding:30px 28px 26px;background:linear-gradient(150deg,#17151f 0%,#0d0c12 58%,#15121e 100%);border:1px solid #51436d;border-radius:19px;box-shadow:0 24px 70px #0009,0 0 38px #7c3aed20;overflow:hidden}
-.login:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#8b5cf6 25%,#d1d5db 50%,#8b5cf6 75%,transparent)}
-.login:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-115px;top:-130px;border-radius:50%;background:#7c3aed30;filter:blur(35px);pointer-events:none}
-.login-head{text-align:center;margin:2px 0 24px}
-.login-mark{width:66px;height:66px;margin:0 auto 15px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#302044,#17131f);border:1px solid #8061ad;box-shadow:0 0 0 5px #8b5cf612,0 10px 28px #0008;position:relative}
-.login-mark:before{content:"C";font:900 39px Unbounded,Outfit,sans-serif;line-height:1;color:#e5e7eb;text-shadow:0 0 18px #a78bfa,2px 3px 0 #6d28d9}
-.login-mark:after{content:"";position:absolute;inset:5px;border:1px solid #b9a4d755;border-radius:14px}
-.login-kicker{font-size:9px;letter-spacing:.28em;font-weight:900;color:#a78bfa;text-transform:uppercase}
-.login-head h2{font:900 18px Unbounded,Outfit,sans-serif;letter-spacing:.045em;margin:9px 0 8px;color:#f1f0f5}
-.login-head p{font-size:12px;line-height:1.6;color:#a5a2ae;margin:0}
-.login-rule{height:1px;background:linear-gradient(90deg,transparent,#625477,transparent);margin:0 0 20px}
-.login label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#c4c2cc;font-weight:800;margin:0 0 8px}
-.login input{height:48px;padding:0 14px;border-radius:10px;background:#09080e;border:1px solid #393342;color:#f4f1fa;letter-spacing:.08em;transition:border-color .18s,box-shadow .18s}
-.login input::placeholder{color:#716d7b;letter-spacing:0}
-.login input:focus{outline:none;border-color:#9b72df;box-shadow:0 0 0 3px #8b5cf62b,0 0 22px #8b5cf61a}
-.login button{height:47px;margin-top:15px!important;border:1px solid #a78bfa;border-radius:10px;background:linear-gradient(110deg,#6d28d9,#8b5cf6 55%,#a78bfa);color:#fff;font-size:11px;font-weight:900;letter-spacing:.12em;text-shadow:0 1px 2px #24113e;box-shadow:0 8px 22px #6d28d933;transition:transform .18s,filter .18s,box-shadow .18s}
-.login button:hover{transform:translateY(-1px);filter:brightness(1.12);box-shadow:0 12px 28px #6d28d955}
-.login-foot{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:18px;color:#85818e;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
-.login-foot:before{content:"";width:6px;height:6px;border-radius:50%;background:#9ca3af;box-shadow:0 0 9px #a78bfa}
-#error{margin-top:9px}
-@media(max-width:480px){.login{margin:28px 8px 40px;padding:25px 20px 22px;border-radius:16px}.login-mark{width:60px;height:60px}}
+/* ===== LOGIN CAIPORAH: PRETO / ROXO / PRATA — ANIMAÇÕES ===== */
+.login{position:relative;isolation:isolate;max-width:430px;margin:clamp(34px,7vh,76px) auto 50px;padding:30px 28px 26px;background:linear-gradient(145deg,#17151f 0%,#0b0a11 56%,#191326 100%);border:1px solid #665184;border-radius:19px;box-shadow:0 24px 70px #000b,0 0 35px #7c3aed30;overflow:hidden;animation:login-arrive .9s cubic-bezier(.2,.8,.2,1) both}
+.login:before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;background:linear-gradient(120deg,#a78bfa,#24202e 24%,#d1d5db 48%,#6d28d9 72%,#a78bfa);background-size:250% 250%;animation:login-border 7s linear infinite;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+.login:after{content:"";position:absolute;z-index:-1;width:240px;height:240px;right:-125px;top:-145px;border-radius:50%;background:#7c3aed55;filter:blur(42px);pointer-events:none;animation:login-glow 5s ease-in-out infinite alternate}
+.login-head{text-align:center;margin:2px 0 24px;position:relative;z-index:1}
+.login-mark{width:72px;height:72px;margin:0 auto 16px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#382451 0%,#17121f 48%,#09080e 100%);border:1px solid #b9a4d7;box-shadow:inset 2px 2px 8px #ffffff25,inset -5px -6px 14px #000b,0 0 0 5px #8b5cf618,0 12px 32px #000b,0 0 28px #9b72df55;position:relative;overflow:hidden;transform:perspective(500px) rotateX(8deg);animation:logo-float 4s ease-in-out infinite}
+.login-mark:before{content:"";position:absolute;inset:-70% -35%;background:linear-gradient(110deg,transparent 38%,#ffffff08 43%,#ffffffb8 49%,#c4b5fd55 52%,transparent 59%);transform:translateX(-85%) rotate(18deg);animation:logo-shine 4.5s ease-in-out infinite}
+.login-mark:after{content:"";position:absolute;inset:5px;border:1px solid #d8c9ef80;border-radius:14px;box-shadow:inset 0 0 14px #a78bfa25;pointer-events:none}
+.login-mark .mark-letter{position:relative;z-index:1;font:900 39px Unbounded,Outfit,sans-serif;line-height:1;color:#f1f0f5;text-shadow:0 0 8px #fff9,0 0 20px #a78bfa,3px 4px 0 #6d28d9}
+.login-particles{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.login-particles i{position:absolute;bottom:-12px;width:3px;height:3px;border-radius:50%;background:#d8ccff;box-shadow:0 0 8px 2px #9b72dfaa;opacity:0;animation:particle-rise var(--dur,8s) linear var(--delay,0s) infinite}
+.login-particles i:nth-child(1){left:7%;--dur:8s;--delay:-2s}.login-particles i:nth-child(2){left:15%;--dur:11s;--delay:-7s}.login-particles i:nth-child(3){left:24%;--dur:9s;--delay:-4s}.login-particles i:nth-child(4){left:33%;--dur:12s;--delay:-9s}.login-particles i:nth-child(5){left:42%;--dur:8.5s;--delay:-5s}.login-particles i:nth-child(6){left:51%;--dur:10s;--delay:-1s}.login-particles i:nth-child(7){left:60%;--dur:12s;--delay:-8s}.login-particles i:nth-child(8){left:69%;--dur:9s;--delay:-3s}.login-particles i:nth-child(9){left:78%;--dur:11s;--delay:-6s}.login-particles i:nth-child(10){left:88%;--dur:8s;--delay:-4s}.login-particles i:nth-child(11){left:94%;--dur:13s;--delay:-10s}.login-particles i:nth-child(12){left:4%;--dur:14s;--delay:-11s}
+.login-kicker{font-size:9px;letter-spacing:.28em;font-weight:900;color:#b99aff;text-transform:uppercase;text-shadow:0 0 12px #8b5cf666}
+.login-head h2{font:900 18px Unbounded,Outfit,sans-serif;letter-spacing:.045em;margin:9px 0 8px;color:#f1f0f5;text-shadow:0 0 18px #a78bfa33}
+.login-head p{font-size:12px;line-height:1.6;color:#aaa6b5;margin:0}
+.login-rule{height:1px;background:linear-gradient(90deg,transparent,#a78bfa,#d1d5db,#8b5cf6,transparent);background-size:200% 100%;animation:rule-flow 5s linear infinite;margin:0 0 20px;position:relative;z-index:1}
+.login label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#d1cbdc;font-weight:800;margin:0 0 8px;position:relative;z-index:1}
+.login input{height:48px;padding:0 14px;border-radius:10px;background:#09080e;border:1px solid #51465f;color:#f4f1fa;letter-spacing:.08em;transition:border-color .2s,box-shadow .2s;position:relative;z-index:1}
+.login input::placeholder{color:#716d7b;letter-spacing:0}.login input:focus{outline:none;border-color:#b99aff;box-shadow:0 0 0 3px #8b5cf62b,0 0 24px #8b5cf655,inset 0 0 12px #8b5cf612}
+.login button{height:49px;margin-top:15px!important;position:relative;isolation:isolate;overflow:hidden;border:1px solid #c4b5fd;border-radius:10px;background:linear-gradient(110deg,#5521a9,#7c3aed 45%,#a78bfa 100%);background-size:200% 100%;color:#fff;font-size:11px;font-weight:900;letter-spacing:.12em;text-shadow:0 1px 2px #24113e;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -3px 8px #24113e66,0 8px 24px #6d28d955;transition:transform .2s,filter .2s,box-shadow .2s;z-index:1}
+.login button:before{content:"";position:absolute;z-index:-1;inset:-80% auto -80% -45%;width:34%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff22 25%,#ffffffd9 50%,#ffffff35 70%,transparent);filter:blur(1px);animation:button-reflection 3.8s ease-in-out infinite}
+.login button:after{content:"";position:absolute;inset:1px;border-radius:9px;border-top:1px solid #ffffff66;border-bottom:1px solid #ffffff12;pointer-events:none}
+.login button:hover{transform:translateY(-2px);filter:brightness(1.15);box-shadow:inset 0 1px 0 #ffffff88,0 12px 32px #6d28d988,0 0 22px #a78bfa55}
+.login-foot{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:18px;color:#9993a5;font-size:9px;letter-spacing:.13em;text-transform:uppercase;position:relative;z-index:1}
+.login-foot:before{content:"";width:6px;height:6px;border-radius:50%;background:#d1d5db;box-shadow:0 0 9px #a78bfa;animation:status-pulse 1.8s ease-in-out infinite}
+#error{margin-top:9px;position:relative;z-index:1}
+@keyframes login-arrive{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes login-border{0%{background-position:0% 50%}100%{background-position:250% 50%}}
+@keyframes login-glow{from{transform:translate(-15px,8px);opacity:.55}to{transform:translate(18px,24px);opacity:1}}
+@keyframes logo-float{0%,100%{transform:perspective(500px) rotateX(8deg) translateY(0)}50%{transform:perspective(500px) rotateX(8deg) translateY(-5px)}}
+@keyframes logo-shine{0%,24%{transform:translateX(-85%) rotate(18deg)}62%,100%{transform:translateX(115%) rotate(18deg)}}
+@keyframes button-reflection{0%,15%{left:-45%;opacity:0}28%{opacity:1}68%,100%{left:130%;opacity:0}}
+@keyframes particle-rise{0%{transform:translate3d(0,0,0) scale(.5);opacity:0}12%{opacity:.8}80%{opacity:.45}100%{transform:translate3d(24px,-430px,0) scale(1.4);opacity:0}}
+@keyframes rule-flow{to{background-position:200% 0}}
+@keyframes status-pulse{50%{opacity:.35;box-shadow:0 0 2px #a78bfa}}
+@media(prefers-reduced-motion:reduce){.login,.login:before,.login:after,.login-mark,.login-mark:before,.login-particles i,.login-rule,.login button:before,.login-foot:before{animation:none!important}}
+@media(max-width:480px){.login{margin:28px 8px 40px;padding:25px 20px 22px;border-radius:16px}.login-mark{width:64px;height:64px}}
 </style></head><body>
 <div class="shell">
 <section class="hero"><div class="eyebrow">STREAM GRAPHICS WORKSHOP</div><h1>CAIPORAH OVERLAYS</h1><p class="muted"><span id="heroN"></span> overlays prontos, com editor individual, prévia ao vivo, animações e links independentes.</p></section>
-<section class="login" id="login"><div class="login-head"><div class="login-mark" aria-hidden="true"></div><div class="login-kicker">CAIPORAH • CREATOR STUDIO</div><h2>ACESSO RESTRITO</h2><p>Seu espaço de criação está protegido.<br>Entre para acessar o Overlays Studio.</p></div><div class="login-rule"></div><form id="form"><label for="password">Senha de acesso</label><input id="password" type="password" autocomplete="current-password" required placeholder="Digite sua senha"><button type="submit" style="width:100%">ENTRAR NO ESTÚDIO</button><div id="error" role="alert"></div></form><div class="login-foot">Sistema protegido · CAIPORAH</div></section>
+<section class="login" id="login"><div class="login-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="login-head"><div class="login-mark" aria-hidden="true"><span class="mark-letter">C</span></div><div class="login-kicker">CAIPORAH • CREATOR STUDIO</div><h2>ACESSO RESTRITO</h2><p>Seu espaço de criação está protegido.<br>Entre para acessar o Overlays Studio.</p></div><div class="login-rule"></div><form id="form"><label for="password">Senha de acesso</label><input id="password" type="password" autocomplete="current-password" required placeholder="Digite sua senha"><button type="submit" style="width:100%">ENTRAR NO ESTÚDIO</button><div id="error" role="alert"></div></form><div class="login-foot">Sistema protegido · CAIPORAH</div></section>
 <section id="studio"><div class="workspace"><aside class="sidebar"><h3>CATEGORIAS</h3><div id="categories" class="cats"></div></aside>
 <main><div class="toolbar"><input id="search" type="search" placeholder="Buscar overlay (ex.: polícia, placar, faixa)..."><select id="sort"><option value="default">Ordem do catálogo</option><option value="az">Nome A–Z</option></select></div><div class="count" id="count"></div><div class="catalog" id="catalog"></div><button class="secondary" id="more">MOSTRAR MAIS</button>
 <section class="editlayout"><div class="editor"><h2 id="editTitle">Selecione um overlay</h2><p class="muted" id="editDesc">Escolha um modelo para editar.</p><div class="formgrid" id="fields"></div>
