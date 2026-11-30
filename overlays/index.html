@@ -312,14 +312,11 @@ function runLivePixOverlay(){
  }
  const autoFit=kind!=='livepix-qr'&&p('ajuste')==='auto';
  const autoSize=kind==='goal'?{w:62,h:76,x:19,y:12}:kind==='livepix-qr'?{w:32,h:56,x:34,y:20}:{w:36,h:46,x:32,y:18};
- // O QR personalizado já nasce centralizado e dimensionado; migra também links antigos com os valores padrão anteriores.
- const oldQrDefaults=kind==='livepix-qr'&&p('largura','42')==='42'&&p('altura','72')==='72'&&p('posx','52')==='52'&&p('posy','18')==='18';
+ // O QR usa tamanho e posição fixos; somente o modelo de moldura é selecionável.
  const width=kind==='livepix-qr'?32:Math.max(10,Math.min(100,Number(p('largura',autoFit?autoSize.w:kind==='goal'?'100':'42'))));
  const height=kind==='livepix-qr'?56:Math.max(10,Math.min(100,Number(p('altura',autoFit?autoSize.h:kind==='goal'?'100':'72'))));
  const x=kind==='livepix-qr'?34:Math.max(-100,Math.min(100,Number(p('posx',autoFit?autoSize.x:'0'))));
  const y=kind==='livepix-qr'?20:Math.max(-100,Math.min(100,Number(p('posy',autoFit?autoSize.y:'0'))));
- const qrLayout=kind==='livepix-qr';
- if(oldQrDefaults){/* substituição aplicada pelos valores padrão acima quando não há configuração atualizada */}
  const scale=kind==='livepix-qr'?1:Math.max(10,Math.min(200,Number(p('escala','100'))))/100;
  const opacity=kind==='livepix-qr'?1:Math.max(0,Math.min(100,Number(p('opacidade','100'))))/100;
  const card=document.createElement('div');
@@ -471,7 +468,7 @@ const livepixDesigns=[
 ];
 livepixDesigns.forEach(([design,label])=>{
  items.push({id:'goal-'+design,number:items.length+1,name:'Meta LivePix · '+label,category:'LivePix - Metas',description:'Meta permanente com widget oficial, moldura e apresentação '+label+'.',special:'goal',design,ctx:livepixCtx});
- items.push({id:'qr-'+design,number:items.length+1,name:'QR LivePix · '+label,category:'LivePix - QR Code',description:'QR temporizado com moldura '+label+'; repetição configurável.',special:'qr',design,ctx:livepixCtx});
+ items.push({id:'qr-'+design,number:items.length+1,name:'QR Code · '+label,category:'QR Code',description:'QR Code personalizado com moldura '+label+'.',special:'qr',design,ctx:livepixCtx});
  items.push({id:'alert-'+design,number:items.length+1,name:'Alerta LivePix · '+label,category:'LivePix - Notificações',description:'Notificação LivePix com composição '+label+'.',special:'alert',design,ctx:livepixCtx});
 });
 [['royal','Royal'],['holo','Holográfico'],['matrix','Matrix'],['orbit','Orbit'],['diamond','Diamond'],['shadow','Shadow'],['aurora','Aurora'],['plasma','Plasma']].forEach(([design,label])=>items.push({id:'qr-'+design,number:items.length+1,name:'QR Code · '+label,category:'QR Code',description:'QR Code personalizado com moldura '+label+'.',special:'qr',design,ctx:livepixCtx}));
