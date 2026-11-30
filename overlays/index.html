@@ -331,8 +331,9 @@ function runLivePixOverlay(){
   if(activeAnimation)activeAnimation.cancel();
   card.style.visibility='visible';
   const baseTransform='scale('+scale+')';
-  const from=show?{opacity:0,transform:(moves[enter]||'none')+' '+baseTransform}:{opacity:opacity,transform:baseTransform};
-  const to=show?{opacity:opacity,transform:baseTransform}:{opacity:0,transform:(moves[leave]||'none')+' '+baseTransform};
+  const motionTransform=move=>move&&move!=='none'?move+' '+baseTransform:baseTransform;
+  const from=show?{opacity:0,transform:motionTransform(moves[enter])}:{opacity:opacity,transform:baseTransform};
+  const to=show?{opacity:opacity,transform:baseTransform}:{opacity:0,transform:motionTransform(moves[leave])};
   if((show?enter:leave)==='none'){card.style.opacity=show?String(opacity):'0';if(!show)card.style.visibility='hidden';return Promise.resolve();}
   activeAnimation=card.animate([from,to],{duration:speed,easing:show?(enter==='pop'?'cubic-bezier(.34,1.56,.64,1)':'cubic-bezier(.22,1,.36,1)'):'cubic-bezier(.4,0,1,1)',fill:'forwards'});
   return activeAnimation.finished.catch(()=>{});
