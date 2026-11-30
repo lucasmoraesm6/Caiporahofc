@@ -1,0 +1,1 @@
+Deployment trigger for the CAIPORAH LivePix Worker GitHub Actions workflow. This file exists only to trigger the configured deployment workflow when repository secrets are updated; it does not change Worker runtime behavior.
