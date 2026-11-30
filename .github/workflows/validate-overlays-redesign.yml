@@ -1,14 +1,11 @@
-name: Validate CAIPORAH overlays redesign
-
+name: Validate CAIPORAH overlay studio
 on:
   push:
-    branches: [redesign-overlays-caiporah]
+    branches: [overlays-50-creative-studio]
   pull_request:
     branches: [main]
-
 permissions:
   contents: read
-
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -17,27 +14,42 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Extract and syntax-check inline JavaScript
+      - name: Check JavaScript syntax
         run: |
+          node --check overlays/catalog.js
           python3 - <<'PY'
           from pathlib import Path
           import re
           for name in ("overlays/index.html", "overlays/overlay.html"):
               html = Path(name).read_text()
-              scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.S | re.I)
-              if not scripts:
-                  raise SystemExit(f"No inline JavaScript found in {name}")
-              for i, script in enumerate(scripts):
+              scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, re.S | re.I)
+              inline = [s for s in scripts if s.strip()]
+              if not inline:
+                  raise SystemExit(f"No inline JavaScript in {name}")
+              for i, script in enumerate(inline):
                   Path(f"/tmp/{Path(name).stem}-{i}.js").write_text(script)
           PY
           node --check /tmp/index-0.js
           node --check /tmp/overlay-0.js
-      - name: Verify required editor and transparent-source features
+      - name: Validate catalog integrity and renderer coverage
         run: |
-          grep -q 'id="overlaySearch"' overlays/index.html
-          grep -q 'id="overlayCategory"' overlays/index.html
-          grep -q 'tipo=pix' overlays/index.html
-          grep -q 'navigator.clipboard.writeText' overlays/index.html
+          node - <<'NODE'
+          const fs=require('fs'),vm=require('vm');
+          const context={window:{}};vm.createContext(context);
+          vm.runInContext(fs.readFileSync('overlays/catalog.js','utf8'),context);
+          const items=context.window.CAIPORAH_OVERLAYS;
+          if(items.length<50) throw new Error('Expected at least 50 overlays; found '+items.length);
+          const ids=items.map(x=>x.id);
+          if(new Set(ids).size!==ids.length) throw new Error('Duplicate overlay IDs');
+          const html=fs.readFileSync('overlays/overlay.html','utf8');
+          for(const id of ['ticker','lower','live','social','break','pix','camera']) if(!ids.includes(id)) throw new Error('Missing legacy ID '+id);
+          for(const layout of ['ticker','lower','badge','social','fullscreen','countdown','frame','alert','progress','stat','panel','list','chat','quote','versus','score','banner','sponsors','watermark']) if(!html.includes("case'"+layout+"'")) throw new Error('Missing renderer layout '+layout);
+          console.log('Validated '+items.length+' unique overlays and renderer layout families.');
+          NODE
+      - name: Verify transparent browser source and editor controls
+        run: |
           grep -q 'background:transparent!important' overlays/overlay.html
-          grep -q 'overlay-source.is-active' overlays/overlay.html
-          echo "Editor search, categories, PIX card, copy links and transparent renderer are present."
+          grep -q 'navigator.clipboard.writeText' overlays/index.html
+          grep -q 'id="preview"' overlays/index.html
+          grep -q 'id="categories"' overlays/index.html
+          echo "Transparent renderer, preview, categories and copy-link controls are present."

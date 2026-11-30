@@ -1,155 +1,30 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>CAIPORAH Overlay Source</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:transparent!important;overflow:hidden}
-body{font-family:Outfit,Arial,sans-serif;color:#fff}
-:root{--gold:#e8bd63;--gold2:#f7dfa0;--black:#090909}
-#stage{position:relative;width:100vw;height:100vh;overflow:hidden}
-/* Isolamento rígido: somente o elemento escolhido pela URL pode aparecer. */
-.overlay-source{display:none!important}
-.overlay-source.is-active{display:flex!important}
-#lower.is-active,#pix.is-active,#camera.is-active,#frame.is-active{display:block!important}
-#ticker{position:absolute;left:0;right:0;bottom:0;height:62px;padding:0;overflow:hidden;background:linear-gradient(90deg,#090909f5,#20180bf2 50%,#090909f5);border-top:2px solid var(--gold);box-shadow:0 -5px 22px #0007;align-items:center}
-#ticker .brand{height:100%;min-width:150px;padding:0 22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(110deg,#9c702b,#f1d48a);color:#110d07;font:900 17px Unbounded;white-space:nowrap}
-#ticker .track{overflow:hidden;white-space:nowrap;flex:1}
-#ticker .moving{display:inline-block;padding-left:100%;font-size:22px;font-weight:700;letter-spacing:.04em;color:#fff;animation:marquee 22s linear infinite}
-#camera{position:absolute;right:4%;bottom:5%;width:28%;height:auto;aspect-ratio:1/1;box-sizing:border-box;border:4px solid var(--accent,var(--gold));border-radius:12px!important;box-shadow:0 0 0 2px #090909,0 8px 28px #0008}
-
-@media(max-width:600px){#camera{width:38%;height:auto;aspect-ratio:1/1;right:3%;bottom:4%;border-radius:10px!important}}
-@keyframes marquee{to{transform:translateX(-100%)}}
-#lower{position:absolute;left:4%;bottom:9%;min-width:420px;max-width:75%;padding:15px 25px 15px 22px;border-left:7px solid var(--gold);border-radius:4px 13px 13px 4px;background:linear-gradient(100deg,#090909ed,#21190ee8);box-shadow:0 8px 28px #0007}
-#lower .brand{font-size:13px;font-weight:900;letter-spacing:.22em;color:var(--gold2)}
-#lower .name{font:800 34px Unbounded,Outfit,sans-serif;line-height:1.25;margin:3px 0}
-#lower .tag{font-size:16px;letter-spacing:.12em;color:#e9d8b1;font-weight:700}
-#social{position:absolute;right:4%;top:7%;align-items:center;gap:13px;padding:13px 20px;border:1px solid #e8bd63;border-radius:13px;background:linear-gradient(110deg,#090909ed,#34250feF);box-shadow:0 7px 26px #0008}
-#social .play{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#a7772b,#f4d98e);color:#100c06;font-size:19px}
-#social b{display:block;font-size:19px;letter-spacing:.05em}
-#social small{display:block;color:var(--gold2);font-size:11px;letter-spacing:.16em;font-weight:800}
-#live{position:absolute;right:4%;top:5%;align-items:center;gap:10px;padding:10px 16px;border-radius:9px;background:#090909eF;border:1px solid #e8bd63;box-shadow:0 5px 20px #0007;font-weight:900;letter-spacing:.12em}
-#live .dot{width:11px;height:11px;border-radius:50%;background:#ff4545;box-shadow:0 0 12px #ff4545;animation:pulse 1.3s infinite}
-#live .gold{color:var(--gold2)}
-@keyframes pulse{50%{opacity:.35}}
-#break{position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at center,#21190bc9,transparent 65%)}
-#break .eyebrow{font-size:22px;letter-spacing:.35em;color:var(--gold2);font-weight:800}
-#break .logo{margin:14px 0;font:900 clamp(45px,8vw,100px) Unbounded;color:#fff;text-shadow:0 6px 28px #000}
-#break .sub{font-size:20px;letter-spacing:.2em;color:#eee;font-weight:700}
-#pix{position:absolute;left:50%;top:12%;transform:translateX(-50%);min-width:370px;padding:19px 28px;text-align:center;border:1px solid var(--gold);border-radius:17px;background:linear-gradient(130deg,#080808f5,#39290ff2);box-shadow:0 10px 40px #0009}
-#pix .star{font-size:24px;color:var(--gold2)}
-#pix b{display:block;margin:3px 0;font:800 23px Unbounded;color:var(--gold2)}
-#pix .who{font-size:19px;font-weight:800}
-#pix .amount{font-size:25px;font-weight:900;color:#fff}
-@media(max-width:600px){#ticker{height:48px;left:0;right:0;bottom:0}#ticker .brand{min-width:100px;font-size:12px;padding:0 10px}#ticker .moving{font-size:16px}#lower{left:2%;bottom:5%;min-width:0;max-width:94%;padding:10px 14px}#lower .name{font-size:23px}#lower .tag{font-size:12px}#social{right:2%;top:3%;padding:9px 12px}#social b{font-size:15px}#pix{min-width:0;width:90%;top:8%}}
-
-/* Paletas e modelos selecionáveis pelo editor */
-#stage{--accent:#e8bd63;--accent2:#f7dfa0;--accentDark:#9c702b;--accentGlow:#e8bd6366}
-#ticker{border-top-color:var(--accent)}
-#ticker .brand{background:linear-gradient(110deg,var(--accentDark),var(--accent2))}
-#lower{border-left-color:var(--accent)}
-#lower .brand,#social small,#live .gold,#break .eyebrow,#pix .star,#pix b{color:var(--accent2)}
-#social{border-color:var(--accent)}
-#social .play{background:linear-gradient(135deg,var(--accentDark),var(--accent2))}
-#live{border-color:var(--accent)}
-#camera{border-color:var(--accent)}
-#pix{border-color:var(--accent)}
-#stage[data-model="neon"] #ticker,#stage[data-model="neon"] #lower,#stage[data-model="neon"] #social,#stage[data-model="neon"] #live,#stage[data-model="neon"] #pix{box-shadow:0 0 18px var(--accentGlow),0 0 38px #0009}
-#stage[data-model="minimal"] #ticker{background:#080808eF;box-shadow:none;border-top-width:1px}
-#stage[data-model="minimal"] #lower,#stage[data-model="minimal"] #social,#stage[data-model="minimal"] #live,#stage[data-model="minimal"] #pix{background:#090909eF;box-shadow:none;border-radius:3px}
-#stage[data-model="glass"] #ticker,#stage[data-model="glass"] #lower,#stage[data-model="glass"] #social,#stage[data-model="glass"] #live,#stage[data-model="glass"] #pix{background:#17171799;backdrop-filter:blur(14px);border-radius:16px}
-#stage[data-model="esports"] #ticker,#stage[data-model="esports"] #lower,#stage[data-model="esports"] #social,#stage[data-model="esports"] #live,#stage[data-model="esports"] #pix{border-radius:3px;border-width:2px}
-#stage[data-model="luxury"] #ticker,#stage[data-model="luxury"] #lower,#stage[data-model="luxury"] #social,#stage[data-model="luxury"] #live,#stage[data-model="luxury"] #pix{background:linear-gradient(120deg,#080808f5,#292015f0);box-shadow:0 10px 35px #000b,0 0 0 1px var(--accentGlow)}
-#stage[data-model="retro"] #ticker,#stage[data-model="retro"] #lower,#stage[data-model="retro"] #social,#stage[data-model="retro"] #live,#stage[data-model="retro"] #pix{border-radius:0;border-style:double}
-#stage[data-model="tech"] #ticker,#stage[data-model="tech"] #lower,#stage[data-model="tech"] #social,#stage[data-model="tech"] #live,#stage[data-model="tech"] #pix{border-radius:7px;background:linear-gradient(110deg,#07111bF2,#101a25F2);box-shadow:0 0 16px var(--accentGlow)}
-#stage[data-model="neon"] #camera{box-shadow:0 0 18px var(--accentGlow)}
-#stage[data-model="glass"] #camera{backdrop-filter:blur(8px);border-radius:24px}
-#stage[data-model="esports"] #camera{border-radius:2px}
-#stage[data-model="retro"] #camera{border-style:double;border-radius:0}
-#stage[data-model="tech"] #camera{border-radius:6px;box-shadow:0 0 18px var(--accentGlow)}
-</style></head>
-<body><main id="stage">
-<div id="ticker" class="overlay-source"><div class="brand" id="tickerBrand">CAIPORAH</div><div class="track"><div class="moving" id="tickerText">SEJA BEM-VINDO À TRANSMISSÃO　✦　INSCREVA-SE NO CANAL　✦　COMPARTILHE A LIVE</div></div></div>
-<div id="camera" class="overlay-source" aria-label="Moldura independente para câmera"></div>
-<div id="lower" class="overlay-source"><div class="brand" id="lowerBrand">CAIPORAH · TRANSMISSÃO</div><div class="name" id="lowerName">SEU NOME AQUI</div><div class="tag" id="lowerTag">AO VIVO AGORA</div></div>
-<div id="social" class="overlay-source"><div class="play">▶</div><div><b id="socialName">@CAIPORAH</b><small id="socialText">ACOMPANHE NAS REDES</small></div></div>
-<div id="live" class="overlay-source"><span class="dot"></span> <span class="gold" id="liveBrand">CAIPORAH</span> <span id="liveText">AO VIVO</span></div>
-<div id="break" class="overlay-source"><div class="eyebrow" id="breakTitle">JÁ VOLTAMOS</div><div class="logo" id="breakBrand">CAIPORAH</div><div class="sub" id="breakSub">AGUARDE UM INSTANTE</div></div>
-<div id="pix" class="overlay-source"><div class="star">✦ ✦ ✦</div><b>PIX RECEBIDO!</b><div class="who" id="pixName">APOIADOR</div><div class="amount" id="pixAmount">MUITO OBRIGADO!</div></div>
-</main>
-<script>
-const p=new URLSearchParams(location.search);
-const type=(p.get('tipo')||'ticker').toLowerCase();
-const show={ticker:'ticker',lower:'lower',social:'social',live:'live',break:'break',pix:'pix',camera:'camera'}[type]||'ticker';
-document.querySelectorAll('.overlay-source').forEach(node=>node.classList.remove('is-active'));
-const el=document.getElementById(show);
-if(el)el.classList.add('is-active');
-
-const palettes={
-gold:['#e8bd63','#f7dfa0','#9c702b'],red:['#ff4242','#ffaaaa','#a81424'],
-blue:['#398bff','#a9d0ff','#174caa'],cyan:['#00d9e8','#a6f8ff','#087f91'],
-purple:['#a66bff','#d9b8ff','#6232a8'],pink:['#ff65b4','#ffc1df','#a82d70'],
-green:['#22df83','#a6ffd0','#087b49'],lime:['#b7ed32','#e8ff9b','#668c12'],
-orange:['#ff8a26','#ffd0a0','#b94d0a'],ice:['#b9d8e8','#f3fbff','#64889d'],
-white:['#eeeeee','#ffffff','#777777'],bronze:['#b87945','#edc29c','#75401f'],
-rainbow:['#ff5b9b','#7deaff','#6d42b5']
-};
-const palette=palettes[p.get('paleta')]||palettes.gold;
-const stage=document.getElementById('stage');
-stage.style.setProperty('--accent',palette[0]);
-stage.style.setProperty('--accent2',palette[1]);
-stage.style.setProperty('--accentDark',palette[2]);
-stage.style.setProperty('--accentGlow',palette[0]+'88');
-stage.dataset.model=['classic','neon','minimal','glass','esports','luxury','retro','tech'].includes(p.get('modelo'))?p.get('modelo'):'classic';
-
-const safe=(v,fallback)=>v&&v.trim()?v.trim():fallback;
-document.getElementById('lowerName').textContent=safe(p.get('nome'),'SEU NOME AQUI');
-document.getElementById('lowerBrand').textContent=safe(p.get('marca'),'CAIPORAH · TRANSMISSÃO');
-document.getElementById('lowerTag').textContent=safe(p.get('texto'),'AO VIVO AGORA');
-document.getElementById('socialName').textContent=safe(p.get('nome'),'@CAIPORAH');
-document.getElementById('socialText').textContent=safe(p.get('texto'),'ACOMPANHE NAS REDES');
-document.getElementById('pixName').textContent=safe(p.get('nome'),'APOIADOR');
-document.getElementById('pixAmount').textContent=safe(p.get('texto'),'MUITO OBRIGADO!');
-document.getElementById('liveBrand').textContent=safe(p.get('marca'),'CAIPORAH');
-document.getElementById('liveText').textContent=safe(p.get('texto'),'AO VIVO');
-document.getElementById('breakTitle').textContent=safe(p.get('titulo'),'JÁ VOLTAMOS');
-document.getElementById('breakBrand').textContent=safe(p.get('marca'),'CAIPORAH');
-document.getElementById('breakSub').textContent=safe(p.get('texto'),'AGUARDE UM INSTANTE');
-
-// Ajustes avançados compartilhados pelo editor (mantém a renderização transparente).
-const activeOverlay=document.getElementById(show);
-const fontMap={outfit:"Outfit,Arial,sans-serif",unbounded:"Unbounded,Arial,sans-serif",arial:"Arial,sans-serif",roboto:"Roboto,Arial,sans-serif",montserrat:"Montserrat,Arial,sans-serif"};
-const font=fontMap[p.get('fonte')];
-const sizeValue=Number(p.get('tamanho'));
-const size=Math.max(10,Math.min(96,Number.isFinite(sizeValue)&&p.has('tamanho')?sizeValue:22));
-const scale=Math.max(.5,Math.min(2,(Number(p.get('escala'))||100)/100));
-const opacity=Math.max(.15,Math.min(1,(Number(p.get('opacidade'))||100)/100));
-const x=Math.max(-900,Math.min(900,Number(p.get('posx'))||0));
-const y=Math.max(-500,Math.min(500,Number(p.get('posy'))||0));
-if(activeOverlay){
-  activeOverlay.style.opacity=String(opacity);
-  activeOverlay.style.translate=x+"px "+y+"px";
-  activeOverlay.style.scale=String(scale);
-  activeOverlay.style.transformOrigin="center center";
-  if(font){activeOverlay.style.fontFamily=font;activeOverlay.querySelectorAll('*').forEach(node=>node.style.fontFamily=font);}
-  if(p.has('tamanho')){activeOverlay.style.fontSize=size+"px";activeOverlay.querySelectorAll('*').forEach(node=>{if(node.children.length===0)node.style.fontSize=size+"px";});}
-  const textColor=p.get('textcolor');
-  if(textColor&&/^#[0-9a-fA-F]{6}$/.test(textColor)){activeOverlay.style.color=textColor;activeOverlay.querySelectorAll('*').forEach(node=>node.style.color=textColor);}
-  const bg=p.get('fundo');
-  if(bg&&/^#[0-9a-fA-F]{6}$/.test(bg)){
-    activeOverlay.style.backgroundColor=bg;
-    activeOverlay.style.backgroundImage="none";
-  }
-  if(p.has('raio')){const radiusValue=Number(p.get('raio'));const radius=Math.max(0,Math.min(48,Number.isFinite(radiusValue)?radiusValue:12));activeOverlay.style.borderRadius=radius+"px";}
-  if(p.get('sombra')==='on')activeOverlay.style.filter="drop-shadow(0 8px 16px #0009)";
-  else if(p.get('sombra')==='off')activeOverlay.style.filter="none";
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAIPORAH Overlay</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important;color:#fff;font-family:Arial,sans-serif}#stage{position:relative;width:100vw;height:100vh;display:grid;place-items:center;--a:#a78bfa;--b:#eee3ff;--c:#322052}#art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:2vw}.card{max-width:92vw;padding:20px 28px;border:2px solid var(--a);border-radius:16px;background:linear-gradient(125deg,#090910ed,#211b32e8);box-shadow:0 12px 35px #0008,0 0 20px var(--a)66;text-align:center}.brand{font-weight:900;font-size:12px;letter-spacing:.17em;color:var(--b)}h1{margin:8px 0;font-size:clamp(22px,4vw,48px);font-weight:900;text-transform:uppercase}.sub{font-weight:700;color:#e7e3f2}.ticker{position:absolute;bottom:3%;left:0;right:0;padding:13px;background:#08080fee;border-block:2px solid var(--a);font-weight:900;white-space:nowrap;overflow:hidden}.lower{position:absolute;left:4%;bottom:8%;text-align:left;border-left:7px solid var(--a)}.social{position:absolute;right:4%;top:6%;display:flex;gap:12px;align-items:center}.badge{position:absolute;right:4%;top:5%}.fullscreen{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(ellipse,var(--c),#08080d 78%)}.frame{position:absolute;right:4%;bottom:5%;width:28%;aspect-ratio:4/3;border:5px solid var(--a);border-radius:18px}.alert{min-width:min(440px,88vw)}.progress{min-width:min(480px,85vw)}.bar{height:9px;background:#ffffff25;border-radius:20px;margin:14px}.bar i{display:block;width:63%;height:100%;background:var(--a);border-radius:20px}.stat strong{display:block;font-size:clamp(28px,5vw,58px);color:var(--b)}.list{text-align:left;min-width:300px}.chat{width:min(430px,88vw);text-align:left}.chat p{padding:9px;background:#ffffff12;border-left:3px solid var(--a)}.quote{max-width:75vw;font-size:clamp(22px,4vw,42px);font-weight:900;font-style:italic}.versus,.score,.sponsors{display:flex;gap:20px;align-items:center;justify-content:center}.versus strong,.score strong{font-size:clamp(36px,8vw,90px)}.banner{position:absolute;top:12%;left:50%;transform:translateX(-50%)}.watermark{position:absolute;right:2%;bottom:2%;font-weight:900;letter-spacing:.18em;color:#ffffffaa}.layout-minimal .card{background:#08080bdc;box-shadow:none;border-radius:3px}.layout-glass .card{background:#17172499;backdrop-filter:blur(15px)}.layout-esports .card{border-width:3px;border-radius:3px}.layout-retro .card{border-style:double;border-width:4px;border-radius:0}.layout-tech .card{background:linear-gradient(110deg,#07121df2,#121b2af2);border-radius:7px}@media(max-width:600px){.lower{left:2%;bottom:5%;max-width:94%}.frame{width:38%}.card{padding:14px 18px}}
+</style><body><main id="stage"><div id="art"></div></main><script src="catalog.js"></script><script>
+const p=new URLSearchParams(location.search),type=p.get('tipo')||'ticker',items=window.CAIPORAH_OVERLAYS||[],item=items.find(x=>x.id===type)||items[0],v=(k,d)=>p.get(k)||d;
+const palettes={purple:['#a78bfa','#eee3ff','#5030a0'],gold:['#e8bd63','#fff0b8','#91631f'],red:['#ff4b61','#ffc0c8','#8f1525'],blue:['#4d9cff','#c3e0ff','#174b9b'],cyan:['#00d9e8','#b9fbff','#087985'],pink:['#ff65b4','#ffd1e8','#a62a70'],green:['#20d98a','#b6ffdc','#087b4b'],orange:['#ff963f','#ffddb8','#9a4a12'],ice:['#c6d6e5','#fff','#526c86'],white:['#eee','#fff','#777'],lime:['#b7ed32','#edffac','#5f8510'],bronze:['#b87945','#edc29c','#75401f']},c=palettes[p.get('paleta')]||palettes.purple,s=document.getElementById('stage');s.style.setProperty('--a',p.get('cor')||c[0]);s.style.setProperty('--b',c[1]);s.style.setProperty('--c',c[2]);s.className='layout-'+(p.get('modelo')||'neon');
+const n=v('nome','SEU NOME'),b=v('marca','CAIPORAH'),t=v('titulo',item.name),m=v('texto',item.description),w=(cl,content)=>'<section class="card '+cl+'">'+content+'</section>';let h='';
+switch(item.layout){
+case'ticker':h='<div class="ticker">'+b+'　✦　'+m+'　✦　'+m+'</div>';break;
+case'lower':h=w('lower','<div class="brand">'+b+'</div><h1>'+n+'</h1><div class="sub">'+m+'</div>');break;
+case'badge':h=w('badge','<div class="brand">● '+t+'</div><h1>'+n+'</h1>');break;
+case'social':h=w('social','<div class="brand">✦</div><div><div class="brand">'+b+'</div><h1>'+n+'</h1><div class="sub">'+m+'</div></div>');break;
+case'fullscreen':h='<div class="fullscreen"><div class="brand">'+b+'</div><h1>'+t+'</h1><div class="sub">'+m+'</div></div>';break;
+case'countdown':h=w('countdown','<div class="brand">'+b+'</div><h1>'+t+'</h1><h1 style="font-size:clamp(60px,15vw,170px);color:var(--b)">'+v('numero','05:00')+'</h1><div class="sub">'+m+'</div>');break;
+case'frame':h='<div class="frame"></div>';break;
+case'alert':h=w('alert','<div class="brand">✦ '+b+'</div><h1>'+t+'</h1><div class="sub">'+n+' · '+m+'</div>');break;
+case'progress':h=w('progress','<div class="brand">'+b+'</div><h1>'+t+'</h1><div class="bar"><i></i></div><div class="sub">'+v('valor','63%')+' · '+m+'</div>');break;
+case'stat':h=w('stat','<div class="brand">'+t+'</div><strong>'+n+'</strong><div class="sub">'+m+'</div>');break;
+case'panel':h=w('panel','<div class="brand">'+b+'</div><h1>'+t+'</h1><div class="sub">'+n+' · '+m+'</div>');break;
+case'list':h=w('list','<div class="brand">'+b+'</div><h1>'+t+'</h1><p>✦ '+v('linha1','Respeite a comunidade')+'</p><p>✦ '+v('linha2','Divirta-se na live')+'</p><p>✦ '+v('linha3','Acompanhe as novidades')+'</p>');break;
+case'chat':h=w('chat','<div class="brand">'+t+'</div><p><b>'+n+':</b> '+m+'</p><p><b>CAIPORAH:</b> Seja bem-vindo!</p>');break;
+case'quote':h=w('quote','“'+m+'”<div class="brand">— '+n+'</div>');break;
+case'versus':h=w('versus','<div><div class="brand">EQUIPE A</div><strong>'+v('timea','CAI')+'</strong></div><h1>VS</h1><div><div class="brand">EQUIPE B</div><strong>'+v('timeb','RIV')+'</strong></div>');break;
+case'score':h=w('score','<div><div class="brand">'+v('timea','CAIPORAH')+'</div><strong>'+v('scorea','0')+'</strong></div><h1>:</h1><div><div class="brand">'+v('timeb','OPONENTE')+'</div><strong>'+v('scoreb','0')+'</strong></div>');break;
+case'banner':h=w('banner','<div class="brand">'+b+'</div><h1>'+t+'</h1><div class="sub">'+m+'</div>');break;
+case'sponsors':h=w('sponsors','<div class="brand">APOIO</div><h1>'+t+'</h1><div class="sub">'+v('linha1','MARCA 01')+'　✦　'+v('linha2','MARCA 02')+'　✦　'+v('linha3','MARCA 03')+'</div>');break;
+case'watermark':h='<div class="watermark">'+b+'</div>';break;
+default:h=w('panel','<div class="brand">'+b+'</div><h1>'+t+'</h1><div class="sub">'+n+' · '+m+'</div>');
 }
-const cameraColor=p.get('cor');
-if(cameraColor&&/^#[0-9a-fA-F]{6}$/.test(cameraColor)){document.getElementById('camera').style.borderColor=cameraColor;stage.style.setProperty('--accent',cameraColor);}
-document.getElementById('tickerBrand').textContent=safe(p.get('marca'),'CAIPORAH');
-const tickerText=safe(p.get('texto'),'SEJA BEM-VINDO À TRANSMISSÃO　✦　INSCREVA-SE NO CANAL　✦　COMPARTILHE A LIVE');
-document.getElementById('tickerText').textContent=tickerText+'　✦　'+tickerText+'　✦　';
+document.getElementById('art').innerHTML=h;const a=document.getElementById('art').firstElementChild;if(a){a.style.opacity=Math.max(.15,Math.min(1,(+p.get('opacidade')||100)/100));a.style.scale=String(Math.max(.5,Math.min(2,(+p.get('escala')||100)/100)));a.style.translate=(+p.get('posx')||0)+'px '+(+p.get('posy')||0)+'px';}
 </script></body></html>
