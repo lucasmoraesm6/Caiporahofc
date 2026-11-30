@@ -9,10 +9,10 @@ The GitHub Pages site is static. The LivePix webhook and private OAuth credentia
    - `LIVEPIX_CLIENT_ID`: the Client ID from your LivePix application.
    - `LIVEPIX_CLIENT_SECRET`: the Client Secret from that application.
    - `SUPABASE_URL`: your Supabase project URL.
-   - `SUPABASE_SERVICE_ROLE_KEY`: your Supabase service-role key (server-side only; never expose it in the browser).
+   - `SUPABASE_SERVICE_ROLE_KEY`: your Supabase service-role key (server-side only; never expose it in the browser).\n   - `LIVEPIX_SETUP_KEY`: create a long random password used only for the one-time connection page.\n   - `LIVEPIX_WEBHOOK_URL`: `https://YOUR-VERCEL-DOMAIN/api/livepix-webhook` (production domain).
 4. Redeploy the Vercel project.
-5. In the LivePix application/account, register this webhook URL: `https://YOUR-VERCEL-DOMAIN/api/livepix-webhook`. Grant the OAuth scopes `account:read wallet:read webhooks`.
-6. In the CAIPORAH editor, select **Meta LivePix · Permanente** and set **URL da API CAIPORAH** to `https://YOUR-VERCEL-DOMAIN/api/livepix-goal`. Keep the goal identifier as `default`.
+5. Open `https://YOUR-VERCEL-DOMAIN/livepix-connect.html`, paste the `LIVEPIX_SETUP_KEY` and tap **Registrar webhook**. The backend uses the server-side OAuth credentials and registers the webhook through the official API. Grant the OAuth scopes `account:read wallet:read webhooks` to the LivePix application.
+6. In the CAIPORAH editor (GitHub Pages site), select **Meta LivePix · Permanente** and set **URL da API CAIPORAH** to `https://YOUR-VERCEL-DOMAIN/api/livepix-goal`. Keep the goal identifier as `default`.
 7. The overlay polls the goal total every 10 seconds. The webhook only records a payment after fetching and verifying that payment from the LivePix API. Duplicate payment IDs are ignored by the database unique constraint.
 
 ## Notes
