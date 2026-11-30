@@ -24,6 +24,9 @@ module.exports = async (req,res) => {
     const paymentRes=await fetch(LIVEPIX_API+"/v2/payments/"+encodeURIComponent(resource.id),{headers:{Authorization:"Bearer "+access}});
     if(!paymentRes.ok) throw new Error("Unable to confirm payment: "+paymentRes.status);
     const payment=(await paymentRes.json()).data;
+    const paidAt=Date.parse(payment?.createdAt||"");
+    // Webhooks are retried by LivePix for up to 24 hours; reject stale IDs to prevent replaying old payments.
+    if(!Number.isFinite(paidAt)||paidAt>Date.now()+5*60*1000||Date.now()-paidAt>48*60*60*1000) return res.status(200).json({received:true,ignored:true,reason:"outside_webhook_window"});
     if(!payment||payment.currency!=="BRL"||!Number.isInteger(Number(payment.amount))||Number(payment.amount)<=0) return res.status(200).json({received:true,ignored:true});
     const save=await sb("livepix_goal_events?on_conflict=livepix_payment_id",{method:"POST",headers:{Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify({goal_id:"default",livepix_payment_id:String(payment.id),amount_cents:Number(payment.amount),currency:"BRL",paid_at:payment.createdAt||new Date().toISOString()})});
     if(!save.ok) throw new Error("Could not store confirmed payment: "+save.status+" "+(await save.text()));
