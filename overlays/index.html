@@ -44,8 +44,8 @@ button.secondary{background:#1c1829;color:#e5dcff;border:1px solid #3d3552}
 .thumb{height:54px;border-radius:7px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,#0b0a11),#0b0a11);display:grid;place-items:center;font-size:24px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
 .tile b{display:block;font-size:11px;margin:6px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile small{font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #more{display:block;margin:12px auto}
-.editlayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:10px;margin-top:12px}
-.editor,.previewbox{padding:12px;min-width:0}.previewbox{position:sticky;top:10px;height:max-content}
+.editlayout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+.editor,.previewbox{padding:12px;min-width:0}.previewbox{position:static;height:auto;align-self:start}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.formgrid .wide{grid-column:1/-1}
 .previewframe{width:100%;aspect-ratio:16/9;border:1px solid #3d3552;border-radius:8px;background:repeating-conic-gradient(#1a1824 0 25%,#12111a 0 50%) 0 0/20px 20px}
 .motion-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;margin-top:10px;background:#0d0c14;border:1px solid var(--line);border-radius:10px}
@@ -135,7 +135,7 @@ radial-gradient(ellipse 28% 1px at 50% 87%,#c4b5fd44,transparent 75%);opacity:.7
 <section class="login" id="login"><div class="login-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="login-head"><div class="login-mark" aria-hidden="true"><span class="mark-letter">C</span></div><div class="login-kicker">CAIPORAH • CREATOR STUDIO</div><h2>ACESSO RESTRITO</h2><p>Seu espaço de criação está protegido.<br>Entre para acessar o Overlays Studio.</p></div><div class="login-rule"></div><form id="form"><label for="password">Senha de acesso</label><input id="password" type="password" autocomplete="current-password" required placeholder="Digite sua senha"><button type="submit" style="width:100%">ENTRAR NO ESTÚDIO</button><div id="error" role="alert"></div></form><div class="login-foot">Sistema protegido · CAIPORAH</div></section>
 <section id="studio"><div class="workspace"><aside class="sidebar"><h3>CATEGORIAS</h3><div id="categories" class="cats"></div></aside>
 <main><div class="toolbar"><input id="search" type="search" placeholder="Buscar overlay (ex.: polícia, placar, faixa)..."><select id="sort"><option value="default">Ordem do catálogo</option><option value="az">Nome A–Z</option></select></div><div class="count" id="count"></div><div class="catalog" id="catalog"></div><button class="secondary" id="more">MOSTRAR MAIS</button>
-<section class="editlayout"><div class="editor"><h2 id="editTitle">Selecione um overlay</h2><p class="muted" id="editDesc">Escolha um modelo para editar.</p><div class="formgrid" id="fields"></div>
+<section class="editlayout"><div class="previewbox"><h2>PRÉVIA AO VIVO</h2><p class="muted">Os ajustes são aplicados antes de copiar o link.</p><iframe class="previewframe" id="preview" title="Prévia do overlay"></iframe></div><div class="editor"><h2 id="editTitle">Selecione um overlay</h2><p class="muted" id="editDesc">Escolha um modelo para editar.</p><div class="formgrid" id="fields"></div>
 <div class="motion-controls"><div class="motion-title">ANIMAÇÃO E TEMPO DE EXIBIÇÃO</div>
 <label>Entrada<select id="motionIn"><option value="slide-up">Deslizar para cima</option><option value="fade">Aparecer suave</option><option value="slide-left">Entrar pela esquerda</option><option value="slide-right">Entrar pela direita</option><option value="zoom">Zoom</option><option value="pop">Pop</option><option value="none">Sem animação</option></select></label>
 <label>Saída<select id="motionOut"><option value="slide-down">Deslizar para baixo</option><option value="fade">Desaparecer suave</option><option value="slide-left">Sair pela esquerda</option><option value="slide-right">Sair pela direita</option><option value="zoom">Diminuir</option><option value="none">Sem animação</option></select></label>
@@ -146,7 +146,7 @@ radial-gradient(ellipse 28% 1px at 50% 87%,#c4b5fd44,transparent 75%);opacity:.7
 <label>Repetir entrada<select id="motionLoop"><option value="no">Não</option><option value="yes">Sim</option></select></label>
 <label>Movimento da faixa<select id="tickerMove"><option value="yes">Ativado</option><option value="no">Desativado</option></select></label></div>
 <div class="actions"><button id="copy">COPIAR LINK INDIVIDUAL</button><button class="secondary" id="open">ABRIR PRÉVIA</button></div><div class="status" id="status" aria-live="polite"></div></div>
-<div class="previewbox"><h2>PRÉVIA AO VIVO</h2><p class="muted">Os ajustes são aplicados antes de copiar o link.</p><iframe class="previewframe" id="preview" title="Prévia do overlay"></iframe></div></section></main></div>
+</section></main></div>
 <p class="note">Use o link individual como Browser Source no OBS ou LiveX (1920×1080, fundo transparente). Não altere a proporção da composição da transmissão.</p></section></div>
 <script>
 /* ===== CATÁLOGO: 40 layouts reais x cenários ===== */
