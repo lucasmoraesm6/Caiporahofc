@@ -357,9 +357,9 @@ function runLivePixOverlay(){
     plasma:{accent:'#f0abfc',bg:'#190b20',ink:'#190b20',radius:'16px',border:'2px solid #d946ef',label:'PLASMA SUPPORT'}
    };
    const look=qrLooks[design]||qrLooks.classico;
-   card.style.cssText+=';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.4vh,16px);padding:clamp(8px,2vw,22px);color:#fff;text-align:center;font-family:Arial,sans-serif;';
+   card.style.cssText+=';display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;justify-items:stretch;align-items:center;gap:clamp(5px,1.2vh,12px);padding:clamp(8px,1.5vw,16px);color:#fff;text-align:center;font-family:Arial,sans-serif;';
    const heading=document.createElement('div');heading.textContent=p('tituloqr',look.label);heading.style.cssText='font-weight:900;letter-spacing:.12em;font-size:clamp(10px,2vw,22px);color:'+look.accent+';text-shadow:0 0 14px '+look.accent+'66;';
-   const qrShell=document.createElement('div');qrShell.style.cssText='box-sizing:border-box;flex:0 1 58%;width:min(78%,48vh);height:auto;max-width:100%;max-height:58%;min-height:0;aspect-ratio:1;background:#fff;border:7px solid #fff;border-radius:8px;padding:5px;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px '+look.accent+',0 8px 28px #0009;';
+   const qrShell=document.createElement('div');qrShell.style.cssText='box-sizing:border-box;grid-row:2;justify-self:center;align-self:center;width:auto;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;aspect-ratio:1;background:#fff;border:6px solid #fff;border-radius:8px;padding:4px;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px '+look.accent+',0 8px 28px #0009;';
    const qrNode=document.createElement('div');qrNode.style.cssText='box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden;';qrShell.appendChild(qrNode);
    const footer=document.createElement('div');footer.textContent=p('rodapeqr','ESCANEIE E ENVIE SEU PIX');footer.style.cssText='font-size:clamp(8px,1.5vw,15px);font-weight:800;letter-spacing:.1em;color:#f4f2fb;';
    
