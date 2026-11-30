@@ -1,0 +1,7 @@
+name = "caiporah-livepix-api"
+main = "index.js"
+compatibility_date = "2026-11-30"
+
+[[kv_namespaces]]
+binding = "EVENTS"
+id = "SUBSTITUIR_PELO_ID_DO_KV"
