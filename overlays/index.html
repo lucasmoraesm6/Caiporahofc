@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#08060b">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Overlay CAIPORAH Premium</title>
+<title>CAIPORAH Overlays Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -90,13 +90,40 @@ h1{margin:5px 0;font-size:clamp(1.15rem,3vw,1.65rem)}
 .panel>a{margin-top:10px;font-size:.82rem}
 @media(max-width:720px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.panel{padding:12px}.live-preview{height:118px}.live-preview.preview-break{height:76px}}
 @media(max-width:360px){.catalog{grid-template-columns:1fr}.live-preview{height:90px}.custom{grid-template-columns:1fr}.custom strong,.custom button{grid-column:1}}
+
+/* CAIPORAH redesign — identidade roxo, preto e prata */
+:root{--gold:#b58cff;--gold2:#e4d7ff;--bg:#07070b;--muted:#a9a7b5;--purple:#8b5cf6;--silver:#c8ccd6}
+body{background:radial-gradient(ellipse at 12% 0%,#482477 0,transparent 34%),radial-gradient(ellipse at 92% 95%,#25233a 0,transparent 38%),#07070b;color:#f4f2fa}
+.panel{border:1px solid #a78bfa66;background:linear-gradient(145deg,#171521f5,#0b0a11f7);box-shadow:0 25px 90px #000c,0 0 45px #7c3aed18}
+.mark{background:linear-gradient(135deg,#5b21b6,#c4b5fd 58%,#d8dbe5);color:#090710;box-shadow:0 10px 34px #8b5cf644}
+.eyebrow,.premium,.item b,.custom strong,.custom label,#copyStatus,.panel>a{color:#d5c4ff}
+input,select,.edit-field{border-color:#71628f;background:#111019;color:#f6f3ff}
+input:focus,.edit-field:focus{border-color:#b58cff;box-shadow:0 0 0 3px #8b5cf633}
+button{background:linear-gradient(100deg,#6d28d9,#a78bfa 58%,#c9cbd4);color:#100b1b}
+.item{border:1px solid #9b87c955;background:linear-gradient(150deg,#171522,#0b0a10);box-shadow:0 8px 24px #0005}
+.item:hover{border-color:#c4b5fd;transform:translateY(-2px)}
+.live-preview{border-color:#9b87c9;background:radial-gradient(ellipse at center,#2a2040,#08070c 75%)}
+.custom,.notice{border-color:#8b5cf644;background:#ffffff07}
+a{color:#d8c8ff}
+.catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.item{padding:12px;display:flex;flex-direction:column}
+.item button{margin-top:auto}
+.advanced{margin-top:10px;border:1px solid #8b5cf644;border-radius:10px;padding:8px;background:#090811}
+.advanced summary{cursor:pointer;color:#d7c7ff;font-size:.75rem;font-weight:800;letter-spacing:.04em}
+.advanced-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.advanced-grid label{font-size:.68rem;color:#c7c2d4;margin:0}
+.advanced-grid input,.advanced-grid select{margin-top:3px;padding:7px 8px;font-size:12px;min-height:34px}
+.advanced-grid .wide{grid-column:1/-1}
+.item .edit-label{color:#c9c3d7}
+@media(max-width:720px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+@media(max-width:390px){.catalog{grid-template-columns:1fr}.advanced-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <main class="panel">
   <div class="mark">OC</div>
-  <div class="eyebrow">Área exclusiva</div>
-  <h1>Overlay CAIPORAH</h1>
+  <div class="eyebrow">CAIPORAH CREATOR STUDIO</div>
+  <h1>CAIPORAH OVERLAYS</h1>
   <div class="premium">♛ PREMIUM · ACESSO COM SENHA</div>
   <p>Digite a senha de acesso para entrar na central de overlays do CAIPORAH.</p>
   <form id="access-form">
@@ -132,6 +159,24 @@ function showAccess(){
   unlocked.style.display='block';
   document.querySelector('.notice').textContent='Acesso liberado nesta aba. Feche a aba para encerrar a sessão.';
   document.querySelectorAll('.item').forEach(card=>{
+    if(!card.querySelector('.advanced')){
+      const advanced=document.createElement('details');
+      advanced.className='advanced';
+      advanced.innerHTML='<summary>⚙ AJUSTES AVANÇADOS</summary><div class="advanced-grid">'+
+        '<label>Fonte<select class="edit-field" data-param="fonte"><option value="outfit">Outfit</option><option value="unbounded">Unbounded</option><option value="arial">Arial</option><option value="roboto">Roboto</option><option value="montserrat">Montserrat</option></select></label>'+
+        '<label>Tamanho do texto<input class="edit-field" data-param="tamanho" type="number" min="10" max="96" value="22"></label>'+
+        '<label>Escala (%)<input class="edit-field" data-param="escala" type="number" min="50" max="200" value="100"></label>'+
+        '<label>Opacidade (%)<input class="edit-field" data-param="opacidade" type="number" min="15" max="100" value="100"></label>'+
+        '<label>Cor do texto<input class="edit-field" data-param="textcolor" type="color" value="#ffffff"></label>'+
+        '<label>Fundo personalizado<input class="edit-field" data-param="fundo" type="color" value="#09090f"></label>'+
+        '<label>Arredondamento<input class="edit-field" data-param="raio" type="number" min="0" max="48" value="12"></label>'+
+        '<label>Sombra<select class="edit-field" data-param="sombra"><option value="on">Ativada</option><option value="off">Desativada</option></select></label>'+
+        '<label>Posição horizontal (px)<input class="edit-field" data-param="posx" type="number" min="-900" max="900" value="0"></label>'+
+        '<label>Posição vertical (px)<input class="edit-field" data-param="posy" type="number" min="-500" max="500" value="0"></label>'+
+        '</div>';
+      const copy=card.querySelector('[data-link]');
+      if(copy)card.insertBefore(advanced,copy);else card.appendChild(advanced);
+    }
     const preview=card.querySelector('.live-preview');
     const updatePreview=()=>{
       if(!preview)return;
@@ -140,7 +185,7 @@ function showAccess(){
         if(field.value.trim())url.searchParams.set(field.dataset.param,field.value.trim());
         else url.searchParams.delete(field.dataset.param);
       });
-      url.searchParams.set('v','8200');
+      url.searchParams.set('v','8300');
       preview.src=url.href;
     };
     card.querySelectorAll('[data-param]').forEach(field=>{
@@ -155,7 +200,7 @@ const overlayBase=new URL('overlay.html',location.href);
 async function copyOverlay(type,card){
   const url=new URL(overlayBase);
   url.searchParams.set('tipo',type);
-  url.searchParams.set('v','7200');
+  url.searchParams.set('v','8300');
   if(card)card.querySelectorAll('[data-param]').forEach(field=>{if(field.value.trim())url.searchParams.set(field.dataset.param,field.value.trim());});
   const value=url.href;
   try{await navigator.clipboard.writeText(value);document.getElementById('copyStatus').textContent='Link copiado: '+value;}
