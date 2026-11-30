@@ -53,3 +53,24 @@ jobs:
           grep -q 'id="preview"' overlays/index.html
           grep -q 'id="categories"' overlays/index.html
           echo "Transparent renderer, preview, categories and copy-link controls are present."
+      - name: Validate QR frame geometry and content
+        run: |
+          node - <<'NODE'
+          const fs=require('fs');
+          const html=fs.readFileSync('overlays/index.html','utf8');
+          const models=['classico','neon','prata','glass','esports','minimal','cyber','pulse','royal','holo','matrix','orbit','diamond','shadow','aurora','plasma'];
+          const qrStart=html.indexOf("qr:[['design'");
+          const qrEnd=html.indexOf("alert:[",qrStart);
+          const qrDefs=qrStart>=0&&qrEnd>qrStart?html.slice(qrStart,qrEnd):'';
+          const checks=[
+            ['responsive square frame',(html.match(/min\\(24vw,44vh\\)/g)||[]).length===2],
+            ['fixed lower-left anchor',html.includes("const x=kind==='livepix-qr'?3")&&html.includes("const y=kind==='livepix-qr'?52")],
+            ['square QR constrained by grid',html.includes('width:auto;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;aspect-ratio:1')],
+            ['single centered caption',html.includes("heading.textContent='Escaneie o QR Code'")&&html.includes('justify-content:center')],
+            ['16 independent frame styles',models.every(n=>html.includes('.qr-card.qr-'+n+'{'))],
+            ['QR editor exposes only frame selection',(qrDefs.match(/\\['/g)||[]).length===1],
+            ['old QR widget removed',!html.includes('1fd74c9e-bc6e-424f-a5c1-8cc5faad8002')],
+            ['no extra Matrix lettering',!html.includes('content:"0101 0010"')]
+          ];
+          for(const [name,ok] of checks){console.log((ok?'PASS ':'FAIL ')+name);if(!ok)process.exitCode=1;}
+          NODE
