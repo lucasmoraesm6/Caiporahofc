@@ -302,12 +302,14 @@ function runLivePixOverlay(){
  stage.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;background:transparent;pointer-events:none;';
  const defaults={
   goal:'https://widget.livepix.gg/embed/94cc2362-d0a9-45b4-8e4a-8059c0889b28',
-  'livepix-qr':'https://widget.livepix.gg/embed/1fd74c9e-bc6e-424f-a5c1-8cc5faad8002',
   'livepix-alert':'https://widget.livepix.gg/embed/838f81fb-f135-44de-9117-490faea3e71d'
  };
- const src=p('widgeturl',defaults[kind]||'');
- let valid=false;try{const u=new URL(src);valid=u.protocol==='https:'&&u.hostname==='widget.livepix.gg';}catch(e){}
- if(!valid){document.body.appendChild(stage);return;}
+ // QR LivePix é exclusivamente o QR próprio do CAIPORAH. Não carrega nem aceita o widget antigo.
+ const src=kind==='livepix-qr'?'':p('widgeturl',defaults[kind]||'');
+ if(kind!=='livepix-qr'){
+  let valid=false;try{const u=new URL(src);valid=u.protocol==='https:'&&u.hostname==='widget.livepix.gg';}catch(e){}
+  if(!valid){document.body.appendChild(stage);return;}
+ }
  const autoFit=p('ajuste')==='auto';
  const autoSize=kind==='goal'?{w:62,h:76,x:19,y:12}:kind==='livepix-qr'?{w:32,h:56,x:34,y:20}:{w:36,h:46,x:32,y:18};
  // O QR personalizado já nasce centralizado e dimensionado; migra também links antigos com os valores padrão anteriores.
