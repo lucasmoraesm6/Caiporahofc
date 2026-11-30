@@ -1,0 +1,43 @@
+name: Validate CAIPORAH overlays redesign
+
+on:
+  push:
+    branches: [redesign-overlays-caiporah]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Extract and syntax-check inline JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ("overlays/index.html", "overlays/overlay.html"):
+              html = Path(name).read_text()
+              scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.S | re.I)
+              if not scripts:
+                  raise SystemExit(f"No inline JavaScript found in {name}")
+              for i, script in enumerate(scripts):
+                  Path(f"/tmp/{Path(name).stem}-{i}.js").write_text(script)
+          PY
+          node --check /tmp/index-0.js
+          node --check /tmp/overlay-0.js
+      - name: Verify required editor and transparent-source features
+        run: |
+          grep -q 'id="overlaySearch"' overlays/index.html
+          grep -q 'id="overlayCategory"' overlays/index.html
+          grep -q 'tipo=pix' overlays/index.html
+          grep -q 'navigator.clipboard.writeText' overlays/index.html
+          grep -q 'background:transparent!important' overlays/overlay.html
+          grep -q 'overlay-source.is-active' overlays/overlay.html
+          echo "Editor search, categories, PIX card, copy links and transparent renderer are present."
