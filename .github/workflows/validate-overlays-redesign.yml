@@ -63,12 +63,12 @@ jobs:
           const qrEnd=html.indexOf("alert:[",qrStart);
           const qrDefs=qrStart>=0&&qrEnd>qrStart?html.slice(qrStart,qrEnd):'';
           const checks=[
-            ['responsive square frame',(html.match(/min\\(24vw,44vh\\)/g)||[]).length===2],
+            ['responsive square frame',(html.split('min(24vw,44vh)').length-1)===2],
             ['fixed lower-left anchor',html.includes("const x=kind==='livepix-qr'?3")&&html.includes("const y=kind==='livepix-qr'?52")],
             ['square QR constrained by grid',html.includes('width:auto;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;aspect-ratio:1')],
             ['single centered caption',html.includes("heading.textContent='Escaneie o QR Code'")&&html.includes('justify-content:center')],
             ['16 independent frame styles',models.every(n=>html.includes('.qr-card.qr-'+n+'{'))],
-            ['QR editor exposes only frame selection',(qrDefs.match(/\\['/g)||[]).length===1],
+            ['QR editor exposes only frame selection',(qrDefs.split("['").length-1)===1],
             ['old QR widget removed',!html.includes('1fd74c9e-bc6e-424f-a5c1-8cc5faad8002')],
             ['no extra Matrix lettering',!html.includes('content:"0101 0010"')]
           ];
