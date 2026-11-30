@@ -298,6 +298,7 @@ const tk=an.querySelector('.tk');if(tk&&P('movimento','yes')==='yes')tk.animate(
 /* ===== LIVEPIX: WIDGETS OFICIAIS EM OVERLAYS INDEPENDENTES ===== */
 function runLivePixOverlay(){
  const p=(k,d='')=>Q.get(k)||d,kind=p('tipo'),stage=document.createElement('div');
+ if(kind==='livepix-alert' && p('modo','oficial')==='personalizado'){runCustomLivePixAlerts();return;}
  stage.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;background:transparent;pointer-events:none;';
  const defaults={
   goal:'https://widget.livepix.gg/embed/94cc2362-d0a9-45b4-8e4a-8059c0889b28',
@@ -349,6 +350,57 @@ function runLivePixOverlay(){
   setTimeout(()=>{animate(true);},delay);
  }
 }
+/* ===== ALERTAS PERSONALIZADOS: EVENTOS REAIS DO WEBHOOK ===== */
+function runCustomLivePixAlerts(){
+ const api=pSafe('apiurl','https://caiporah-livepix-api.lucasmoraes-m2.workers.dev/api/events');
+ const stage=document.createElement('div');
+ stage.style.cssText='position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:flex-end;padding:4vh 4vw;pointer-events:none;overflow:hidden;background:transparent';
+ document.body.appendChild(stage);
+ const card=document.createElement('section');
+ card.style.cssText='width:min(560px,92vw);padding:24px 28px;border:1px solid #a78bfa;border-left:6px solid #c4b5fd;border-radius:18px;background:linear-gradient(135deg,#111019f5,#241936f2);box-shadow:0 18px 60px #000b,0 0 30px #8b5cf655;color:#fff;font-family:Arial,sans-serif;opacity:0;transform:translateX(120%);';
+ const brand=document.createElement('div');brand.textContent='CAIPORAH • LIVEPIX';brand.style.cssText='font-size:12px;letter-spacing:.18em;color:#c4b5fd;font-weight:900';
+ const title=document.createElement('h1');title.textContent='NOVO APOIO';title.style.cssText='font-size:clamp(24px,4vw,42px);margin:10px 0;color:#fff';
+ const who=document.createElement('div');who.style.cssText='font-size:clamp(18px,2.5vw,28px);font-weight:900';
+ const amount=document.createElement('div');amount.style.cssText='font-size:clamp(24px,3vw,36px);font-weight:900;color:#c4b5fd;margin-top:8px';
+ const message=document.createElement('p');message.style.cssText='font-size:clamp(14px,1.8vw,20px);line-height:1.4;color:#e5e1ee;margin:12px 0 0;overflow-wrap:anywhere';
+ card.append(brand,title,who,amount,message);stage.appendChild(card);
+ const duration=Math.max(4,Math.min(90,Number(pSafe('duracao','12'))||12))*1000;
+ const speed=Math.max(150,Math.min(5000,Number(pSafe('velocidade','650'))||650));
+ let seen=new Set(),busy=false,hideTimer=0;
+ function pSafe(k,d){return Q.get(k)||d}
+ function read(o,keys){for(const k of keys){if(o&&o[k]!=null&&String(o[k]).trim()!=='')return o[k]}return ''}
+ function extract(record){
+  const d=record&&record.data||{};
+  const nested=d.data||d.resource||{};
+  const name=read(d,['username','name','sender_name','display_name','payer_name','from'])||read(nested,['username','name','sender_name','display_name'])||'Apoiador';
+  const amountValue=read(d,['amount','value','total','formatted_amount'])||read(nested,['amount','value','total']);
+  const currency=read(d,['currency','currency_code'])||'BRL';
+  const msg=read(d,['message','text','content'])||read(nested,['message','text','content']);
+  let formatted='';
+  if(typeof amountValue==='number')formatted=new Intl.NumberFormat('pt-BR',{style:'currency',currency:/^[A-Z]{3}$/.test(currency)?currency:'BRL'}).format(amountValue>100000?amountValue/100:amountValue);
+  else if(amountValue)formatted=String(amountValue);
+  return {id:String(record.id||record.receivedAt||JSON.stringify(record).slice(0,80)),name:String(name),amount:formatted,message:String(msg||'Obrigado por fortalecer a comunidade!')};
+ }
+ function show(record){
+  const data=extract(record);if(seen.has(data.id))return;seen.add(data.id);
+  if(seen.size>80)seen=new Set([...seen].slice(-40));
+  who.textContent=data.name;amount.textContent=data.amount;message.textContent=data.message;
+  title.textContent=record.type==='message'?'NOVA MENSAGEM':'NOVO APOIO';
+  card.animate([{opacity:0,transform:'translateX(120%)'},{opacity:1,transform:'translateX(0)'}],{duration:speed,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+  clearTimeout(hideTimer);hideTimer=setTimeout(()=>card.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX(120%)'}],{duration:speed,easing:'ease-in',fill:'forwards'}),duration);
+ }
+ async function poll(){
+  if(busy)return;busy=true;
+  try{
+   const r=await fetch(api,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+   const j=await r.json();if(!j.ok)throw new Error('API indisponível');
+   const candidates=[j.payment,j.message].filter(Boolean).sort((a,b)=>String(a.receivedAt||'').localeCompare(String(b.receivedAt||'')));
+   for(const event of candidates)show(event);
+  }catch(e){console.warn('CAIPORAH LivePix:',e.message)}
+  finally{busy=false}
+ }
+ poll();setInterval(poll,5000);
+}
 /* ===== ESTÚDIO ===== */
 function runStudio(){
 const HASH='c7f6f8b13fd7af3539c062e9882f07180f5716e36494e14c7a2b5d139e497ca9',$=id=>document.getElementById(id),items=[];
@@ -364,7 +416,7 @@ const defs=[['nome','Nome / usuário','Lucas Moraes','text'],['marca','Marca / c
 const SPECIAL_DEFS={
 goal:[['widgeturl','Widget oficial LivePix','https://widget.livepix.gg/embed/94cc2362-d0a9-45b4-8e4a-8059c0889b28','url'],['largura','Largura (% da tela)','100','number'],['altura','Altura (% da tela)','100','number'],['posx','Posição horizontal (%)','0','number'],['posy','Posição vertical (%)','0','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number']],
 qr:[['widgeturl','Widget oficial QR LivePix','https://widget.livepix.gg/embed/1fd74c9e-bc6e-424f-a5c1-8cc5faad8002','url'],['largura','Largura (% da tela)','42','number'],['altura','Altura (% da tela)','72','number'],['posx','Posição horizontal (%)','52','number'],['posy','Posição vertical (%)','18','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number'],['intervalo','Intervalo entre aparições','120','select:120,180'],['duracao','Tempo visível (segundos)','30','select:15,20,30,45,60,90']],
-alert:[['widgeturl','Widget oficial de notificações LivePix','https://widget.livepix.gg/embed/838f81fb-f135-44de-9117-490faea3e71d','url'],['largura','Largura (% da tela)','42','number'],['altura','Altura (% da tela)','72','number'],['posx','Posição horizontal (%)','52','number'],['posy','Posição vertical (%)','8','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number']],
+alert:[['modo','Fonte das notificações','oficial','select:oficial,personalizado'],['apiurl','API de eventos LivePix','https://caiporah-livepix-api.lucasmoraes-m2.workers.dev/api/events','url'],['duracao','Tempo visível (segundos)','12','number'],['widgeturl','Widget oficial de notificações LivePix','https://widget.livepix.gg/embed/838f81fb-f135-44de-9117-490faea3e71d','url'],['largura','Largura (% da tela)','42','number'],['altura','Altura (% da tela)','72','number'],['posx','Posição horizontal (%)','52','number'],['posy','Posição vertical (%)','8','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number']],
 };
 const MIDS=['motionIn','motionOut','motionSpeed','showFor','startAfter','tickerSpeed','motionLoop','tickerMove'],MK={motionIn:'entrada',motionOut:'saida',motionSpeed:'velocidade',showFor:'tempo',startAfter:'atraso',tickerSpeed:'rolagem',motionLoop:'repetir',tickerMove:'movimento'};
 function makeUrl(){let u=new URL(location.href.split('?')[0].split('#')[0]);u.searchParams.set('tipo',selected.id);document.querySelectorAll('[data-field]').forEach(f=>{if(f.dataset.color==='1'&&f.dataset.touched!=='1')return;if(f.value.trim())u.searchParams.set(f.dataset.field,f.value.trim())});MIDS.forEach(id=>u.searchParams.set(MK[id],$(id).value));u.searchParams.set('v','motion2');return u.href}
