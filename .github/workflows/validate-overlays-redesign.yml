@@ -1,11 +1,14 @@
 name: Validate CAIPORAH overlay studio
+
 on:
   push:
-    branches: [main, overlays-50-creative-studio]
+    branches: [main]
   pull_request:
     branches: [main]
+
 permissions:
   contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -13,64 +16,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Check JavaScript syntax
+          node-version: 22
+      - name: Validate catalog, aliases, QR and inline scripts
+        run: node scripts/verify-project.mjs
+      - name: Execute all overlay render combinations
+        run: node scripts/render-matrix.mjs
+      - name: Test LivePix Worker queue, deduplication and statistics
+        working-directory: livepix-worker
         run: |
-          node --check overlays/catalog.js
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          for name in ("overlays/index.html", "overlays/overlay.html"):
-              html = Path(name).read_text()
-              scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, re.S | re.I)
-              inline = [s for s in scripts if s.strip()]
-              if not inline:
-                  raise SystemExit(f"No inline JavaScript in {name}")
-              for i, script in enumerate(inline):
-                  Path(f"/tmp/{Path(name).stem}-{i}.js").write_text(script)
-          PY
-          node --check /tmp/index-0.js
-          node --check /tmp/overlay-0.js
-      - name: Validate catalog integrity and renderer coverage
-        run: |
-          node - <<'NODE'
-          const fs=require('fs'),vm=require('vm');
-          const context={window:{}};vm.createContext(context);
-          vm.runInContext(fs.readFileSync('overlays/catalog.js','utf8'),context);
-          const items=context.window.CAIPORAH_OVERLAYS;
-          if(items.length<50) throw new Error('Expected at least 50 overlays; found '+items.length);
-          const ids=items.map(x=>x.id);
-          if(new Set(ids).size!==ids.length) throw new Error('Duplicate overlay IDs');
-          const html=fs.readFileSync('overlays/overlay.html','utf8');
-          for(const id of ['ticker','lower','live','social','break','pix','camera']) if(!ids.includes(id)) throw new Error('Missing legacy ID '+id);
-          for(const layout of ['ticker','lower','badge','social','fullscreen','countdown','frame','alert','progress','stat','panel','list','chat','quote','versus','score','banner','sponsors','watermark']) if(!html.includes("case'"+layout+"'")) throw new Error('Missing renderer layout '+layout);
-          console.log('Validated '+items.length+' unique overlays and renderer layout families.');
-          NODE
-      - name: Verify transparent browser source and editor controls
-        run: |
-          grep -q 'background:transparent!important' overlays/overlay.html
-          grep -q 'navigator.clipboard.writeText' overlays/index.html
-          grep -q 'id="preview"' overlays/index.html
-          grep -q 'id="categories"' overlays/index.html
-          echo "Transparent renderer, preview, categories and copy-link controls are present."
-      - name: Validate QR frame geometry and content
-        run: |
-          node - <<'NODE'
-          const fs=require('fs');
-          const html=fs.readFileSync('overlays/index.html','utf8');
-          const models=['classico','neon','prata','glass','esports','minimal','cyber','pulse','royal','holo','matrix','orbit','diamond','shadow','aurora','plasma'];
-          const qrStart=html.indexOf("qr:[['design'");
-          const qrEnd=html.indexOf("alert:[",qrStart);
-          const qrDefs=qrStart>=0&&qrEnd>qrStart?html.slice(qrStart,qrEnd):'';
-          const checks=[
-            ['responsive square frame',(html.split('min(24vw,44vh)').length-1)===2],
-            ['fixed lower-left anchor',html.includes("const x=kind==='livepix-qr'?3")&&html.includes("const y=kind==='livepix-qr'?52")],
-            ['square QR constrained by grid',html.includes('width:auto;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;aspect-ratio:1')],
-            ['single centered caption',html.includes("heading.textContent='Escaneie o QR Code'")&&html.includes('justify-content:center')],
-            ['16 independent frame styles',models.every(n=>html.includes('.qr-card.qr-'+n+'{'))],
-            ['QR editor exposes only frame selection',(qrDefs.split("['").length-1)===1],
-            ['old QR widget removed',!html.includes('1fd74c9e-bc6e-424f-a5c1-8cc5faad8002')],
-            ['no extra Matrix lettering',!html.includes('content:"0101 0010"')]
-          ];
-          for(const [name,ok] of checks){console.log((ok?'PASS ':'FAIL ')+name);if(!ok)process.exitCode=1;}
-          NODE
+          npm run check
+          npm test
