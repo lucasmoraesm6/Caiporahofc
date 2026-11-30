@@ -376,7 +376,8 @@ function runLivePixOverlay(){
  const card=document.createElement('div');
  if(kind==='livepix-qr')card.className='qr-card qr-'+design;
  const cardWidth=kind==='livepix-qr'?'min(24vw,44vh)':width+'%';
- const cardHeight=kind==='livepix-qr'?'min(24vw,44vh)':height+'%';\n card.style.cssText='position:absolute;left:'+x+'%;top:'+y+'%;width:'+cardWidth+';height:'+cardHeight+';transform:scale('+scale+');transform-origin:top left;opacity:'+opacity+';overflow:visible;pointer-events:none;visibility:hidden;';
+ const cardHeight=kind==='livepix-qr'?'min(24vw,44vh)':height+'%';
+ card.style.cssText='position:absolute;left:'+x+'%;top:'+y+'%;width:'+cardWidth+';height:'+cardHeight+';transform:scale('+scale+');transform-origin:top left;opacity:'+opacity+';overflow:visible;pointer-events:none;visibility:hidden;';
  const themes={
  classico:{border:'1px solid #a78bfa',background:'linear-gradient(135deg,#171126,#090811)',shadow:'0 14px 45px #000a',radius:'18px',padding:'10px'},
  neon:{border:'2px solid #c084fc',background:'#10091b',shadow:'0 0 22px #a855f7,0 0 55px #7c3aed66',radius:'8px',padding:'8px'},
