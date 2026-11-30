@@ -83,14 +83,14 @@ ul,ol{margin:.4em 0 0;padding-left:1.2em;font-weight:700}.mono{font-family:monos
 .m-tech .box{border-radius:2px;border-left:7px solid var(--a)}
 
 /* ===== CENÁRIO EXTERNO: AURORA, ARQUITETURA E METAL ===== */
-body:not(.ov) .shell:before{content:"";position:fixed;z-index:-1;pointer-events:none;left:50%;top:50%;width:min(86vw,920px);height:min(86vw,920px);transform:translate(-50%,-50%);border:1px solid #c7b8df12;border-radius:50%;box-shadow:0 0 0 34px #a78bfa05,0 0 0 92px #c4b5fd04,0 0 90px #8b5cf610;opacity:.9}
-body:not(.ov) .shell:after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;background:
+html:not(.ov) body .shell:before{content:"";position:fixed;z-index:-1;pointer-events:none;left:50%;top:50%;width:min(86vw,920px);height:min(86vw,920px);transform:translate(-50%,-50%);border:1px solid #c7b8df12;border-radius:50%;box-shadow:0 0 0 34px #a78bfa05,0 0 0 92px #c4b5fd04,0 0 90px #8b5cf610;opacity:.9}
+html:not(.ov) body .shell:after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;background:
 linear-gradient(90deg,transparent 0 7%,#b9a8d51c 7.04%,transparent 7.12% 92.88%,#b9a8d51c 92.96%,transparent 93%),
 linear-gradient(180deg,transparent 0 12%,#b9a8d510 12.05%,transparent 12.12% 87.88%,#b9a8d510 87.95%,transparent 88%),
 radial-gradient(ellipse 28% 1px at 50% 13%,#c4b5fd55,transparent 75%),
 radial-gradient(ellipse 28% 1px at 50% 87%,#c4b5fd44,transparent 75%);opacity:.75}
-@media(max-width:600px){body:not(.ov) .shell:before{width:125vw;height:125vw;top:48%;opacity:.6}body:not(.ov) .shell:after{opacity:.4}}
-@media(prefers-reduced-motion:no-preference){body:not(.ov){background-size:100% 100%;animation:ambient-breathe 14s ease-in-out infinite alternate}}
+@media(max-width:600px){html:not(.ov) body .shell:before{width:125vw;height:125vw;top:48%;opacity:.6}html:not(.ov) body .shell:after{opacity:.4}}
+@media(prefers-reduced-motion:no-preference){html:not(.ov) body{background-size:100% 100%;animation:ambient-breathe 14s ease-in-out infinite alternate}}
 @keyframes ambient-breathe{from{filter:brightness(.92)}to{filter:brightness(1.08)}}
 /* ===== LOGIN CAIPORAH: PRETO / ROXO / PRATA — ANIMAÇÕES ===== */
 .login{position:relative;isolation:isolate;max-width:430px;margin:clamp(34px,7vh,76px) auto 50px;padding:30px 28px 26px;background:linear-gradient(145deg,#17151f 0%,#0b0a11 56%,#191326 100%);border:1px solid #665184;border-radius:19px;box-shadow:0 24px 70px #000b,0 0 35px #7c3aed30;overflow:hidden;animation:login-arrive .9s cubic-bezier(.2,.8,.2,1) both}
