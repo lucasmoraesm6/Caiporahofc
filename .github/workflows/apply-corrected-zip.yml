@@ -1,4 +1,5 @@
 name: Apply validated CAIPORAH ZIP
+# Trigger verification and Pages publish after source synchronization
 
 on:
   push:
