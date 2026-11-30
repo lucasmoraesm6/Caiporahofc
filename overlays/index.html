@@ -221,7 +221,8 @@ function filterOverlays(){
 }
 overlaySearch?.addEventListener('input',filterOverlays);
 overlayCategory?.addEventListener('change',filterOverlays);
-\nconst overlayBase=new URL('overlay.html',location.href);
+
+const overlayBase=new URL('overlay.html',location.href);
 async function copyOverlay(type,card){
   const url=new URL(overlayBase);
   url.searchParams.set('tipo',type);
