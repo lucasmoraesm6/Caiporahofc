@@ -1,7 +1,7 @@
 name: Validate CAIPORAH overlay studio
 on:
   push:
-    branches: [overlays-50-creative-studio]
+    branches: [main, overlays-50-creative-studio]
   pull_request:
     branches: [main]
 permissions:
