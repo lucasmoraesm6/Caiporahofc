@@ -94,6 +94,22 @@ export default {
       }
     }
 
+    // One-time, idempotent setup: creates only this Worker's fixed webhook URL.
+    if (url.pathname === "/api/webhook-register" && request.method === "GET") {
+      try {
+        const token = await accessToken(env);
+        const webhookUrl = new URL("/webhook/livepix", url.origin).toString();
+        const existing = await livepix("/v2/webhooks?limit=100", token);
+        const hooks = Array.isArray(existing.data) ? existing.data : [];
+        const found = hooks.find(h => h.url === webhookUrl);
+        if (found) return json({ ok: true, stage: "webhook-already-registered", registered: true, webhook: webhookUrl, total: hooks.length });
+        const created = await livepix("/v2/webhooks", token, { method: "POST", body: JSON.stringify({ url: webhookUrl }) });
+        return json({ ok: true, stage: "webhook-registered", registered: true, webhook: webhookUrl, webhookId: created?.data?.id || null });
+      } catch (error) {
+        return json({ ok: false, error: error.message }, 502);
+      }
+    }
+
     if (url.pathname === "/webhook/livepix" && request.method === "POST") {
       try {
         const event = await request.json();
