@@ -135,6 +135,21 @@ radial-gradient(ellipse 28% 1px at 50% 87%,#c4b5fd44,transparent 75%);opacity:.7
 @keyframes status-pulse{50%{opacity:.35;box-shadow:0 0 2px #a78bfa}}
 @media(prefers-reduced-motion:reduce){.login,.login:before,.login:after,.login-mark,.login-mark:before,.login-particles i,.login-rule,.login button:before,.login-foot:before{animation:none!important}}
 @media(max-width:480px){.login{margin:28px 8px 40px;padding:25px 20px 22px;border-radius:16px}.login-mark{width:64px;height:64px}}
+
+/* EFEITOS VISUAIS QR CAIPORAH */
+.qr-fx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.8}
+.qr-fx .smoke{position:absolute;width:72%;height:42%;left:14%;top:28%;border-radius:50%;background:radial-gradient(ellipse at 35% 50%,#c4b5fd35,transparent 62%),radial-gradient(ellipse at 70% 45%,#a78bfa30,transparent 65%);filter:blur(17px);animation:qr-smoke 8s ease-in-out infinite alternate}
+.qr-fx .smoke.two{left:-20%;top:55%;animation-delay:-4s;opacity:.65}
+.qr-fx .bolt{position:absolute;top:-15%;height:55%;width:2px;left:18%;opacity:0;background:linear-gradient(180deg,transparent,#fff,#c4b5fd,transparent);filter:drop-shadow(0 0 5px #c084fc);transform:rotate(22deg);animation:qr-bolt 5.5s steps(1,end) infinite}
+.qr-fx .bolt.two{left:82%;height:68%;transform:rotate(-18deg);animation-delay:2.7s}
+.qr-fx .burst{position:absolute;width:5px;height:5px;left:16%;top:20%;border-radius:50%;background:#fff;box-shadow:0 0 0 0 #c4b5fd,0 0 18px 5px #a78bfa;animation:qr-burst 3.8s ease-out infinite}
+.qr-fx .burst.two{left:84%;top:76%;animation-delay:1.9s}
+.qr-fx .spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #c4b5fd;animation:qr-spark 4s ease-in-out infinite}
+@keyframes qr-smoke{0%{transform:translate(-8%,8%) scale(.8);opacity:.25}100%{transform:translate(12%,-9%) scale(1.18);opacity:.7}}
+@keyframes qr-bolt{0%,78%,100%{opacity:0}79%{opacity:1}80%{opacity:.12}81%{opacity:.95}83%{opacity:0}}
+@keyframes qr-burst{0%,45%,100%{opacity:0;transform:scale(.2)}48%{opacity:1;transform:scale(1);box-shadow:0 0 0 8px #c4b5fd33,0 0 0 18px #c4b5fd15,0 0 22px 8px #a78bfa}68%{opacity:0;transform:scale(.1)}}
+@keyframes qr-spark{0%,100%{opacity:0;transform:translateY(12px) scale(.4)}45%{opacity:.9}70%{opacity:0;transform:translateY(-25px) scale(1.4)}}
+@media(prefers-reduced-motion:reduce){.qr-fx *{animation:none!important}}
 </style></head><body>
 <div class="shell">
 <section class="hero"><div class="eyebrow">STREAM GRAPHICS WORKSHOP</div><h1>CAIPORAH OVERLAYS</h1><p class="muted"><span id="heroN"></span> overlays prontos, com editor individual, prévia ao vivo, animações e links independentes.</p></section>
@@ -311,12 +326,12 @@ function runLivePixOverlay(){
   if(!valid){document.body.appendChild(stage);return;}
  }
  const autoFit=kind!=='livepix-qr'&&p('ajuste')==='auto';
- const autoSize=kind==='goal'?{w:62,h:76,x:19,y:12}:kind==='livepix-qr'?{w:32,h:56,x:34,y:20}:{w:36,h:46,x:32,y:18};
+ const autoSize=kind==='goal'?{w:62,h:76,x:19,y:12}:kind==='livepix-qr'?{w:24,h:44,x:3,y:52}:{w:36,h:46,x:32,y:18};
  // O QR usa tamanho e posição fixos; somente o modelo de moldura é selecionável.
- const width=kind==='livepix-qr'?32:Math.max(10,Math.min(100,Number(p('largura',autoFit?autoSize.w:kind==='goal'?'100':'42'))));
- const height=kind==='livepix-qr'?56:Math.max(10,Math.min(100,Number(p('altura',autoFit?autoSize.h:kind==='goal'?'100':'72'))));
- const x=kind==='livepix-qr'?34:Math.max(-100,Math.min(100,Number(p('posx',autoFit?autoSize.x:'0'))));
- const y=kind==='livepix-qr'?20:Math.max(-100,Math.min(100,Number(p('posy',autoFit?autoSize.y:'0'))));
+ const width=kind==='livepix-qr'?24:Math.max(10,Math.min(100,Number(p('largura',autoFit?autoSize.w:kind==='goal'?'100':'42'))));
+ const height=kind==='livepix-qr'?44:Math.max(10,Math.min(100,Number(p('altura',autoFit?autoSize.h:kind==='goal'?'100':'72'))));
+ const x=kind==='livepix-qr'?3:Math.max(-100,Math.min(100,Number(p('posx',autoFit?autoSize.x:'0'))));
+ const y=kind==='livepix-qr'?52:Math.max(-100,Math.min(100,Number(p('posy',autoFit?autoSize.y:'0'))));
  const scale=kind==='livepix-qr'?1:Math.max(10,Math.min(200,Number(p('escala','100'))))/100;
  const opacity=kind==='livepix-qr'?1:Math.max(0,Math.min(100,Number(p('opacidade','100'))))/100;
  const card=document.createElement('div');
@@ -340,7 +355,7 @@ function runLivePixOverlay(){
   else{
    const qrLooks={
     classico:{accent:'#a78bfa',bg:'#100d19',ink:'#171126',radius:'18px',border:'1px solid #a78bfa',label:'APOIE A LIVE'},
-    neon:{accent:'#c084fc',bg:'#10091b',ink:'#12091e',radius:'9px',border:'2px solid #c084fc',label:'PIX • AO VIVO'},
+    neon:{accent:'#c084fc',bg:'#10091b',ink:'#09000f',radius:'9px',border:'2px solid #c084fc',label:'PIX • AO VIVO'},
     prata:{accent:'#e2e8f0',bg:'#17191f',ink:'#111827',radius:'12px',border:'2px solid #cbd5e1',label:'APOIE O CANAL'},
     glass:{accent:'#e9d5ff',bg:'#242033',ink:'#171126',radius:'22px',border:'1px solid #ffffff88',label:'OBRIGADO PELO APOIO'},
     esports:{accent:'#a78bfa',bg:'#0c0915',ink:'#100b1d',radius:'4px',border:'3px solid #8b5cf6',label:'SCAN • SUPPORT'},
@@ -357,15 +372,19 @@ function runLivePixOverlay(){
     plasma:{accent:'#f0abfc',bg:'#190b20',ink:'#190b20',radius:'16px',border:'2px solid #d946ef',label:'PLASMA SUPPORT'}
    };
    const look=qrLooks[design]||qrLooks.classico;
-   card.style.cssText+=';display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;justify-items:stretch;align-items:center;gap:clamp(5px,1.2vh,12px);padding:clamp(8px,1.5vw,16px);color:#fff;text-align:center;font-family:Arial,sans-serif;';
-   const heading=document.createElement('div');heading.textContent=p('tituloqr',look.label);heading.style.cssText='font-weight:900;letter-spacing:.12em;font-size:clamp(10px,2vw,22px);color:'+look.accent+';text-shadow:0 0 14px '+look.accent+'66;';
-   const qrShell=document.createElement('div');qrShell.style.cssText='box-sizing:border-box;grid-row:2;justify-self:center;align-self:center;width:auto;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;aspect-ratio:1;background:#fff;border:6px solid #fff;border-radius:8px;padding:4px;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px '+look.accent+',0 8px 28px #0009;';
-   const qrNode=document.createElement('div');qrNode.style.cssText='box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden;';qrShell.appendChild(qrNode);
-   const footer=document.createElement('div');footer.textContent=p('rodapeqr','ESCANEIE E ENVIE SEU PIX');footer.style.cssText='font-size:clamp(8px,1.5vw,15px);font-weight:800;letter-spacing:.1em;color:#f4f2fb;';
+   card.style.cssText+=';display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;justify-items:stretch;align-items:center;gap:clamp(3px,.65vh,7px);padding:clamp(5px,.7vw,9px);color:#fff;text-align:center;font-family:Arial,sans-serif;';
+   const heading=document.createElement('div');heading.textContent=p('tituloqr',look.label);heading.style.cssText='font-weight:900;letter-spacing:.12em;font-size:clamp(8px,1.15vw,14px);color:'+look.accent+';text-shadow:0 0 14px '+look.accent+'66;';
+   const qrShell=document.createElement('div');qrShell.style.cssText='box-sizing:border-box;grid-row:2;justify-self:center;align-self:center;width:auto;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;aspect-ratio:1;background:#fff;position:relative;border:3px solid #fff;border-radius:6px;padding:2px;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px '+look.accent+',0 8px 28px #0009;';
+   const qrNode=document.createElement('div');qrNode.style.cssText='box-sizing:border-box;position:relative;width:100%;height:100%;min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden;';qrShell.appendChild(qrNode);
+   const footer=document.createElement('div');footer.textContent=p('rodapeqr','ESCANEIE E ENVIE SEU PIX');footer.style.cssText='font-size:clamp(7px,.85vw,10px);font-weight:800;letter-spacing:.1em;color:#f4f2fb;';
    
    card.style.border=look.border;card.style.background=look.bg;card.style.borderRadius=look.radius;
    qrShell.style.boxShadow='0 0 0 2px '+look.accent+',0 8px 28px #0009';
+   const fx=document.createElement('div');fx.className='qr-fx';fx.setAttribute('aria-hidden','true');fx.innerHTML='<span class="smoke"></span><span class="smoke two"></span><i class="bolt"></i><i class="bolt two"></i><i class="burst"></i><i class="burst two"></i><i class="spark"></i><i class="spark"></i>';card.appendChild(fx);
+   [heading,qrShell,footer].forEach(el=>{el.style.position='relative';el.style.zIndex='1';});
    card.append(heading,qrShell,footer);
+   const logoBadge=document.createElement('div');logoBadge.style.cssText='position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:18%;aspect-ratio:1;background:#fff;border:2px solid #fff;border-radius:22%;padding:2%;display:grid;place-items:center;box-shadow:0 0 0 2px '+look.accent+',0 2px 9px #0008;pointer-events:none;';
+   const logo=document.createElement('img');logo.src='../assets/caiporah-logo.webp';logo.alt='CAIPORAH';logo.draggable=false;logo.style.cssText='display:block;width:100%;height:100%;object-fit:contain;border-radius:14%;';logoBadge.appendChild(logo);qrNode.appendChild(logoBadge);
    const renderQR=()=>{if(!window.QRCode){qrNode.textContent='Não foi possível carregar o gerador do QR Code';qrNode.style.cssText='color:#111;font-size:12px;text-align:center;padding:8px';return;}new QRCode(qrNode,{text:safeDonation,width:420,height:420,colorDark:look.ink,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});const fit=()=>{qrNode.querySelectorAll('canvas,img').forEach(el=>{el.style.setProperty('width','100%','important');el.style.setProperty('height','100%','important');el.style.setProperty('max-width','100%','important');el.style.setProperty('max-height','100%','important');el.style.setProperty('object-fit','contain','important');el.style.setProperty('display','block','important');});};fit();requestAnimationFrame(fit);};
    if(window.QRCode)renderQR();else{const lib=document.createElement('script');lib.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';lib.onload=renderQR;lib.onerror=()=>{qrNode.textContent='Falha ao carregar QR Code. Verifique a conexão.';qrNode.style.cssText='color:#111;font-size:12px;text-align:center;padding:8px';};document.head.appendChild(lib);}
   }
