@@ -152,7 +152,7 @@ radial-gradient(ellipse 28% 1px at 50% 87%,#c4b5fd44,transparent 75%);opacity:.7
 <label>Rolagem da faixa (seg.)<input id="tickerSpeed" type="number" min="3" max="120" value="18"></label>
 <label>Repetir entrada<select id="motionLoop"><option value="no">Não</option><option value="yes">Sim</option></select></label>
 <label>Movimento da faixa<select id="tickerMove"><option value="yes">Ativado</option><option value="no">Desativado</option></select></label></div>
-<div class="actions"><button id="copy">COPIAR LINK INDIVIDUAL</button><button class="secondary" id="open">ABRIR PRÉVIA</button></div><div class="status" id="status" aria-live="polite"></div></div>
+<div class="actions"><button id="copy">COPIAR LINK INDIVIDUAL</button><button class="secondary" id="open">ABRIR PRÉVIA</button></div><button class="secondary hidden" id="testAlert" style="width:100%;margin-top:8px">VISUALIZAR EXEMPLO DO ALERTA PERSONALIZADO</button><div class="status" id="status" aria-live="polite"></div></div>
 </section></main></div>
 <p class="note">Use o link individual como fonte de navegador no LiveX (1920×1080, fundo transparente). Ajuste a proporção conforme a composição da sua transmissão.</p></section></div>
 <script>
@@ -364,6 +364,9 @@ function runCustomLivePixAlerts(){
  const amount=document.createElement('div');amount.style.cssText='font-size:clamp(24px,3vw,36px);font-weight:900;color:#c4b5fd;margin-top:8px';
  const message=document.createElement('p');message.style.cssText='font-size:clamp(14px,1.8vw,20px);line-height:1.4;color:#e5e1ee;margin:12px 0 0;overflow-wrap:anywhere';
  card.append(brand,title,who,amount,message);stage.appendChild(card);
+ const visual=pSafe('visual','roxo');
+ const looks={roxo:'border:1px solid #a78bfa;border-left:6px solid #c4b5fd;background:linear-gradient(135deg,#111019f5,#241936f2);box-shadow:0 18px 60px #000b,0 0 30px #8b5cf655;',neon:'border:2px solid #c084fc;border-left:8px solid #e879f9;background:linear-gradient(135deg,#090711f7,#25103af5);box-shadow:0 0 18px #c084fc,0 0 48px #7c3aed99;',prata:'border:1px solid #d1d5db;border-left:6px solid #e5e7eb;background:linear-gradient(135deg,#111318f5,#343844f5);box-shadow:0 18px 60px #000b,0 0 24px #cbd5e155;',minimal:'border:0;border-left:4px solid #a78bfa;border-radius:8px;background:#111019f2;box-shadow:0 12px 36px #0009;'};
+ card.style.cssText=card.style.cssText.replace(/border:[^;]+;border-left:[^;]+;border-radius:[^;]+;background:[^;]+;box-shadow:[^;]+;/,'')+';'+(looks[visual]||looks.roxo);
  const duration=Math.max(4,Math.min(90,Number(pSafe('duracao','12'))||12))*1000;
  const speed=Math.max(150,Math.min(5000,Number(pSafe('velocidade','650'))||650));
  let seen=new Set(),busy=false,hideTimer=0;
@@ -399,7 +402,8 @@ function runCustomLivePixAlerts(){
   }catch(e){console.warn('CAIPORAH LivePix:',e.message)}
   finally{busy=false}
  }
- poll();setInterval(poll,5000);
+ if(Q.get('demo')==='1')show({id:'caiporah-demo',receivedAt:new Date().toISOString(),type:'payment',data:{name:'APOIADOR DE TESTE',amount:5,message:'Esse é um exemplo visual do alerta personalizado CAIPORAH!'}});
+  poll();setInterval(poll,5000);
 }
 /* ===== ESTÚDIO ===== */
 function runStudio(){
@@ -416,16 +420,17 @@ const defs=[['nome','Nome / usuário','Lucas Moraes','text'],['marca','Marca / c
 const SPECIAL_DEFS={
 goal:[['widgeturl','Widget oficial LivePix','https://widget.livepix.gg/embed/94cc2362-d0a9-45b4-8e4a-8059c0889b28','url'],['largura','Largura (% da tela)','100','number'],['altura','Altura (% da tela)','100','number'],['posx','Posição horizontal (%)','0','number'],['posy','Posição vertical (%)','0','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number']],
 qr:[['widgeturl','Widget oficial QR LivePix','https://widget.livepix.gg/embed/1fd74c9e-bc6e-424f-a5c1-8cc5faad8002','url'],['largura','Largura (% da tela)','42','number'],['altura','Altura (% da tela)','72','number'],['posx','Posição horizontal (%)','52','number'],['posy','Posição vertical (%)','18','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number'],['intervalo','Intervalo entre aparições','120','select:120,180'],['duracao','Tempo visível (segundos)','30','select:15,20,30,45,60,90']],
-alert:[['modo','Fonte das notificações','oficial','select:oficial,personalizado'],['apiurl','API de eventos LivePix','https://caiporah-livepix-api.lucasmoraes-m2.workers.dev/api/events','url'],['duracao','Tempo visível (segundos)','12','number'],['widgeturl','Widget oficial de notificações LivePix','https://widget.livepix.gg/embed/838f81fb-f135-44de-9117-490faea3e71d','url'],['largura','Largura (% da tela)','42','number'],['altura','Altura (% da tela)','72','number'],['posx','Posição horizontal (%)','52','number'],['posy','Posição vertical (%)','8','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number']],
+alert:[['modo','Fonte das notificações','oficial','select:oficial,personalizado'],['visual','Design do alerta','roxo','select:roxo,neon,prata,minimal'],['apiurl','API de eventos LivePix','https://caiporah-livepix-api.lucasmoraes-m2.workers.dev/api/events','url'],['duracao','Tempo visível (segundos)','12','number'],['widgeturl','Widget oficial de notificações LivePix','https://widget.livepix.gg/embed/838f81fb-f135-44de-9117-490faea3e71d','url'],['largura','Largura (% da tela)','42','number'],['altura','Altura (% da tela)','72','number'],['posx','Posição horizontal (%)','52','number'],['posy','Posição vertical (%)','8','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number']],
 };
 const MIDS=['motionIn','motionOut','motionSpeed','showFor','startAfter','tickerSpeed','motionLoop','tickerMove'],MK={motionIn:'entrada',motionOut:'saida',motionSpeed:'velocidade',showFor:'tempo',startAfter:'atraso',tickerSpeed:'rolagem',motionLoop:'repetir',tickerMove:'movimento'};
 function makeUrl(){let u=new URL(location.href.split('?')[0].split('#')[0]);u.searchParams.set('tipo',selected.id);document.querySelectorAll('[data-field]').forEach(f=>{if(f.dataset.color==='1'&&f.dataset.touched!=='1')return;if(f.value.trim())u.searchParams.set(f.dataset.field,f.value.trim())});MIDS.forEach(id=>u.searchParams.set(MK[id],$(id).value));u.searchParams.set('v','motion2');return u.href}
 function updatePreview(){$('preview').src=makeUrl()}
-function selectItem(x){selected=x;renderCards();$('editTitle').textContent=x.number+'. '+x.name.toUpperCase();$('editDesc').textContent=x.description+' · '+x.category;
+function selectItem(x){selected=x;$('testAlert').classList.toggle('hidden',x.special!=='alert');renderCards();$('editTitle').textContent=x.number+'. '+x.name.toUpperCase();$('editDesc').textContent=x.description+' · '+x.category;
 const activeDefs=x.special?SPECIAL_DEFS[x.special]:defs;$('fields').innerHTML=activeDefs.map(([k,l,d,t])=>{let v=k==='titulo'&&!x.special?x.ctx.n.toUpperCase():k==='texto'&&!x.special?x.description:d,f=t.startsWith('select:')?'<select data-field="'+k+'">'+t.slice(7).split(',').map(o=>'<option '+(o===v?'selected':'')+'>'+o+'</option>').join('')+'</select>':t==='hex'?'<div class="color-control"><input data-field="'+k+'" data-color="1" data-touched="0" type="color" value="'+( /^#[0-9a-fA-F]{6}$/.test(v)?v:(k==='textcolor'?'#ffffff':k==='fundo'?'#17151f':'#a78bfa'))+'" aria-label="Selecionar '+l+'"><span>Toque no quadrado para escolher a cor</span></div>':'<input data-field="'+k+'" type="'+t+'" value="'+E(v)+'">';return '<label class="'+(['texto','titulo'].includes(k)?'wide':'')+'">'+l+f+'</label>'}).join('');
 document.querySelectorAll('[data-field]').forEach(f=>{const mark=()=>{if(f.dataset.color==='1')f.dataset.touched='1';updatePreview()};f.addEventListener('input',mark);f.addEventListener('change',mark)});updatePreview();$('status').textContent='Modelo '+x.number+' de '+items.length+' selecionado.'}
 MIDS.forEach(id=>$(id).addEventListener('input',updatePreview));
 $('search').addEventListener('input',()=>{limit=96;renderCards()});$('sort').addEventListener('change',renderCards);$('more').onclick=()=>{limit+=96;renderCards()};
+$('testAlert').onclick=()=>{let u=new URL(makeUrl());u.searchParams.set('modo','personalizado');u.searchParams.set('demo','1');$('preview').src=u.href;$('status').textContent='Exemplo visual carregado na prévia. Para usar eventos reais, copie o link sem o parâmetro demo.'};
 $('copy').onclick=async()=>{let u=makeUrl();try{await navigator.clipboard.writeText(u);$('status').textContent='Link copiado! '+u}catch(e){$('status').textContent='Copie este link: '+u}};$('open').onclick=()=>window.open(makeUrl(),'_blank','noopener');
 $('form').addEventListener('submit',async e=>{e.preventDefault();$('error').textContent='';if(!crypto.subtle){$('error').textContent='Navegador incompatível com validação segura.';return}let d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('password').value)),h=Array.from(new Uint8Array(d),b=>b.toString(16).padStart(2,'0')).join('');if(h===HASH){sessionStorage.setItem('caiporahOverlayAccess','ok');$('password').value='';unlock()}else{$('error').textContent='Senha incorreta.';$('password').value=''}});
 if(sessionStorage.getItem('caiporahOverlayAccess')==='ok')unlock();
