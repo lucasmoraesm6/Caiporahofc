@@ -272,7 +272,7 @@ if(Q.has('tipo'))runOverlay();else runStudio();
 
 /* ===== RENDERIZADOR DO OVERLAY ===== */
 function runOverlay(){
-if(Q.get('tipo')==='goal'||Q.get('tipo')==='livepix-qr'){runLivePixOverlay();return;}
+if(['goal','livepix-qr','livepix-alert'].includes(Q.get('tipo'))){runLivePixOverlay();return;}
 const P=(k,v='')=>Q.get(k)||v,[ai,ci]=P('tipo').split('-').map(s=>+s.slice(1)||0),a=AR[ai]||AR[0],c=CT[ci]||CT[0];
 const G={L:'flex-start',C:'center',R:'flex-end',T:'flex-start',M:'center',B:'flex-end'};
 const d={n:E(P('nome','Lucas Moraes')),m:E(P('marca','CAIPORAH')),t:E(P('titulo',c.n.toUpperCase())),x:E(P('texto',c.x)),c:E(P('numero','05:00')),v:E(P('valor','63%')),A:E(P('timea','CAIPORAH')),B:E(P('timeb','OPONENTE')),sa:E(P('scorea','0')),sb:E(P('scoreb','0')),l1:E(P('linha1','Respeite todos')),l2:E(P('linha2','Sem spoilers')),l3:E(P('linha3','Divirta-se')),i:c.i};
@@ -295,37 +295,46 @@ const tk=an.querySelector('.tk');if(tk&&P('movimento','yes')==='yes')tk.animate(
 }
 
 
-/* ===== LIVEPIX: META FIXA E QR TEMPORIZADO ===== */
+/* ===== LIVEPIX: WIDGETS OFICIAIS EM OVERLAYS INDEPENDENTES ===== */
 function runLivePixOverlay(){
- const p=(k,d='')=>Q.get(k)||d,stage=document.createElement('div');
- stage.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;background:transparent;font-family:Outfit,Arial,sans-serif;color:#fff;pointer-events:none;';
- const accent=p('cor','#a78bfa'),ink=p('textcolor','#f4f2fb'),safe=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
- if(p('tipo')==='goal'){
-  const widget=p('widgeturl');
-  if(widget){
-   let valid=false;try{const u=new URL(widget);valid=u.protocol==='https:';}catch(e){}
-   if(valid){stage.innerHTML='<iframe title="Meta oficial LivePix" src="'+safe(widget)+'" allow="clipboard-read; clipboard-write" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:none"></iframe>';document.body.appendChild(stage);return;}
-  }
-  let current=Math.max(0,Number(p('goalcurrent','0'))||0);
-  const target=Math.max(1,Number(p('goaltarget','500'))||500),money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-  stage.innerHTML='<section style="position:absolute;left:4%;bottom:6%;width:min(620px,90vw);padding:22px 26px;border:1px solid '+accent+';border-radius:18px;background:linear-gradient(135deg,#090810ed,#21172feF);box-shadow:0 12px 36px #0009,0 0 28px '+accent+'55;color:'+ink+';backdrop-filter:blur(12px)"><div style="font-size:13px;font-weight:900;letter-spacing:.18em;color:'+accent+'">CAIPORAH • META DA LIVE</div><div style="font-size:clamp(22px,3vw,38px);font-weight:900;margin:9px 0">'+safe(p('nome','META DA LIVE'))+'</div><div style="font-size:15px;opacity:.86">'+safe(p('texto','Acompanhe nossa meta ao vivo!'))+'</div><div style="height:15px;background:#ffffff25;border-radius:99px;overflow:hidden;margin:18px 0 10px"><div id="lpGoalBar" style="height:100%;width:0%;background:linear-gradient(90deg,'+accent+',#e5e7eb);border-radius:99px;box-shadow:0 0 18px '+accent+'99;transition:width .8s ease"></div></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:17px;font-weight:900"><span id="lpGoalCurrent"></span><span>'+money(target)+'</span></div><div id="lpGoalPct" style="font-size:12px;margin-top:7px;opacity:.7"></div><div style="font-size:10px;margin-top:5px;opacity:.55">VALOR MANUAL • USE O WIDGET LIVEPIX PARA ATUALIZAÇÃO AUTOMÁTICA</div></section>';
-  const bar=stage.querySelector('#lpGoalBar'),cur=stage.querySelector('#lpGoalCurrent'),pctEl=stage.querySelector('#lpGoalPct');
-  const pct=Math.min(100,current/target*100);bar.style.width=pct+'%';cur.textContent=money(current);pctEl.textContent=pct.toFixed(1).replace('.',',')+'% concluído';
- }else{
-  const url=p('qrurl'),interval=Math.max(30,Math.min(600,Number(p('intervalo','120'))||120))*1000,duration=Math.max(5,Math.min(180,Number(p('duracao','30'))||30))*1000;
-  const qr=url?'https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data='+encodeURIComponent(url):'';
-  stage.innerHTML='<section id="lpQrCard" style="position:absolute;right:5%;bottom:7%;width:min(370px,84vw);padding:20px;border:1px solid '+accent+';border-radius:20px;background:linear-gradient(145deg,#090810f5,#21172ff2);box-shadow:0 12px 40px #000b,0 0 30px '+accent+'66;text-align:center;color:'+ink+';opacity:0;transform:translateY(28px) scale(.97);transition:opacity .65s ease,transform .65s ease"><div style="font-size:12px;font-weight:900;letter-spacing:.18em;color:'+accent+'">'+safe(p('nome','CAIPORAH'))+'</div><div style="font-size:25px;font-weight:900;margin:8px 0">'+safe(p('titulo','APOIE A LIVE'))+'</div><div style="font-size:13px;opacity:.85;margin-bottom:14px">'+safe(p('texto','Aponte a câmera e contribua!'))+'</div>'+(qr?'<img alt="QR Code de pagamento LivePix" src="'+qr+'" style="display:block;width:min(260px,70vw);aspect-ratio:1;margin:0 auto 13px;padding:9px;border-radius:13px;background:#fff">':'<div style="width:230px;height:230px;margin:0 auto 13px;display:grid;place-items:center;background:#fff;color:#17151f;border-radius:12px;font-weight:800;padding:20px">COLE O LINK DO LIVEPIX NO EDITOR</div>')+'<div style="font-size:12px;font-weight:900;letter-spacing:.15em;color:'+accent+'">'+safe(p('qrlabel','PIX • LIVEPIX'))+'</div></section>';
-  const card=stage.querySelector('#lpQrCard');let visible=false;
-  const show=()=>{if(visible)return;visible=true;card.style.opacity='1';card.style.transform='translateY(0) scale(1)';setTimeout(()=>{visible=false;card.style.opacity='0';card.style.transform='translateY(28px) scale(.97)'},duration)};
+ const p=(k,d='')=>Q.get(k)||d,kind=p('tipo'),stage=document.createElement('div');
+ stage.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;background:transparent;pointer-events:none;';
+ const defaults={
+  goal:'https://widget.livepix.gg/embed/94cc2362-d0a9-45b4-8e4a-8059c0889b28',
+  'livepix-qr':'https://widget.livepix.gg/embed/1fd74c9e-bc6e-424f-a5c1-8cc5faad8002',
+  'livepix-alert':'https://widget.livepix.gg/embed/94cc2362-d0a9-45b4-8e4a-8059c0889b28'
+ };
+ const src=p('widgeturl',defaults[kind]||'');
+ let valid=false;try{const u=new URL(src);valid=u.protocol==='https:'&&u.hostname==='widget.livepix.gg';}catch(e){}
+ if(!valid){document.body.appendChild(stage);return;}
+ const width=Math.max(10,Math.min(100,Number(p('largura',kind==='goal'?'100':kind==='livepix-qr'?'42':'100'))));
+ const height=Math.max(10,Math.min(100,Number(p('altura',kind==='goal'?'100':kind==='livepix-qr'?'72':'100'))));
+ const x=Math.max(-100,Math.min(100,Number(p('posx',kind==='livepix-qr'?'52':'0'))));
+ const y=Math.max(-100,Math.min(100,Number(p('posy',kind==='livepix-qr'?'18':'0'))));
+ const scale=Math.max(10,Math.min(200,Number(p('escala','100'))))/100;
+ const opacity=Math.max(0,Math.min(100,Number(p('opacidade','100'))))/100;
+ const card=document.createElement('div');
+ card.style.cssText='position:absolute;left:'+x+'%;top:'+y+'%;width:'+width+'%;height:'+height+'%;transform:scale('+scale+');transform-origin:top left;opacity:'+opacity+';overflow:hidden;pointer-events:none;';
+ const iframe=document.createElement('iframe');
+ iframe.src=src;iframe.title=kind==='goal'?'Meta oficial LivePix':kind==='livepix-qr'?'QR Code oficial LivePix':'Notificações oficiais LivePix';
+ iframe.allow='autoplay; clipboard-read; clipboard-write';
+ iframe.setAttribute('allowtransparency','true');
+ iframe.style.cssText='display:block;width:100%;height:100%;border:0;background:transparent;pointer-events:none;';
+ card.appendChild(iframe);stage.appendChild(card);document.body.appendChild(stage);
+ if(kind==='livepix-qr'){
+  const interval=Math.max(30,Math.min(600,Number(p('intervalo','120'))||120))*1000;
+  const duration=Math.max(5,Math.min(180,Number(p('duracao','30'))||30))*1000;
+  let timer;
+  const hide=()=>{card.style.visibility='hidden';};
+  const show=()=>{card.style.visibility='visible';clearTimeout(timer);timer=setTimeout(hide,duration);};
   show();setInterval(show,interval);
  }
- document.body.appendChild(stage);
 }
 /* ===== ESTÚDIO ===== */
 function runStudio(){
 const HASH='c7f6f8b13fd7af3539c062e9882f07180f5716e36494e14c7a2b5d139e497ca9',$=id=>document.getElementById(id),items=[];
 AR.forEach((a,ai)=>CT.forEach((c,ci)=>items.push({id:'a'+String(ai).padStart(2,'0')+'-c'+String(ci).padStart(2,'0'),number:items.length+1,name:a[1]+' · '+c.n,category:a[0],description:c.x,ctx:c})));
-items.push({id:'goal',number:items.length+1,name:'Meta LivePix · Permanente',category:'LivePix',description:'Meta fixa na tela com progresso e valores configuráveis.',special:'goal',ctx:CT[CT.findIndex(x=>x.n==='Doação')]||CT[0]},{id:'livepix-qr',number:items.length+2,name:'QR Code LivePix · Temporizado',category:'LivePix',description:'QR personalizado que aparece e desaparece em intervalos programados.',special:'qr',ctx:CT[CT.findIndex(x=>x.n==='Doação')]||CT[0]});
+items.push({id:'goal',number:items.length+1,name:'Meta LivePix · Widget oficial',category:'LivePix',description:'Widget oficial de progresso; permanece na tela e atualiza pelo LivePix.',special:'goal',ctx:CT[CT.findIndex(x=>x.n==='Doação')]||CT[0]},{id:'livepix-qr',number:items.length+2,name:'QR Code LivePix · Temporizado',category:'LivePix',description:'Widget oficial do QR; aparece e desaparece no intervalo escolhido.',special:'qr',ctx:CT[CT.findIndex(x=>x.n==='Doação')]||CT[0]},{id:'livepix-alert',number:items.length+3,name:'Notificações LivePix · Som original',category:'LivePix',description:'Widget oficial de alertas; áudio e som permanecem configurados no próprio LivePix.',special:'alert',ctx:CT[CT.findIndex(x=>x.n==='Doação')]||CT[0]});
 let selected=items[0],category='Todas',limit=96;const cats=['Todas',...new Set(items.map(x=>x.category))];
 $('heroN').textContent=items.length.toLocaleString('pt-BR');
 function unlock(){$('login').classList.add('hidden');$('studio').style.display='block';renderCats();renderCards();selectItem(selected)}
@@ -333,7 +342,11 @@ function renderCats(){$('categories').innerHTML=cats.map(c=>'<button class="cat 
 function filtered(){let q=$('search').value.toLocaleLowerCase('pt-BR'),a=items.filter(x=>(category==='Todas'||x.category===category)&&(x.name+' '+x.description+' '+x.category).toLocaleLowerCase('pt-BR').includes(q));if($('sort').value==='az')a.sort((x,y)=>x.name.localeCompare(y.name,'pt-BR'));return a}
 function renderCards(){let a=filtered(),v=a.slice(0,limit);$('count').textContent=v.length+' de '+a.length+' overlays';$('more').style.display=a.length>limit?'block':'none';$('catalog').innerHTML=v.map(x=>'<button class="tile '+(selected.id===x.id?'active':'')+'" data-id="'+x.id+'"><div class="thumb" style="--c:'+x.ctx.c+'">'+x.ctx.i+'</div><b>'+String(x.number).padStart(2,'0')+' · '+x.name+'</b><small>'+x.category+' · '+x.description+'</small></button>').join('');document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>selectItem(items.find(x=>x.id===b.dataset.id)))}
 const defs=[['nome','Nome / usuário','Lucas Moraes','text'],['marca','Marca / canal','CAIPORAH','text'],['titulo','Título','','text'],['texto','Mensagem','','text'],['paleta','Paleta','auto','select:auto,purple,gold,red,blue,cyan,pink,green,orange,ice,white,lime,bronze'],['modelo','Estilo visual','glass','select:glass,neon,classic,minimal,esports,retro,tech'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number'],['posx','Posição X (px)','0','number'],['posy','Posição Y (px)','0','number'],['tamanho','Tamanho do texto','32','number'],['cor','Cor personalizada (opcional)','','hex'],['fonte','Fonte','Outfit','select:Outfit,Arial,Roboto,Montserrat,Unbounded'],['textcolor','Cor do texto','','hex'],['fundo','Fundo opcional','','hex'],['raio','Arredondamento (px)','14','number'],['sombra','Sombra','on','select:on,off'],['numero','Contagem / tempo','05:00','text'],['valor','Progresso / valor','63%','text'],['timea','Equipe A','CAIPORAH','text'],['timeb','Equipe B','OPONENTE','text'],['scorea','Placar A','0','number'],['scoreb','Placar B','0','number'],['linha1','Linha adicional 1','Respeite todos','text'],['linha2','Linha adicional 2','Sem spoilers','text'],['linha3','Linha adicional 3','Divirta-se','text']];
-const SPECIAL_DEFS={goal:[['nome','Nome da meta','META DA LIVE','text'],['texto','Mensagem','Acompanhe nossa meta ao vivo!','text'],['widgeturl','Link do widget de progresso LivePix','','url'],['goalcurrent','Valor manual de reserva (R$)','0','number'],['goaltarget','Objetivo (R$)','500','number'],['cor','Cor principal','','hex'],['textcolor','Cor do texto','','hex']],qr:[['nome','Nome / canal','CAIPORAH','text'],['titulo','Título','APOIE A LIVE','text'],['texto','Mensagem','Aponte a câmera e contribua!','text'],['qrurl','Link de pagamento do LivePix','','url'],['qrlabel','Texto inferior','PIX • LIVEPIX','text'],['intervalo','Intervalo entre aparições','120','select:120,180'],['duracao','Tempo visível (segundos)','30','select:15,20,30,45,60,90'],['cor','Cor principal','','hex'],['textcolor','Cor do texto','','hex']]};
+const SPECIAL_DEFS={
+goal:[['widgeturl','Widget oficial LivePix','https://widget.livepix.gg/embed/94cc2362-d0a9-45b4-8e4a-8059c0889b28','url'],['largura','Largura (% da tela)','100','number'],['altura','Altura (% da tela)','100','number'],['posx','Posição horizontal (%)','0','number'],['posy','Posição vertical (%)','0','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number']],
+qr:[['widgeturl','Widget oficial QR LivePix','https://widget.livepix.gg/embed/1fd74c9e-bc6e-424f-a5c1-8cc5faad8002','url'],['largura','Largura (% da tela)','42','number'],['altura','Altura (% da tela)','72','number'],['posx','Posição horizontal (%)','52','number'],['posy','Posição vertical (%)','18','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number'],['intervalo','Intervalo entre aparições','120','select:120,180'],['duracao','Tempo visível (segundos)','30','select:15,20,30,45,60,90']],
+alert:[['widgeturl','Widget oficial de notificações','https://widget.livepix.gg/embed/94cc2362-d0a9-45b4-8e4a-8059c0889b28','url'],['largura','Largura (% da tela)','100','number'],['altura','Altura (% da tela)','100','number'],['posx','Posição horizontal (%)','0','number'],['posy','Posição vertical (%)','0','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number']]
+};
 const MIDS=['motionIn','motionOut','motionSpeed','showFor','startAfter','tickerSpeed','motionLoop','tickerMove'],MK={motionIn:'entrada',motionOut:'saida',motionSpeed:'velocidade',showFor:'tempo',startAfter:'atraso',tickerSpeed:'rolagem',motionLoop:'repetir',tickerMove:'movimento'};
 function makeUrl(){let u=new URL(location.href.split('?')[0].split('#')[0]);u.searchParams.set('tipo',selected.id);document.querySelectorAll('[data-field]').forEach(f=>{if(f.dataset.color==='1'&&f.dataset.touched!=='1')return;if(f.value.trim())u.searchParams.set(f.dataset.field,f.value.trim())});MIDS.forEach(id=>u.searchParams.set(MK[id],$(id).value));u.searchParams.set('v','motion2');return u.href}
 function updatePreview(){$('preview').src=makeUrl()}
