@@ -330,12 +330,51 @@ function runLivePixOverlay(){
 };
  const theme=themes[design]||themes.classico;
  card.style.cssText+=';box-sizing:border-box;border:'+theme.border+';background:'+theme.background+';box-shadow:'+theme.shadow+';border-radius:'+theme.radius+';padding:'+theme.padding+';overflow:hidden;';
- const iframe=document.createElement('iframe');
- iframe.src=src;iframe.title=kind==='goal'?'Meta oficial LivePix':kind==='livepix-qr'?'QR Code oficial LivePix':'Notificações oficiais LivePix';
- iframe.allow='autoplay; clipboard-read; clipboard-write';
- iframe.setAttribute('allowtransparency','true');
- iframe.style.cssText='display:block;width:100%;height:100%;border:0;background:transparent;pointer-events:none;';
- card.appendChild(iframe);stage.appendChild(card);document.body.appendChild(stage);
+ if(kind==='livepix-qr'){
+  const donationUrl=p('linkdoacao','https://livepix.gg/caiporah');
+  let safeDonation='';try{const u=new URL(donationUrl);if(u.protocol==='https:'&&u.hostname==='livepix.gg')safeDonation=u.href;}catch(e){}
+  if(!safeDonation){card.textContent='Configure o link público do LivePix';card.style.cssText+=';display:grid;place-items:center;color:#fff;font:700 16px Arial;text-align:center;';}
+  else{
+   const qrLooks={
+    classico:{accent:'#a78bfa',bg:'#100d19',ink:'#171126',radius:'18px',border:'1px solid #a78bfa',label:'APOIE A LIVE'},
+    neon:{accent:'#c084fc',bg:'#10091b',ink:'#12091e',radius:'9px',border:'2px solid #c084fc',label:'PIX • AO VIVO'},
+    prata:{accent:'#e2e8f0',bg:'#17191f',ink:'#111827',radius:'12px',border:'2px solid #cbd5e1',label:'APOIE O CANAL'},
+    glass:{accent:'#e9d5ff',bg:'#242033',ink:'#171126',radius:'22px',border:'1px solid #ffffff88',label:'OBRIGADO PELO APOIO'},
+    esports:{accent:'#a78bfa',bg:'#0c0915',ink:'#100b1d',radius:'4px',border:'3px solid #8b5cf6',label:'SCAN • SUPPORT'},
+    minimal:{accent:'#d1d5db',bg:'#0b0a10',ink:'#111111',radius:'4px',border:'1px solid #77718b',label:'FAÇA SUA DOAÇÃO'},
+    cyber:{accent:'#67e8f9',bg:'#07131b',ink:'#07131b',radius:'2px',border:'2px solid #22d3ee',label:'PIX://CAIPORAH'},
+    pulse:{accent:'#e9d5ff',bg:'#25103b',ink:'#160d24',radius:'24px',border:'2px solid #d8b4fe',label:'FORTALEÇA A LIVE'},
+    royal:{accent:'#c4b5fd',bg:'#100b1c',ink:'#160d27',radius:'28px',border:'2px double #c4b5fd',label:'CAIPORAH • PIX'},
+    holo:{accent:'#dbeafe',bg:'#101522',ink:'#101522',radius:'18px',border:'2px solid #a5b4fc',label:'HOLOGRAPHIC PIX'},
+    matrix:{accent:'#a7f3d0',bg:'#07130f',ink:'#07130f',radius:'3px',border:'2px solid #34d399',label:'SCAN THE CODE'},
+    orbit:{accent:'#ddd6fe',bg:'#11101c',ink:'#171126',radius:'50px',border:'2px solid #8b5cf6',label:'ORBIT • LIVEPIX'},
+    diamond:{accent:'#e5e7eb',bg:'#15151c',ink:'#111111',radius:'8px',border:'3px double #d1d5db',label:'PIX PREMIUM'},
+    shadow:{accent:'#c4b5fd',bg:'#09080e',ink:'#09080e',radius:'14px',border:'1px solid #4c1d95',label:'APOIE • CAIPORAH'},
+    aurora:{accent:'#c4b5fd',bg:'#111020',ink:'#111020',radius:'20px',border:'2px solid #818cf8',label:'AURORA PIX'},
+    plasma:{accent:'#f0abfc',bg:'#190b20',ink:'#190b20',radius:'16px',border:'2px solid #d946ef',label:'PLASMA SUPPORT'}
+   };
+   const look=qrLooks[design]||qrLooks.classico;
+   card.style.cssText+=';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.4vh,16px);padding:clamp(8px,2vw,22px);color:#fff;text-align:center;font-family:Arial,sans-serif;';
+   const heading=document.createElement('div');heading.textContent=p('tituloqr',look.label);heading.style.cssText='font-weight:900;letter-spacing:.12em;font-size:clamp(10px,2vw,22px);color:'+look.accent+';text-shadow:0 0 14px '+look.accent+'66;';
+   const qrShell=document.createElement('div');qrShell.style.cssText='width:min(78%,48vh);max-height:72%;aspect-ratio:1;background:#fff;border:7px solid #fff;border-radius:8px;padding:5px;display:grid;place-items:center;box-shadow:0 0 0 2px '+look.accent+',0 8px 28px #0009;';
+   const qrNode=document.createElement('div');qrNode.style.cssText='width:100%;height:100%;display:grid;place-items:center;';qrShell.appendChild(qrNode);
+   const footer=document.createElement('div');footer.textContent=p('rodapeqr','ESCANEIE E ENVIE SEU PIX');footer.style.cssText='font-size:clamp(8px,1.5vw,15px);font-weight:800;letter-spacing:.1em;color:#f4f2fb;';
+   const urlLabel=document.createElement('div');urlLabel.textContent='livepix.gg/caiporah';urlLabel.style.cssText='font-size:clamp(8px,1.2vw,12px);color:'+look.accent+';opacity:.9;';
+   card.style.border=look.border;card.style.background=look.bg;card.style.borderRadius=look.radius;
+   qrShell.style.boxShadow='0 0 0 2px '+look.accent+',0 8px 28px #0009';
+   card.append(heading,qrShell,footer,urlLabel);
+   const renderQR=()=>{if(!window.QRCode){qrNode.textContent='Não foi possível carregar o gerador do QR Code';qrNode.style.cssText='color:#111;font-size:12px;text-align:center;padding:8px';return;}new QRCode(qrNode,{text:safeDonation,width:420,height:420,colorDark:look.ink,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});};
+   if(window.QRCode)renderQR();else{const lib=document.createElement('script');lib.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';lib.onload=renderQR;lib.onerror=()=>{qrNode.textContent='Falha ao carregar QR Code. Verifique a conexão.';qrNode.style.cssText='color:#111;font-size:12px;text-align:center;padding:8px';};document.head.appendChild(lib);}
+  }
+ }else{
+  const iframe=document.createElement('iframe');
+  iframe.src=src;iframe.title=kind==='goal'?'Meta oficial LivePix':'Notificações oficiais LivePix';
+  iframe.allow='autoplay; clipboard-read; clipboard-write';
+  iframe.setAttribute('allowtransparency','true');
+  iframe.style.cssText='display:block;width:100%;height:100%;border:0;background:transparent;pointer-events:none;';
+  card.appendChild(iframe);
+ }
+ stage.appendChild(card);document.body.appendChild(stage);
 
  // Anima o contêiner externo sem tentar acessar o conteúdo cross-origin do widget.
  const speed=Math.max(100,Math.min(10000,Number(p('velocidade','650'))||650));
@@ -425,7 +464,7 @@ const HASH='c7f6f8b13fd7af3539c062e9882f07180f5716e36494e14c7a2b5d139e497ca9',$=
 AR.forEach((a,ai)=>CT.forEach((c,ci)=>items.push({id:'a'+String(ai).padStart(2,'0')+'-c'+String(ci).padStart(2,'0'),number:items.length+1,name:a[1]+' · '+c.n,category:a[0],description:c.x,ctx:c})));
 const livepixCtx=CT.find(x=>x.n==='Doação')||CT[0];
 const livepixDesigns=[
- ['classico','Clássico'],['neon','Neon roxo'],['prata','Prata premium'],['glass','Glass'],['esports','Esports'],['minimal','Minimalista'],['cyber','Cyber'],['pulse','Pulse']
+ ['classico','Clássico'],['neon','Neon roxo'],['prata','Prata premium'],['glass','Glass'],['esports','Esports'],['minimal','Minimalista'],['cyber','Cyber'],['pulse','Pulse'],['royal','Royal'],['holo','Holográfico'],['matrix','Matrix'],['orbit','Orbit'],['diamond','Diamond'],['shadow','Shadow'],['aurora','Aurora'],['plasma','Plasma']
 ];
 livepixDesigns.forEach(([design,label])=>{
  items.push({id:'goal-'+design,number:items.length+1,name:'Meta LivePix · '+label,category:'LivePix - Metas',description:'Meta permanente com widget oficial, moldura e apresentação '+label+'.',special:'goal',design,ctx:livepixCtx});
@@ -441,7 +480,7 @@ function renderCards(){let a=filtered(),v=a.slice(0,limit);$('count').textConten
 const defs=[['nome','Nome / usuário','Lucas Moraes','text'],['marca','Marca / canal','CAIPORAH','text'],['titulo','Título','','text'],['texto','Mensagem','','text'],['paleta','Paleta','auto','select:auto,purple,gold,red,blue,cyan,pink,green,orange,ice,white,lime,bronze'],['modelo','Estilo visual','glass','select:glass,neon,classic,minimal,esports,retro,tech'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number'],['posx','Posição X (px)','0','number'],['posy','Posição Y (px)','0','number'],['tamanho','Tamanho do texto','32','number'],['cor','Cor personalizada (opcional)','','hex'],['fonte','Fonte','Outfit','select:Outfit,Arial,Roboto,Montserrat,Unbounded'],['textcolor','Cor do texto','','hex'],['fundo','Fundo opcional','','hex'],['raio','Arredondamento (px)','14','number'],['sombra','Sombra','on','select:on,off'],['numero','Contagem / tempo','05:00','text'],['valor','Progresso / valor','63%','text'],['timea','Equipe A','CAIPORAH','text'],['timeb','Equipe B','OPONENTE','text'],['scorea','Placar A','0','number'],['scoreb','Placar B','0','number'],['linha1','Linha adicional 1','Respeite todos','text'],['linha2','Linha adicional 2','Sem spoilers','text'],['linha3','Linha adicional 3','Divirta-se','text']];
 const SPECIAL_DEFS={
 goal:[['design','Modelo de moldura','classico','select:classico,neon,prata,glass,esports,minimal,cyber,pulse'],['widgeturl','Widget oficial LivePix','https://widget.livepix.gg/embed/94cc2362-d0a9-45b4-8e4a-8059c0889b28','url'],['largura','Largura (% da tela)','100','number'],['altura','Altura (% da tela)','100','number'],['posx','Posição horizontal (%)','0','number'],['posy','Posição vertical (%)','0','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number']],
-qr:[['design','Modelo de moldura','classico','select:classico,neon,prata,glass,esports,minimal,cyber,pulse'],['widgeturl','Widget oficial QR LivePix','https://widget.livepix.gg/embed/1fd74c9e-bc6e-424f-a5c1-8cc5faad8002','url'],['largura','Largura (% da tela)','42','number'],['altura','Altura (% da tela)','72','number'],['posx','Posição horizontal (%)','52','number'],['posy','Posição vertical (%)','18','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number'],['intervalo','Intervalo entre aparições','120','select:120,180'],['duracao','Tempo visível (segundos)','30','select:15,20,30,45,60,90']],
+qr:[['design','Modelo de moldura','classico','select:classico,neon,prata,glass,esports,minimal,cyber,pulse,royal,holo,matrix,orbit,diamond,shadow,aurora,plasma'],['linkdoacao','Link público de doação LivePix','https://livepix.gg/caiporah','url'],['tituloqr','Título do QR Code','APOIE A LIVE','text'],['rodapeqr','Texto abaixo do QR Code','ESCANEIE E ENVIE SEU PIX','text'],['largura','Largura (% da tela)','42','number'],['altura','Altura (% da tela)','72','number'],['posx','Posição horizontal (%)','52','number'],['posy','Posição vertical (%)','18','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number'],['intervalo','Intervalo entre aparições','120','select:120,180'],['duracao','Tempo visível (segundos)','30','select:15,20,30,45,60,90']],
 alert:[['design','Modelo de alerta','classico','select:classico,neon,prata,glass,esports,minimal,cyber,pulse'],['modo','Fonte das notificações','oficial','select:oficial,personalizado'],['visual','Design do alerta','roxo','select:roxo,neon,prata,minimal'],['apiurl','API de eventos LivePix','https://caiporah-livepix-api.lucasmoraes-m2.workers.dev/api/events','url'],['duracao','Tempo visível (segundos)','12','number'],['widgeturl','Widget oficial de notificações LivePix','https://widget.livepix.gg/embed/838f81fb-f135-44de-9117-490faea3e71d','url'],['largura','Largura (% da tela)','42','number'],['altura','Altura (% da tela)','72','number'],['posx','Posição horizontal (%)','52','number'],['posy','Posição vertical (%)','8','number'],['escala','Escala (%)','100','number'],['opacidade','Opacidade (%)','100','number']],
 };
 const MIDS=['motionIn','motionOut','motionSpeed','showFor','startAfter','tickerSpeed','motionLoop','tickerMove'],MK={motionIn:'entrada',motionOut:'saida',motionSpeed:'velocidade',showFor:'tempo',startAfter:'atraso',tickerSpeed:'rolagem',motionLoop:'repetir',tickerMove:'movimento'};
