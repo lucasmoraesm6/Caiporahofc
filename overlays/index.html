@@ -45,14 +45,17 @@ button.secondary{background:#1c1829;color:#e5dcff;border:1px solid #3d3552}
 .tile b{display:block;font-size:11px;margin:6px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile small{font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #more{display:block;margin:12px auto}
 .editlayout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
-.editor,.previewbox{padding:12px;min-width:0}.previewbox{position:static;height:auto;align-self:start}
+.editor,.previewbox{padding:12px;min-width:0}
+.previewbox{position:sticky;top:8px;z-index:50;height:auto;align-self:start;width:min(100%,980px);margin:10px auto 14px;background:rgba(18,17,26,.96);backdrop-filter:blur(14px);box-shadow:0 12px 34px #0009,0 0 22px #7c3aed22}
+.previewbox h2{margin-bottom:4px}.previewbox p{margin:4px 0 8px;font-size:11px}
+.previewframe{display:block;width:100%;max-height:360px;aspect-ratio:16/9;border:1px solid #3d3552;border-radius:8px;background:repeating-conic-gradient(#1a1824 0 25%,#12111a 0 50%) 0 0/20px 20px}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.formgrid .wide{grid-column:1/-1}
 .previewframe{width:100%;aspect-ratio:16/9;border:1px solid #3d3552;border-radius:8px;background:repeating-conic-gradient(#1a1824 0 25%,#12111a 0 50%) 0 0/20px 20px}
 .motion-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;margin-top:10px;background:#0d0c14;border:1px solid var(--line);border-radius:10px}
 .motion-controls label{margin:0}.motion-title{grid-column:1/-1;color:#bba8f5;font:800 10px Unbounded;letter-spacing:.08em}
 .actions{display:flex;gap:8px;margin-top:10px}.actions button{flex:1}
 .status{font-size:11px;color:#bba8f5;overflow-wrap:anywhere;margin-top:8px}.hidden{display:none!important}.note{font-size:11px;color:#7f7a8f;margin:12px 0}
-@media(max-width:900px){.workspace,.editlayout{grid-template-columns:1fr}.sidebar,.previewbox{position:static}.cats{display:flex;flex-wrap:wrap;gap:4px}.cat{width:auto;gap:6px}.motion-controls{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.workspace,.editlayout{grid-template-columns:1fr}.sidebar{position:static}.previewbox{position:sticky;top:6px;width:100%;}.cats{display:flex;flex-wrap:wrap;gap:4px}.cat{width:auto;gap:6px}.motion-controls{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.formgrid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.catalog{grid-template-columns:repeat(2,1fr)}}
 /* ===== OVERLAY STAGE ===== */
 .stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;color:var(--t);font-family:var(--f),Outfit,sans-serif;font-weight:700;overflow:hidden}
@@ -133,9 +136,10 @@ radial-gradient(ellipse 28% 1px at 50% 87%,#c4b5fd44,transparent 75%);opacity:.7
 <div class="shell">
 <section class="hero"><div class="eyebrow">STREAM GRAPHICS WORKSHOP</div><h1>CAIPORAH OVERLAYS</h1><p class="muted"><span id="heroN"></span> overlays prontos, com editor individual, prévia ao vivo, animações e links independentes.</p></section>
 <section class="login" id="login"><div class="login-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="login-head"><div class="login-mark" aria-hidden="true"><span class="mark-letter">C</span></div><div class="login-kicker">CAIPORAH • CREATOR STUDIO</div><h2>ACESSO RESTRITO</h2><p>Seu espaço de criação está protegido.<br>Entre para acessar o Overlays Studio.</p></div><div class="login-rule"></div><form id="form"><label for="password">Senha de acesso</label><input id="password" type="password" autocomplete="current-password" required placeholder="Digite sua senha"><button type="submit" style="width:100%">ENTRAR NO ESTÚDIO</button><div id="error" role="alert"></div></form><div class="login-foot">Sistema protegido · CAIPORAH</div></section>
-<section id="studio"><div class="workspace"><aside class="sidebar"><h3>CATEGORIAS</h3><div id="categories" class="cats"></div></aside>
+<section id="studio"><div class="previewbox"><h2>PRÉVIA AO VIVO</h2><p class="muted">Toque em um overlay da lista para visualizar aqui. As alterações aparecem em tempo real.</p><iframe class="previewframe" id="preview" title="Prévia ao vivo do overlay" loading="eager"></iframe></div>
+<div class="workspace"><aside class="sidebar"><h3>CATEGORIAS</h3><div id="categories" class="cats"></div></aside>
 <main><div class="toolbar"><input id="search" type="search" placeholder="Buscar overlay (ex.: polícia, placar, faixa)..."><select id="sort"><option value="default">Ordem do catálogo</option><option value="az">Nome A–Z</option></select></div><div class="count" id="count"></div><div class="catalog" id="catalog"></div><button class="secondary" id="more">MOSTRAR MAIS</button>
-<section class="editlayout"><div class="previewbox"><h2>PRÉVIA AO VIVO</h2><p class="muted">Os ajustes são aplicados antes de copiar o link.</p><iframe class="previewframe" id="preview" title="Prévia do overlay"></iframe></div><div class="editor"><h2 id="editTitle">Selecione um overlay</h2><p class="muted" id="editDesc">Escolha um modelo para editar.</p><div class="formgrid" id="fields"></div>
+<section class="editlayout"><div class="editor"><h2 id="editTitle">Selecione um overlay</h2><p class="muted" id="editDesc">Escolha um modelo para editar.</p><div class="formgrid" id="fields"></div>
 <div class="motion-controls"><div class="motion-title">ANIMAÇÃO E TEMPO DE EXIBIÇÃO</div>
 <label>Entrada<select id="motionIn"><option value="slide-up">Deslizar para cima</option><option value="fade">Aparecer suave</option><option value="slide-left">Entrar pela esquerda</option><option value="slide-right">Entrar pela direita</option><option value="zoom">Zoom</option><option value="pop">Pop</option><option value="none">Sem animação</option></select></label>
 <label>Saída<select id="motionOut"><option value="slide-down">Deslizar para baixo</option><option value="fade">Desaparecer suave</option><option value="slide-left">Sair pela esquerda</option><option value="slide-right">Sair pela direita</option><option value="zoom">Diminuir</option><option value="none">Sem animação</option></select></label>
