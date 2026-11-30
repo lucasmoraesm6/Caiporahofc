@@ -94,17 +94,24 @@ export default {
       }
     }
 
-    // One-time, idempotent setup: creates only this Worker's fixed webhook URL.
+    // Register with a single POST: LivePix rate-limits GET and POST calls on this endpoint.
+    // A KV marker prevents accidental duplicate POSTs after a successful registration.
     if (url.pathname === "/api/webhook-register" && request.method === "GET") {
       try {
-        const token = await accessToken(env);
         const webhookUrl = new URL("/webhook/livepix", url.origin).toString();
-        const existing = await livepix("/v2/webhooks?limit=100", token);
-        const hooks = Array.isArray(existing.data) ? existing.data : [];
-        const found = hooks.find(h => h.url === webhookUrl);
-        if (found) return json({ ok: true, stage: "webhook-already-registered", registered: true, webhook: webhookUrl, total: hooks.length });
-        const created = await livepix("/v2/webhooks", token, { method: "POST", body: JSON.stringify({ url: webhookUrl }) });
-        return json({ ok: true, stage: "webhook-registered", registered: true, webhook: webhookUrl, webhookId: created?.data?.id || null });
+        const markerKey = "webhook:registered:" + webhookUrl;
+        const saved = await env.EVENTS.get(markerKey, "json");
+        if (saved?.registered) {
+          return json({ ok: true, stage: "webhook-already-registered", registered: true, webhook: webhookUrl, webhookId: saved.webhookId || null });
+        }
+        const token = await accessToken(env);
+        const created = await livepix("/v2/webhooks", token, {
+          method: "POST",
+          body: JSON.stringify({ url: webhookUrl })
+        });
+        const webhookId = created?.data?.id || null;
+        await env.EVENTS.put(markerKey, JSON.stringify({ registered: true, webhookId, createdAt: new Date().toISOString() }));
+        return json({ ok: true, stage: "webhook-registered", registered: true, webhook: webhookUrl, webhookId });
       } catch (error) {
         return json({ ok: false, error: error.message }, 502);
       }
