@@ -72,7 +72,7 @@ body{font-family:Outfit,Arial,sans-serif;color:#fff}
 #stage[data-model="tech"] #camera{border-radius:6px;box-shadow:0 0 18px var(--accentGlow)}
 </style></head>
 <body><main id="stage">
-<div id="ticker" class="overlay-source"><div class="brand">CAIPORAH</div><div class="track"><div class="moving" id="tickerText">SEJA BEM-VINDO À TRANSMISSÃO　✦　INSCREVA-SE NO CANAL　✦　COMPARTILHE A LIVE</div></div></div>
+<div id="ticker" class="overlay-source"><div class="brand" id="tickerBrand">CAIPORAH</div><div class="track"><div class="moving" id="tickerText">SEJA BEM-VINDO À TRANSMISSÃO　✦　INSCREVA-SE NO CANAL　✦　COMPARTILHE A LIVE</div></div></div>
 <div id="camera" class="overlay-source" aria-label="Moldura independente para câmera"></div>
 <div id="lower" class="overlay-source"><div class="brand" id="lowerBrand">CAIPORAH · TRANSMISSÃO</div><div class="name" id="lowerName">SEU NOME AQUI</div><div class="tag" id="lowerTag">AO VIVO AGORA</div></div>
 <div id="social" class="overlay-source"><div class="play">▶</div><div><b id="socialName">@CAIPORAH</b><small id="socialText">ACOMPANHE NAS REDES</small></div></div>
@@ -130,10 +130,11 @@ const x=Math.max(-900,Math.min(900,Number(p.get('posx'))||0));
 const y=Math.max(-500,Math.min(500,Number(p.get('posy'))||0));
 if(activeOverlay){
   activeOverlay.style.opacity=String(opacity);
-  activeOverlay.style.transform="translate("+x+"px,"+y+"px) scale("+scale+")";
+  activeOverlay.style.translate=x+"px "+y+"px";
+  activeOverlay.style.scale=String(scale);
   activeOverlay.style.transformOrigin="center center";
   activeOverlay.style.fontFamily=font;
-  activeOverlay.style.fontSize=size+"px";activeOverlay.querySelectorAll('*').forEach(node=>{if(node.children.length===0)node.style.fontSize=size+"px";});
+  activeOverlay.style.fontSize=size+"px";activeOverlay.querySelectorAll('*').forEach(node=>{node.style.fontFamily=font;if(node.children.length===0)node.style.fontSize=size+"px";});
   const textColor=p.get('textcolor');
   if(textColor&&/^#[0-9a-fA-F]{6}$/.test(textColor)){activeOverlay.style.color=textColor;activeOverlay.querySelectorAll('*').forEach(node=>node.style.color=textColor);}
   const bg=p.get('fundo');
@@ -141,13 +142,15 @@ if(activeOverlay){
     activeOverlay.style.backgroundColor=bg;
     activeOverlay.style.backgroundImage="none";
   }
-  const radius=Math.max(0,Math.min(48,Number(p.get('raio'))||12));
+  const radiusValue=Number(p.get('raio'));
+  const radius=Math.max(0,Math.min(48,Number.isFinite(radiusValue)&&p.has('raio')?radiusValue:12));
   activeOverlay.style.borderRadius=radius+"px";
   const shadow=p.get('sombra')!=="off";
   activeOverlay.style.filter=shadow?"drop-shadow(0 8px 16px #0009)":"none";
 }
 const cameraColor=p.get('cor');
 if(cameraColor&&/^#[0-9a-fA-F]{6}$/.test(cameraColor)){document.getElementById('camera').style.borderColor=cameraColor;stage.style.setProperty('--accent',cameraColor);}
+document.getElementById('tickerBrand').textContent=safe(p.get('marca'),'CAIPORAH');
 const tickerText=safe(p.get('texto'),'SEJA BEM-VINDO À TRANSMISSÃO　✦　INSCREVA-SE NO CANAL　✦　COMPARTILHE A LIVE');
 document.getElementById('tickerText').textContent=tickerText+'　✦　'+tickerText+'　✦　';
 </script></body></html>
