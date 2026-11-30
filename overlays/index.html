@@ -3,7 +3,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--p:#a78bfa;--line:#2a2538;--muted:#9d98ad;--bg0:#0a0910;--card:#12111a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg0);color:#f4f2fb;font:14px Outfit,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;position:relative;isolation:isolate;overflow-x:hidden;background:#08070d;color:#f4f2fb;font:14px Outfit,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+radial-gradient(ellipse 42% 34% at 50% 43%,#54258a42 0%,#28163e22 42%,transparent 76%),
+radial-gradient(ellipse 38% 28% at 12% 16%,#4c2c7924 0%,transparent 74%),
+radial-gradient(ellipse 34% 36% at 91% 82%,#77718b18 0%,transparent 72%),
+linear-gradient(135deg,#0b0912 0%,#11101a 48%,#09080e 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.72;background:
+linear-gradient(115deg,transparent 0 16%,#b8a6d00a 16.08%,transparent 16.18% 83%,#b8a6d00a 83.08%,transparent 83.18%),
+repeating-linear-gradient(0deg,transparent 0 79px,#c8b8df08 80px,transparent 81px),
+repeating-linear-gradient(90deg,transparent 0 79px,#c8b8df08 80px,transparent 81px),
+radial-gradient(ellipse at center,transparent 35%,#030207b8 100%)}
+.ov body{background:transparent!important}.ov body:before,.ov body:after{display:none}
+.shell{position:relative;z-index:1}
+
 .ov body{background:transparent!important}.ov .shell{display:none}
 .shell{max-width:1640px;margin:auto;padding:14px 18px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:8px 0 14px;border-bottom:1px solid var(--line)}
@@ -68,6 +82,16 @@ ul,ol{margin:.4em 0 0;padding-left:1.2em;font-weight:700}.mono{font-family:monos
 .m-retro .box{border-radius:0;border:3px solid var(--a);box-shadow:6px 6px 0 var(--a)}
 .m-tech .box{border-radius:2px;border-left:7px solid var(--a)}
 
+/* ===== CENÁRIO EXTERNO: AURORA, ARQUITETURA E METAL ===== */
+body:not(.ov) .shell:before{content:"";position:fixed;z-index:-1;pointer-events:none;left:50%;top:50%;width:min(86vw,920px);height:min(86vw,920px);transform:translate(-50%,-50%);border:1px solid #c7b8df12;border-radius:50%;box-shadow:0 0 0 34px #a78bfa05,0 0 0 92px #c4b5fd04,0 0 90px #8b5cf610;opacity:.9}
+body:not(.ov) .shell:after{content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;background:
+linear-gradient(90deg,transparent 0 7%,#b9a8d51c 7.04%,transparent 7.12% 92.88%,#b9a8d51c 92.96%,transparent 93%),
+linear-gradient(180deg,transparent 0 12%,#b9a8d510 12.05%,transparent 12.12% 87.88%,#b9a8d510 87.95%,transparent 88%),
+radial-gradient(ellipse 28% 1px at 50% 13%,#c4b5fd55,transparent 75%),
+radial-gradient(ellipse 28% 1px at 50% 87%,#c4b5fd44,transparent 75%);opacity:.75}
+@media(max-width:600px){body:not(.ov) .shell:before{width:125vw;height:125vw;top:48%;opacity:.6}body:not(.ov) .shell:after{opacity:.4}}
+@media(prefers-reduced-motion:no-preference){body:not(.ov){background-size:100% 100%;animation:ambient-breathe 14s ease-in-out infinite alternate}}
+@keyframes ambient-breathe{from{filter:brightness(.92)}to{filter:brightness(1.08)}}
 /* ===== LOGIN CAIPORAH: PRETO / ROXO / PRATA — ANIMAÇÕES ===== */
 .login{position:relative;isolation:isolate;max-width:430px;margin:clamp(34px,7vh,76px) auto 50px;padding:30px 28px 26px;background:linear-gradient(145deg,#17151f 0%,#0b0a11 56%,#191326 100%);border:1px solid #665184;border-radius:19px;box-shadow:0 24px 70px #000b,0 0 35px #7c3aed30;overflow:hidden;animation:login-arrive .9s cubic-bezier(.2,.8,.2,1) both}
 .login:before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;background:linear-gradient(120deg,#a78bfa,#24202e 24%,#d1d5db 48%,#6d28d9 72%,#a78bfa);background-size:250% 250%;animation:login-border 7s linear infinite;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
