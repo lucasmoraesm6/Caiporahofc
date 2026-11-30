@@ -312,10 +312,10 @@ function runLivePixOverlay(){
  const autoSize=kind==='goal'?{w:62,h:76,x:19,y:12}:kind==='livepix-qr'?{w:32,h:56,x:34,y:20}:{w:36,h:46,x:32,y:18};
  // O QR personalizado já nasce centralizado e dimensionado; migra também links antigos com os valores padrão anteriores.
  const oldQrDefaults=kind==='livepix-qr'&&p('largura','42')==='42'&&p('altura','72')==='72'&&p('posx','52')==='52'&&p('posy','18')==='18';
- const width=Math.max(10,Math.min(100,Number(p('largura',kind==='livepix-qr'?32:autoFit?autoSize.w:kind==='goal'?'100':'42'))));
- const height=Math.max(10,Math.min(100,Number(p('altura',kind==='livepix-qr'?56:autoFit?autoSize.h:kind==='goal'?'100':'72'))));
- const x=Math.max(-100,Math.min(100,Number(p('posx',kind==='livepix-qr'?34:autoFit?autoSize.x:kind==='livepix-qr'?'52':'0'))));
- const y=Math.max(-100,Math.min(100,Number(p('posy',kind==='livepix-qr'?20:autoFit?autoSize.y:kind==='livepix-qr'?'18':'0'))));
+ const width=Math.max(10,Math.min(100,Number(oldQrDefaults?autoSize.w:p('largura',kind==='livepix-qr'?32:autoFit?autoSize.w:kind==='goal'?'100':'42'))));
+ const height=Math.max(10,Math.min(100,Number(oldQrDefaults?autoSize.h:p('altura',kind==='livepix-qr'?56:autoFit?autoSize.h:kind==='goal'?'100':'72'))));
+ const x=Math.max(-100,Math.min(100,Number(oldQrDefaults?autoSize.x:p('posx',kind==='livepix-qr'?34:autoFit?autoSize.x:'0'))));
+ const y=Math.max(-100,Math.min(100,Number(oldQrDefaults?autoSize.y:p('posy',kind==='livepix-qr'?20:autoFit?autoSize.y:'0'))));
  const qrLayout=kind==='livepix-qr';
  if(oldQrDefaults){/* substituição aplicada pelos valores padrão acima quando não há configuração atualizada */}
  const scale=Math.max(10,Math.min(200,Number(p('escala','100'))))/100;
