@@ -464,13 +464,14 @@ const HASH='c7f6f8b13fd7af3539c062e9882f07180f5716e36494e14c7a2b5d139e497ca9',$=
 AR.forEach((a,ai)=>CT.forEach((c,ci)=>items.push({id:'a'+String(ai).padStart(2,'0')+'-c'+String(ci).padStart(2,'0'),number:items.length+1,name:a[1]+' · '+c.n,category:a[0],description:c.x,ctx:c})));
 const livepixCtx=CT.find(x=>x.n==='Doação')||CT[0];
 const livepixDesigns=[
- ['classico','Clássico'],['neon','Neon roxo'],['prata','Prata premium'],['glass','Glass'],['esports','Esports'],['minimal','Minimalista'],['cyber','Cyber'],['pulse','Pulse'],['royal','Royal'],['holo','Holográfico'],['matrix','Matrix'],['orbit','Orbit'],['diamond','Diamond'],['shadow','Shadow'],['aurora','Aurora'],['plasma','Plasma']
+ ['classico','Clássico'],['neon','Neon roxo'],['prata','Prata premium'],['glass','Glass'],['esports','Esports'],['minimal','Minimalista'],['cyber','Cyber'],['pulse','Pulse']
 ];
 livepixDesigns.forEach(([design,label])=>{
  items.push({id:'goal-'+design,number:items.length+1,name:'Meta LivePix · '+label,category:'LivePix - Metas',description:'Meta permanente com widget oficial, moldura e apresentação '+label+'.',special:'goal',design,ctx:livepixCtx});
  items.push({id:'qr-'+design,number:items.length+1,name:'QR LivePix · '+label,category:'LivePix - QR Code',description:'QR temporizado com moldura '+label+'; repetição configurável.',special:'qr',design,ctx:livepixCtx});
  items.push({id:'alert-'+design,number:items.length+1,name:'Alerta LivePix · '+label,category:'LivePix - Notificações',description:'Notificação LivePix com composição '+label+'.',special:'alert',design,ctx:livepixCtx});
 });
+[['royal','Royal'],['holo','Holográfico'],['matrix','Matrix'],['orbit','Orbit'],['diamond','Diamond'],['shadow','Shadow'],['aurora','Aurora'],['plasma','Plasma']].forEach(([design,label])=>items.push({id:'qr-'+design,number:items.length+1,name:'QR LivePix · '+label,category:'LivePix - QR Code',description:'QR personalizado com moldura '+label+'; repetição configurável.',special:'qr',design,ctx:livepixCtx}));
 let selected=items[0],category='Todas',limit=96;const cats=['Todas',...new Set(items.map(x=>x.category))];
 $('heroN').textContent=items.length.toLocaleString('pt-BR');
 function unlock(){$('login').classList.add('hidden');$('studio').style.display='block';renderCats();renderCards();selectItem(selected)}
