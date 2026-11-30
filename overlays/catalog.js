@@ -113,6 +113,6 @@ C.fieldDefs={
  dados:['Fonte dos dados','select:manual,livepix','manual'],
  duracao:['Tempo visível (seg.)','number','12'],duracaograndes:['Tempo visível — apoio grande (seg.)','number','20'],destaque:['Apoio grande a partir de (R$)','number','50'],minimo:['Valor mínimo para exibir (R$)','number','0'],
  eventos:['Eventos exibidos','select:mensagens,pagamentos,todos','mensagens'],som:['Som do alerta','select:on,off','on'],volume:['Volume (%)','number','70'],somurl:['URL de som próprio (opcional)','url',''],
- voz:['Ler mensagem em voz alta','select:off,on','off'],maxmsg:['Máx. de caracteres da mensagem','number','140'],intervalo:['Consulta à API (seg.)','number','4'],modo:['Modo do alerta','select:personalizado,oficial','personalizado']
+ voz:['Ler mensagem em voz alta','select:off,on','on'],maxmsg:['Máx. de caracteres da mensagem','number','140'],intervalo:['Consulta à API (seg.)','number','4'],modo:['Modo do alerta','select:personalizado,oficial','personalizado']
 };
 })();
