@@ -1,0 +1,36 @@
+name: Extract audited CAIPORAH source
+
+on:
+  push:
+    branches:
+      - fix/caiporah-livepix-audit-2026-11-30
+    paths:
+      - Caiporahofc-corrigido.zip
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Extract corrected project without deploying production
+        run: |
+          set -euo pipefail
+          if [ ! -f Caiporahofc-corrigido.zip ]; then
+            echo "ZIP corrigido não encontrado; nada a fazer."
+            exit 0
+          fi
+          unzip -oq Caiporahofc-corrigido.zip -d .
+          rm -f Caiporahofc-corrigido.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract audited CAIPORAH project"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
