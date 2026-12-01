@@ -79,8 +79,7 @@ window.CAIPORAH={
   presets:[['instagram','Instagram',{titulo:'INSTAGRAM',nome:'@caiporah',icone:'📸'}],['youtube','YouTube',{titulo:'YOUTUBE',nome:'/caiporah',icone:'▶️'}],['tiktok','TikTok',{titulo:'TIKTOK',nome:'@caiporah',icone:'🎵'}],['discord','Discord',{titulo:'DISCORD',nome:'discord.gg/caiporah',icone:'💬'}],['twitch','Twitch',{titulo:'TWITCH',nome:'/caiporah',icone:'🟣'}],['kick','Kick',{titulo:'KICK',nome:'/caiporah',icone:'🟢'}],['x','X / Twitter',{titulo:'X',nome:'@caiporah',icone:'✖️'}],['whatsapp','WhatsApp',{titulo:'WHATSAPP',nome:'Canal da live',icone:'📱'}]],
   fields:['titulo','nome','texto','linha1','linha2','linha3']},
  {id:'sponsors',name:'Patrocinadores',cat:'Social',anchor:'bc',desc:'Área para marcas parceiras.',
-  layouts:L('faixa:Faixa','grade:Grade'),fields:['titulo','linha1','linha2','linha3']}
-
+  layouts:L('faixa:Faixa','grade:Grade'),fields:['titulo','linha1','linha2','linha3']},
  {id:'p2-aurora',pack2:'aurora',name:'Aurora',cat:'Efeitos',desc:'Camadas animadas de aurora em cores neon.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
  {id:'p2-lava',pack2:'lava',name:'Lava',cat:'Efeitos',desc:'Ondas de lava e brasas animadas.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
  {id:'p2-chuva',pack2:'chuva',name:'Chuva neon',cat:'Efeitos',desc:'Chuva de traços neon em movimento.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
