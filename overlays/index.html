@@ -233,7 +233,21 @@ const items=C.overlays;let ov=items[0],S={},demo='',lastCat='';
 $('heroN').textContent=items.length;$('heroV').textContent=items.reduce((n,o)=>n+o.layouts.length*(o.presets?o.presets.length:1)*(o.noStyle?1:C.styles.length),0).toLocaleString('pt-BR');
 const def=k=>{const pv=(ov.presets&&(ov.presets.find(p=>p[0]===(S.preset||ov.presets[0][0]))||ov.presets[0])[2])||{};if(pv[k]!==undefined)return pv[k];const o=(C.defs[ov.id]||{})[k];if(o!==undefined)return o;const f=C.fieldDefs[k]||COMMON[k];return f?f[2]:''};
 const meta=k=>C.fieldDefs[k]||COMMON[k];
-function url(withDemo){const u=new URL(location.href.split('?')[0].split('#')[0]);u.pathname=u.pathname.replace(/[^/]*$/,'overlay.html');u.searchParams.set('tipo',ov.id);Object.entries(S).forEach(([k,v])=>{if(v!==''&&v!=null)u.searchParams.set(k,v)});if(withDemo&&demo)u.searchParams.set('demo',demo);else if(withDemo&&ov.live)u.searchParams.set('demo','1');return u.href}
+function url(withDemo){
+ const u=new URL(location.href.split('?')[0].split('#')[0]);
+ if(ov.pack2){
+  u.pathname=u.pathname.replace(/[^/]*$/,'pack2.html');
+  u.searchParams.set('tipo',ov.pack2);
+  const keys={nome:'nome',marca:'marca',seguidores:'seguidores',metaseguidores:'metaseguidores',titulo:'titulo',texto:'texto',valor:'valor'};
+  Object.entries(keys).forEach(([k,param])=>{const v=S[k]!==undefined?S[k]:def(k);if(v!==''&&v!=null)u.searchParams.set(param,v)});
+  return u.href;
+ }
+ u.pathname=u.pathname.replace(/[^/]*$/,'overlay.html');
+ u.searchParams.set('tipo',ov.id);
+ Object.entries(S).forEach(([k,v])=>{if(v!==''&&v!=null)u.searchParams.set(k,v)});
+ if(withDemo&&demo)u.searchParams.set('demo',demo);else if(withDemo&&ov.live)u.searchParams.set('demo','1');
+ return u.href
+}
 const refresh=()=>{$('preview').src=url(true)};
 function input(k,onchg){const [l,t]=meta(k),v=S[k]!==undefined?S[k]:def(k);let h;if(t.startsWith('select:'))h='<select data-k="'+k+'">'+t.slice(7).split(',').map(o=>'<option value="'+o+'"'+(o===v?' selected':'')+'>'+o+'</option>').join('')+'</select>';else if(t==='color')h='<input data-k="'+k+'" type="color" value="'+(/^#[0-9a-f]{6}$/i.test(v)?v:'#a78bfa')+'">';else h='<input data-k="'+k+'" type="'+t+'" value="'+E(v)+'">';return '<label class="'+(['texto','titulo','widgeturl','apiurl','somurl'].includes(k)?'wide':'')+'">'+l+h+'</label>'}
 function bind(root){root.querySelectorAll('[data-k]').forEach(f=>{const h=()=>{const k=f.dataset.k;let v=f.value.trim();if(v===String(def(k))&&k!=='cor')delete S[k];else S[k]=v;refresh()};f.addEventListener('input',h);f.addEventListener('change',h)})}

@@ -80,6 +80,19 @@ window.CAIPORAH={
   fields:['titulo','nome','texto','linha1','linha2','linha3']},
  {id:'sponsors',name:'Patrocinadores',cat:'Social',anchor:'bc',desc:'Área para marcas parceiras.',
   layouts:L('faixa:Faixa','grade:Grade'),fields:['titulo','linha1','linha2','linha3']}
+
+ {id:'p2-aurora',pack2:'aurora',name:'Aurora',cat:'Efeitos',desc:'Camadas animadas de aurora em cores neon.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
+ {id:'p2-lava',pack2:'lava',name:'Lava',cat:'Efeitos',desc:'Ondas de lava e brasas animadas.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
+ {id:'p2-chuva',pack2:'chuva',name:'Chuva neon',cat:'Efeitos',desc:'Chuva de traços neon em movimento.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
+ {id:'p2-bokeh',pack2:'bokeh',name:'Luzes flutuantes',cat:'Efeitos',desc:'Partículas luminosas flutuando na tela.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
+ {id:'p2-rioluz',pack2:'rioluz',name:'Rio de luz',cat:'Efeitos',desc:'Linhas coloridas de luz em movimento.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
+ {id:'p2-tochas',pack2:'tochas',name:'Tochas laterais',cat:'Efeitos',desc:'Partículas de fogo nas laterais.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
+ {id:'p2-camredonda',pack2:'camredonda',name:'Câmera redonda',cat:'Câmera',desc:'Moldura circular neon para câmera.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
+ {id:'p2-nomefogo',pack2:'nomefogo',name:'Nome fogo',cat:'Identidade',desc:'Nome do canal com efeito de fogo.',layouts:L('padrao:Padrão'),fields:['nome','marca'],noStyle:1},
+ {id:'p2-meta',pack2:'meta',name:'Meta de seguidores neon',cat:'Metas',desc:'Barra animada de progresso de seguidores.',layouts:L('padrao:Padrão'),fields:['titulo','seguidores','metaseguidores'],noStyle:1},
+ {id:'p2-doacao',pack2:'doacao',name:'Alerta de doação dourado',cat:'Alertas',desc:'Alerta animado de nova doação.',layouts:L('padrao:Padrão'),fields:['nome'],noStyle:1},
+ {id:'p2-tempo',pack2:'tempo',name:'Tempo no ar',cat:'Widgets',desc:'Cronômetro de transmissão ao vivo.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
+ {id:'p2-rodape',pack2:'rodape',name:'Rodapé rolante neon',cat:'Identidade',desc:'Faixa inferior com avisos em movimento.',layouts:L('padrao:Padrão'),fields:['texto'],noStyle:1},
  ]
 };
 })();
@@ -98,6 +111,10 @@ C.defs={
  social:{texto:'Siga e acompanhe!',linha1:'📸 @caiporah',linha2:'▶️ /caiporah',linha3:'💬 discord.gg/caiporah'},
  sponsors:{titulo:'PATROCINADORES',linha1:'MARCA 01',linha2:'MARCA 02',linha3:'MARCA 03'},
  goalbar:{valor:'63',dados:'manual'},
+ 'p2-nomefogo':{nome:'SEU CANAL',marca:'@seucanal'},
+ 'p2-meta':{titulo:'META DE SEGUIDORES',seguidores:'742',metaseguidores:'1000'},
+ 'p2-doacao':{nome:'Nome do apoiador'},
+ 'p2-rodape':{texto:'SIGA O CANAL  •  DEIXE O LIKE  •  ATIVE O SININHO  •  ENTRE NO DISCORD  •  '},
  lpalert:{widgeturl:'https://widget.livepix.gg/embed/838f81fb-f135-44de-9117-490faea3e71d'},
  qr:{titulo:'APOIE A LIVE',texto:'Escaneie e apoie via Pix',marca:'CAIPORAH',valor:'63'},
  lpgoal:{largura:'1000',altura:'300',widgeturl:'https://widget.livepix.gg/embed/94cc2362-d0a9-45b4-8e4a-8059c0889b28'}
@@ -105,6 +122,7 @@ C.defs={
 /* campo: [rótulo, tipo, padrão] — tipos: text, number, url, color, select:a,b */
 C.fieldDefs={
  nome:['Nome / valor principal','text','Seu Nome'],marca:['Marca / canal','text','CAIPORAH'],titulo:['Título','text',''],texto:['Mensagem / texto','text',''],
+ seguidores:['Seguidores atuais','number','742'],metaseguidores:['Meta de seguidores','number','1000'],
  icone:['Ícone (emoji)','text','✦'],valor:['Progresso (%)','text','63'],atual:['Valor atual (R$)','number',''],meta:['Meta (R$)','number',''],
  numero:['Tempo (mm:ss ou hh:mm:ss)','text','05:00'],timea:['Equipe A','text','CAIPORAH'],timeb:['Equipe B','text','OPONENTE'],scorea:['Placar A','number','0'],scoreb:['Placar B','number','0'],
  corA:['Cor equipe A','color','#ff4b61'],corB:['Cor equipe B','color','#4d9cff'],linha1:['Linha 1','text',''],linha2:['Linha 2','text',''],linha3:['Linha 3','text',''],
