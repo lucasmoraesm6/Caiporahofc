@@ -10,8 +10,9 @@ vm.createContext(catalogContext);
 vm.runInContext(catalogSource, catalogContext, { filename: 'overlays/catalog.js' });
 const C = catalogContext.window.CAIPORAH;
 assert.ok(C, 'catálogo consolidado não foi carregado');
-assert.equal(C.overlays.length, 37, 'quantidade de overlays únicos');
+assert.equal(C.overlays.length, 48, 'quantidade de overlays únicos');
 assert.equal(C.overlays.filter(x => x.pack2).length, 12, 'quantidade de modelos do pacote 2');
+assert.equal(C.overlays.filter(x => x.pack4).length, 11, 'quantidade de modelos do pacote 4');
 assert.equal(new Set(C.overlays.map(x => x.id)).size, 37, 'IDs duplicados no catálogo');
 assert.equal(C.styles.length, 12, 'quantidade de estilos');
 assert.equal(Object.keys(C.palettes).length, 12, 'quantidade de paletas');
@@ -23,7 +24,7 @@ assert.ok(renderStart >= 0 && renderEnd > renderStart, 'objeto de renderização
 const renderBlock = overlay.slice(renderStart, renderEnd);
 const renderers = new Set([...renderBlock.matchAll(/^\s*'?([a-z][a-z0-9-]*)'?:/gm)].map(m => m[1]));
 for (const item of C.overlays) {
-  assert.ok(item.pack2 || item.live || renderers.has(item.id), `renderer ausente: ${item.id}`);
+  assert.ok(item.pack2 || item.pack4 || item.live || renderers.has(item.id), `renderer ausente: ${item.id}`);
   assert.ok(item.layouts.length > 0, `overlay sem layout: ${item.id}`);
 }
 for (const [legacyId, target] of Object.entries(C.aliases)) {
@@ -50,7 +51,7 @@ assert.equal(C.overlays.find(x => x.id === 'lpalert')?.layouts.length, 7, '7 lay
 
 const combinations = C.overlays.reduce((sum, item) =>
   sum + item.layouts.length * (item.presets?.length || 1) * (item.noStyle ? 1 : C.styles.length), 0);
-assert.equal(combinations, 2313, 'combinações layout × preset × estilo');
+assert.equal(combinations, 2324, 'combinações layout × preset × estilo');
 
 const worker = read('livepix-worker/index.js');
 const wrangler = read('livepix-worker/wrangler.toml');
