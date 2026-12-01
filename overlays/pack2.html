@@ -10,7 +10,7 @@
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;font-family:system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#0d1020,#1b1030 55%,#0a1c26)}
-body.clean{background:transparent}
+html.clean,body.clean{background:transparent!important}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 .ov{position:absolute;inset:0;display:none;overflow:hidden}
 .ov.on{display:block}
@@ -81,7 +81,7 @@ nav p{text-align:center;opacity:.65;font-size:12px}
 </style>
 </head>
 <body>
-<script>/* transparência imediata para fontes incorporadas */if(new URLSearchParams(location.search).has('tipo'))document.body.classList.add('clean');</script>
+<script>/* Transparência desde o início: o body ainda não existe neste ponto. */if(new URLSearchParams(location.search).has('tipo'))document.documentElement.classList.add('clean');</script>
 <div id="stage">
  <section class="ov" id="o1" data-h="aurora" data-l="Aurora" data-fx="aurora"></section>
  <section class="ov" id="o2" data-h="lava" data-l="Lava" data-fx="lava"></section>
@@ -191,6 +191,7 @@ function setTxt(){
 (function(){
  const p=new URLSearchParams(location.search),kind=p.get('tipo');
  if(!kind)return;
+ document.documentElement.classList.add('clean');
  document.body.classList.add('clean');
  const fields={in1:'nome',in2:'marca',in3:'seguidores',in4:'metaseguidores',in5:'texto'};
  for(const [id,key] of Object.entries(fields)){
