@@ -21,7 +21,7 @@ const renderStart = overlay.indexOf('const R={');
 const renderEnd = overlay.indexOf('\n};', renderStart);
 assert.ok(renderStart >= 0 && renderEnd > renderStart, 'objeto de renderização ausente');
 const renderBlock = overlay.slice(renderStart, renderEnd);
-const renderers = new Set([...renderBlock.matchAll(/^\s*([a-z][a-z0-9]*):/gm)].map(m => m[1]));
+const renderers = new Set([...renderBlock.matchAll(/^\s*([a-z][a-z0-9-]*):/gm)].map(m => m[1]));
 for (const item of C.overlays) {
   assert.ok(item.pack2 || item.live || renderers.has(item.id), `renderer ausente: ${item.id}`);
   assert.ok(item.layouts.length > 0, `overlay sem layout: ${item.id}`);
