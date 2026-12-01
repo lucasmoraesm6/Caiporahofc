@@ -8,7 +8,7 @@
 <section class="ov" id="volto"><div class="pn vt"><h1>VOLTO JÁ</h1><div class="pac"></div><p>Já já a live continua!</p></div></section>
 <section class="ov" id="transicao"><div class="tr" id="tr"><i style="--i:0;background:#ff3b6b"></i><i style="--i:1;background:#ffd400"></i><i style="--i:2;background:#2ee6ff"></i><i style="--i:3;background:#7cff6b"></i><i style="--i:4;background:#14143a"></i><b id="nm"></b></div></section>
 <section class="ov" id="camtv"><div class="cam">SUA CÂMERA</div></section>
-<section class="ov" id="placar"><div class="pn score"><strong id="ta">TIME A</strong><strong>0 <span>VS</span> 0</strong><strong id="tb">TIME B</strong></div></section>
+<section class="ov" id="placar"><div class="pn score"><strong id="ta">TIME A</strong><strong><b id="sa">0</b> <span>VS</span> <b id="sb">0</b></strong><strong id="tb">TIME B</strong></div></section>
 <section class="ov" id="enquete"><div class="pn poll"><h2 id="pq">Qual jogo jogar a seguir?</h2><div id="pr"></div></div></section>
 <section class="ov" id="xp"><div class="pn xp"><h2>LV <b id="lv">7</b>　♥♥♥♥♥</h2><div class="bar"><i id="xf"></i></div><h2 id="lu" style="opacity:0;color:var(--y)">LEVEL UP!</h2></div></section>
 <section class="ov" id="titulo"><div class="pn ticker"><span id="tw"></span></div></section></div>
@@ -22,8 +22,13 @@ const set=(sel,v)=>{const e=$(sel);if(e&&v)e.textContent=v};set('#ta',p.get('tim
 if(key==='enquete'){const a=(p.get('texto')||'Terror|Corrida|Aventura').split('|');$('#pr').innerHTML=a.slice(0,3).map((x,i)=>'<div class="choice"><i style="width:'+(i===0?50:i===1?30:20)+'%"></i><b>'+'ABC'[i]+' · '+x+'</b></div>').join('')}
 const tr=$('#tr');function transition(){tr.classList.remove('go');void tr.offsetWidth;tr.classList.add('go')}if(key==='transicao')transition();
 if(key==='fogos'||key==='neve'||key==='galaxia'){const c=cur.querySelector('canvas'),g=c.getContext('2d');c.width=1920;c.height=1080;const dots=Array.from({length:key==='galaxia'?300:180},()=>({x:Math.random()*1920,y:Math.random()*1080,r:1+Math.random()*4,v:1+Math.random()*5}));function frame(t){g.clearRect(0,0,1920,1080);if(key==='fogos'&&Math.random()<.025){for(let n=0;n<70;n++){let x=Math.random()*1920,y=Math.random()*700,a=Math.random()*6.28,s=1+Math.random()*7;g.fillStyle='hsl('+Math.random()*360+',100%,65%)';g.fillRect(x+Math.cos(a)*s*8,y+Math.sin(a)*s*8,5,5)}}dots.forEach(d=>{if(key==='neve'){d.y+=d.v*.4;if(d.y>1090)d.y=-10;g.fillStyle='#fff'}else if(key==='galaxia'){d.r+=.04;d.y+=d.v;if(d.y>1080)d.y=0;g.fillStyle='rgba(120,220,255,.8)'}else{d.y+=d.v;if(d.y>1080)d.y=0;g.fillStyle='hsl('+Math.random()*360+',100%,65%)'}g.fillRect(d.x,d.y,d.r,d.r)});requestAnimationFrame(frame)}requestAnimationFrame(frame)}
-let sec=300;setInterval(()=>{if(key==='comecando'){sec=Math.max(0,sec-1);$('#cdn').textContent=String(sec/60|0).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}},1000);
+let sec=Math.max(0,Number(p.get('minutos')||5)*60);setInterval(()=>{if(key==='comecando'){sec=Math.max(0,sec-1);$('#cdn').textContent=String(sec/60|0).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}},1000);
+let scoreA=0,scoreB=0;function score(w){if(w==='a')$('#sa').textContent=++scoreA;else if(w==='b')$('#sb').textContent=++scoreB;else{scoreA=scoreB=0;$('#sa').textContent=$('#sb').textContent='0'}}
+if(key==='placar'){addEventListener('keydown',e=>{if(e.key==='1')score('a');if(e.key==='2')score('b');if(e.key==='0')score()})}
+if(key==='enquete'){let votes=[12,7,5];function vote(i){votes[i]++;const sum=votes.reduce((a,b)=>a+b,0);$('.choice').forEach((el,j)=>{el.querySelector('i').style.width=(votes[j]/sum*100)+'%';el.querySelector('b').textContent='ABC'[j]+' · '+(el.dataset.label||'Opção')+' '+Math.round(votes[j]/sum*100)+'%'})}
+$('.choice').forEach((el,i)=>{el.dataset.label=el.querySelector('b').textContent.split(' · ').slice(1).join(' · ');el.addEventListener('click',()=>vote(i))});addEventListener('keydown',e=>{if(['7','8','9'].includes(e.key))vote(Number(e.key)-7)})}
+
 let xp=40,lv=7;function addXp(){xp+=10;if(xp>=100){xp=0;$('#lv').textContent=++lv;$('#lu').style.opacity=1;setTimeout(()=>$('#lu').style.opacity=0,1200)}$('#xf').style.width=xp+'%'}
 if(key==='xp'){const b=document.createElement('button');b.textContent='+XP';b.onclick=addXp;$('#nav').append(b)}
-if(key==='placar'){const a=document.createElement('button');a.textContent='+ A';a.onclick=()=>$('#ta').textContent='TIME A +';$('#nav').append(a)}
+if(key==='placar'){[['+ A',()=>score('a')],['+ B',()=>score('b')],['ZERAR',()=>score()]].forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;$('#nav').append(b)})}
 </script></body></html>
