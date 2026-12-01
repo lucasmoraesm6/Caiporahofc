@@ -230,6 +230,12 @@ const COMMON={fonte:['Fonte','select:Outfit,Arial,Roboto,Montserrat,Unbounded','
  pos:['Âncora na tela','select:'+C.anchors.map(a=>a[0]).join(','),''],posx:['Deslocar X (px)','number','0'],posy:['Deslocar Y (px)','number','0'],escala:['Escala (%)','number','100'],opacidade:['Opacidade (%)','number','100'],
  entrada:['Entrada','select:slide-up,slide-down,slide-left,slide-right,fade,zoom,pop,none','slide-up'],saida:['Saída','select:slide-down,slide-left,slide-right,fade,zoom,none','slide-down'],velocidade:['Velocidade (ms)','number','650'],tempo:['Mostrar por (seg., 0 = fixo)','number','0'],atraso:['Começar após (seg.)','number','0'],repetir:['Repetir ciclo','select:no,yes','no']};
 const items=C.overlays;let ov=items[0],S={},demo='',lastCat='';
+const STORE='caiporah-overlay-config-v2';
+const loadSaved=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(_){return {}}};
+const saved=loadSaved();
+const saveConfig=()=>{try{saved[ov.id]={...S};localStorage.setItem(STORE,JSON.stringify(saved));$('status').textContent='Configuração salva neste aparelho.'}catch(_){}};
+const restoreConfig=()=>{S={...(saved[ov.id]||{})};demo='';};
+
 $('heroN').textContent=items.length;$('heroV').textContent=items.reduce((n,o)=>n+o.layouts.length*(o.presets?o.presets.length:1)*(o.noStyle?1:C.styles.length),0).toLocaleString('pt-BR');
 const def=k=>{const pv=(ov.presets&&(ov.presets.find(p=>p[0]===(S.preset||ov.presets[0][0]))||ov.presets[0])[2])||{};if(pv[k]!==undefined)return pv[k];const o=(C.defs[ov.id]||{})[k];if(o!==undefined)return o;const f=C.fieldDefs[k]||COMMON[k];return f?f[2]:''};
 const meta=k=>C.fieldDefs[k]||COMMON[k];
@@ -248,11 +254,11 @@ function url(withDemo){
  if(withDemo&&demo)u.searchParams.set('demo',demo);else if(withDemo&&ov.live)u.searchParams.set('demo','1');
  return u.href
 }
-const refresh=()=>{$('preview').src=url(true)};
+const refresh=()=>{$('preview').src=url(false)};
 function input(k,onchg){const [l,t]=meta(k),v=S[k]!==undefined?S[k]:def(k);let h;if(t.startsWith('select:'))h='<select data-k="'+k+'">'+t.slice(7).split(',').map(o=>'<option value="'+o+'"'+(o===v?' selected':'')+'>'+o+'</option>').join('')+'</select>';else if(t==='color')h='<input data-k="'+k+'" type="color" value="'+(/^#[0-9a-f]{6}$/i.test(v)?v:'#a78bfa')+'">';else h='<input data-k="'+k+'" type="'+t+'" value="'+E(v)+'">';return '<label class="'+(['texto','titulo','widgeturl','apiurl','somurl'].includes(k)?'wide':'')+'">'+l+h+'</label>'}
-function bind(root){root.querySelectorAll('[data-k]').forEach(f=>{const h=()=>{const k=f.dataset.k;let v=f.value.trim();if(v===String(def(k))&&k!=='cor')delete S[k];else S[k]=v;refresh()};f.addEventListener('input',h);f.addEventListener('change',h)})}
+function bind(root){root.querySelectorAll('[data-k]').forEach(f=>{const h=()=>{const k=f.dataset.k;let v=f.value.trim();if(v===String(def(k))&&k!=='cor')delete S[k];else S[k]=v;saveConfig();refresh()};f.addEventListener('input',h);f.addEventListener('change',h)})}
 function renderList(){const q=$('search').value.toLowerCase();let out='',cat='';items.filter(o=>(o.name+o.desc+o.cat).toLowerCase().includes(q)).forEach(o=>{if(o.cat!==cat){cat=o.cat;out+='<h4>'+cat.toUpperCase()+'</h4>'}out+='<button class="li'+(o===ov?' on':'')+'" data-id="'+o.id+'"><b>'+o.name+'</b><small>'+o.layouts.length+' layouts'+(o.presets?' · '+o.presets.length+' variações':'')+'</small></button>'});$('list').innerHTML=out;$('list').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{select(items.find(o=>o.id===b.dataset.id))})}
-function select(o){ov=o;S={};demo='';renderList();draw();refresh()}
+function select(o){ov=o;restoreConfig();renderList();draw();refresh()}
 function draw(){$('pvTitle').textContent=ov.name.toUpperCase()+' · '+ov.desc;$('status').textContent='';
  $('lpbtns').classList.toggle('hidden',!ov.live);
  $('layouts').innerHTML=ov.layouts.map(l=>'<button class="chip'+((S.layout||ov.layouts[0][0])===l[0]?' on':'')+'" data-l="'+l[0]+'">'+l[1]+'</button>').join('');
@@ -274,8 +280,8 @@ function draw(){$('pvTitle').textContent=ov.name.toUpperCase()+' · '+ov.desc;$(
  const pf=$('posf').querySelector('[data-k=pos]');if(pf){pf.insertAdjacentHTML('afterbegin','<option value="">padrão</option>');pf.value=S.pos||''}}
 $('search').addEventListener('input',renderList);
 $('copy').onclick=async()=>{const u=url(false);try{await navigator.clipboard.writeText(u);$('status').textContent='Link copiado! Cole como Fonte de Navegador (1920×1080) no OBS: '+u}catch(e){$('status').textContent='Copie este link: '+u}};
-$('open').onclick=()=>window.open(url(true),'_blank','noopener');
-$('reset').onclick=()=>select(ov);
+$('open').onclick=()=>window.open(url(false),'_blank','noopener');
+$('reset').onclick=()=>{S={};delete saved[ov.id];try{localStorage.setItem(STORE,JSON.stringify(saved))}catch(_){ }draw();refresh();$('status').textContent='Padrões restaurados e configuração local removida.'};
 document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=async()=>{
  const id=b.dataset.demo,tests={
   '1':{name:'APOIADOR DE TESTE',amount:500,message:'Teste real de alerta CAIPORAH no LiveX!'},
