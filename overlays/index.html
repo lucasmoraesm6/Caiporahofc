@@ -277,7 +277,7 @@ function draw(){$('pvTitle').textContent=ov.name.toUpperCase()+' · '+ov.desc;$(
  const vis=noStyle?[]:['fonte','tamanho','raio','textcolor','fundo','sombra'];$('visual').innerHTML=vis.map(k=>input(k)).join('');
  const fk=ov.fields.filter(k=>!(ov.live&&k==='modo')||true);$('fields').innerHTML=fk.map(k=>input(k)).join('');
  $('posf').innerHTML=['pos','posx','posy','escala','opacidade'].map(k=>input(k)).join('');
- const an=ov.live?['entrada','saida','velocidade']:['entrada','saida','velocidade','tempo','atraso','repetir'];$('animf').innerHTML=an.map(k=>input(k)).join('');
+ const an=ov.live?['entrada','saida','velocidade']:['entrada','saida','velocidade','tempoMin','tempoOcultoMin','atrasoMin','repetir'];$('animf').innerHTML=an.map(k=>input(k)).join('');
  ['visual','fields','posf','animf'].forEach(i=>bind($(i)));
  // âncora: valor "" = padrão do overlay
  const pf=$('posf').querySelector('[data-k=pos]');if(pf){pf.insertAdjacentHTML('afterbegin','<option value="">padrão</option>');pf.value=S.pos||''}}
