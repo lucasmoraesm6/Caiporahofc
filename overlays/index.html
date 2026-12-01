@@ -195,7 +195,7 @@ radial-gradient(ellipse 28% 1px at 50% 87%,#c4b5fd44,transparent 75%);opacity:.7
 .sl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;max-height:calc(100vh - 90px);overflow:auto;position:sticky;top:10px}
 .sl input{margin-bottom:8px}.sl h4{font:800 10px Unbounded;letter-spacing:.14em;color:var(--p);margin:12px 4px 6px}
 .li{display:block;width:100%;text-align:left;background:#0e0d15;border:1px solid var(--line);border-radius:10px;color:#fff;padding:9px 10px;margin:0 0 6px;cursor:pointer}.li b{display:block;font-size:13px}.li small{display:block;font-size:11px;margin-top:2px}.li.on{border-color:var(--p);background:#1a1530}
-.pv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.pv{position:sticky;top:10px;z-index:30;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 10px 28px #0008}
 .pv iframe{width:100%;aspect-ratio:16/9;border:1px solid #3d3552;border-radius:10px;background:repeating-conic-gradient(#1a1824 0 25%,#12111a 0 50%) 0 0/20px 20px}
 .pn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .pn h3{font:800 11px Unbounded;letter-spacing:.12em;color:#e4d8ff;margin:0 0 8px}
@@ -213,15 +213,15 @@ radial-gradient(ellipse 28% 1px at 50% 87%,#c4b5fd44,transparent 75%);opacity:.7
 <section id="studio"><div class="sg">
 <aside class="sl"><input id="search" type="search" placeholder="Buscar overlay…"><div id="list"></div></aside>
 <div>
+<div class="pv"><h3 id="pvTitle" style="font:800 12px Unbounded;margin:0 0 8px"></h3><iframe id="preview" title="Prévia ao vivo"></iframe>
+<div class="btns"><button id="save">💾 SALVAR ALTERAÇÕES</button><button id="copy">COPIAR LINK SALVO</button><button class="secondary" id="open">ABRIR EM NOVA ABA</button><button class="secondary" id="reset">RESTAURAR PADRÕES</button></div>
+<div class="btns hidden" id="lpbtns"><button class="secondary" data-demo="1">TESTAR: APOIO R$ 5</button><button class="secondary" data-demo="2">TESTAR: APOIO GRANDE</button><button class="secondary" data-demo="3">TESTAR: MENSAGEM LONGA</button><button class="secondary" id="diag">VERIFICAR CONEXÃO COM O LIVEPIX</button></div>
+<div id="status"></div></div>
 <div class="pn" id="pLayout"><h3>LAYOUT</h3><div class="chips" id="layouts"></div><div id="presetBox" style="margin-top:10px"><label>Variação / preset</label><select id="preset"></select></div></div>
 <div class="pn" id="pStyle"><h3>ESTILO E CORES</h3><label>Estilo visual</label><div class="chips" id="styles"></div><label style="margin-top:10px">Paleta</label><div class="chips" id="pals"></div><div class="fg" style="margin-top:10px" id="visual"></div></div>
 <div class="pn"><h3>CONTEÚDO</h3><div class="fg" id="fields"></div></div>
 <div class="pn"><h3>POSIÇÃO E TAMANHO</h3><div class="fg" id="posf"></div></div>
 <div class="pn" id="pAnim"><h3>ANIMAÇÃO</h3><div class="fg" id="animf"></div></div>
-<div class="pv"><h3 id="pvTitle" style="font:800 12px Unbounded;margin:0 0 8px"></h3><iframe id="preview" title="Prévia ao vivo"></iframe>
-<div class="btns"><button id="save">💾 SALVAR ALTERAÇÕES</button><button id="copy">COPIAR LINK SALVO</button><button class="secondary" id="open">ABRIR EM NOVA ABA</button><button class="secondary" id="reset">RESTAURAR PADRÕES</button></div>
-<div class="btns hidden" id="lpbtns"><button class="secondary" data-demo="1">TESTAR: APOIO R$ 5</button><button class="secondary" data-demo="2">TESTAR: APOIO GRANDE</button><button class="secondary" data-demo="3">TESTAR: MENSAGEM LONGA</button><button class="secondary" id="diag">VERIFICAR CONEXÃO COM O LIVEPIX</button></div>
-<div id="status"></div></div>
 </div></div></section></div>
 <script src="catalog.js"></script>
 <script>
