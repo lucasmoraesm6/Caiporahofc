@@ -169,22 +169,23 @@ const FX={aurora,lava,chuva,bokeh,rioluz,tochas},ovs=$$('.ov'),C=[];
 ovs.forEach((o,i)=>{if(o.dataset.fx){const c=document.createElement('canvas');c.width=1920;c.height=1080;o.prepend(c);C[i]=c.getContext('2d')}});
 let cur=0;
 function route(){const h=location.hash.slice(1),clean=/-limpo$/.test(h),n=h.replace(/-limpo$/,''),k=ovs.findIndex(o=>o.dataset.h===n);
- document.body.classList.toggle('clean',clean);cur=k<0?0:k;
- ovs.forEach((o,i)=>o.classList.toggle('on',i===cur));$$('#bs button').forEach((b,i)=>b.classList.toggle('on',i===cur))}
+ document.documentElement.classList.toggle('clean',clean);document.body.classList.toggle('clean',clean);cur=k<0?0:k;
+ ovs.forEach((o,i)=>o.classList.toggle('on',i===cur));$('#bs button').forEach((b,i)=>b.classList.toggle('on',i===cur))}
+window.__caiporahRoute=route;
 ovs.forEach(o=>{const b=document.createElement('button');b.textContent=o.dataset.l;b.onclick=()=>location.hash=o.dataset.h;document.getElementById('bs').append(b)});
 addEventListener('hashchange',route);route();
 (function loop(t){const f=FX[ovs[cur].dataset.fx];if(f)f(C[cur],t);requestAnimationFrame(loop)})(0);
 
 const dn=document.querySelector('.dn');
 for(let i=0;i<18;i++){const s=document.createElement('span');s.style.setProperty('--x',(Math.random()*840-420|0)+'px');s.style.setProperty('--y',(-60-Math.random()*200|0)+'px');s.style.animationDelay=(Math.random()*.25)+'s';dn.append(s)}
-const t0=Date.now();
-setInterval(()=>{const s=(Date.now()-t0)/1000|0;tm.textContent=[s/3600|0,s/60%60|0,s%60].map(n=>String(n).padStart(2,'0')).join(':')},500);
+const el=id=>document.getElementById(id),t0=Date.now();
+setInterval(()=>{const s=(Date.now()-t0)/1000|0,e=el('tm');if(e)e.textContent=[s/3600|0,s/60%60|0,s%60].map(n=>String(n).padStart(2,'0')).join(':')},500);
 function setTxt(){
- const n=in1.value||'SEU CANAL',h=in2.value||'@seucanal',a=+in3.value||0,m=+in4.value||1000,r=(in5.value||'SIGA O CANAL  •  DEIXE O LIKE  •  ATIVE O SININHO  •  ENTRE NO DISCORD  •  ').repeat(2);
+ const n=el('in1')?.value||'SEU CANAL',h=el('in2')?.value||'@seucanal',a=Number(el('in3')?.value)||0,m=Number(el('in4')?.value)||1000,r=(el('in5')?.value||'SIGA O CANAL  •  DEIXE O LIKE  •  ATIVE O SININHO  •  ENTRE NO DISCORD  •  ').repeat(2);
  $$('.nm').forEach(e=>e.textContent=n);$$('.hd').forEach(e=>e.textContent=h);
- mt.textContent=a+' / '+m;mf.style.width=Math.min(100,a/m*100)+'%';
+ const meta=el('mt'),fill=el('mf');if(meta)meta.textContent=a+' / '+m;if(fill)fill.style.width=Math.min(100,m>0?a/m*100:0)+'%';
  $$('.mq span').forEach(e=>e.textContent=r)}
-['in1','in2','in3','in4','in5'].forEach(id=>document.getElementById(id).oninput=setTxt);setTxt();
+['in1','in2','in3','in4','in5'].forEach(id=>{const e=el(id);if(e)e.oninput=setTxt});setTxt();
 </script>
 
 <script>
@@ -209,7 +210,9 @@ function setTxt(){
   if(supporter&&n)n.textContent=supporter;
  }
  setTxt();
- location.hash=kind+'-limpo';
+ document.documentElement.classList.add('clean');document.body.classList.add('clean');
+ if(location.hash!=='#'+kind+'-limpo')location.hash=kind+'-limpo';
+ if(typeof window.__caiporahRoute==='function')window.__caiporahRoute();
 })();
 </script>
 </body>
