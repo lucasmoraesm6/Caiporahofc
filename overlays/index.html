@@ -255,7 +255,7 @@ function url(withDemo,config=S){
  }
  if(ov.pack2){
   u.pathname=u.pathname.replace(/[^/]*$/,'pack2.html');
-  u.searchParams.set('tipo',ov.pack2);
+  u.searchParams.set('tipo',ov.pack2);u.searchParams.set('v','20261201-pack2-fix');
   const keys={nome:'nome',marca:'marca',seguidores:'seguidores',metaseguidores:'metaseguidores',titulo:'titulo',texto:'texto',valor:'valor'};
   Object.entries(keys).forEach(([k,param])=>{const v=cfg[k]!==undefined?cfg[k]:def(k);if(v!==''&&v!=null)u.searchParams.set(param,v)});
   return u.href;
