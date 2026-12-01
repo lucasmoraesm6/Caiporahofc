@@ -62,7 +62,7 @@ assert.match(wrangler, /name = \"EVENT_STORE\"/);
 assert.match(wrangler, /new_sqlite_classes = \"?\[\"LivePixEventStore\"\]\"?/);
 
 // Compile every inline JavaScript block without needing an external browser or network.
-for (const file of ['index.html', 'overlays/index.html', 'overlays/overlay.html']) {
+for (const file of ['index.html', 'overlays/index.html', 'overlays/overlay.html', 'overlays/pack4.html']) {
   const html = read(file);
   const blocks = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
   for (let i = 0; i < blocks.length; i++) {
