@@ -13,7 +13,7 @@ assert.ok(C, 'catálogo consolidado não foi carregado');
 assert.equal(C.overlays.length, 48, 'quantidade de overlays únicos');
 assert.equal(C.overlays.filter(x => x.pack2).length, 12, 'quantidade de modelos do pacote 2');
 assert.equal(C.overlays.filter(x => x.pack4).length, 11, 'quantidade de modelos do pacote 4');
-assert.equal(new Set(C.overlays.map(x => x.id)).size, 37, 'IDs duplicados no catálogo');
+assert.equal(new Set(C.overlays.map(x => x.id)).size, 48, 'IDs duplicados no catálogo');
 assert.equal(C.styles.length, 12, 'quantidade de estilos');
 assert.equal(Object.keys(C.palettes).length, 12, 'quantidade de paletas');
 
