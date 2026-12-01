@@ -188,7 +188,7 @@ function runLivePixAlerts(){
  // Mantemos sua interface invisível e deixamos o alerta personalizado visível.
  let officialAudioBridge=false;
  const officialUrl=String(G('widgeturl','')||'').trim();
- if(officialUrl){
+ if(officialUrl&&G('voz','on')==='on'){
   try{
    const u=new URL(officialUrl,location.href);
    if(u.protocol==='https:'){
