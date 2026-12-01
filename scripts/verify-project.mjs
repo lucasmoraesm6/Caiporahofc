@@ -12,7 +12,7 @@ const C = catalogContext.window.CAIPORAH;
 assert.ok(C, 'catálogo consolidado não foi carregado');
 assert.equal(C.overlays.length, 33, 'quantidade de overlays únicos');
 assert.equal(C.overlays.filter(x => x.pack2).length, 12, 'quantidade de modelos do pacote 2');
-assert.equal(new Set(C.overlays.map(x => x.id)).size, 21, 'IDs duplicados no catálogo');
+assert.equal(new Set(C.overlays.map(x => x.id)).size, 33, 'IDs duplicados no catálogo');
 assert.equal(C.styles.length, 12, 'quantidade de estilos');
 assert.equal(Object.keys(C.palettes).length, 12, 'quantidade de paletas');
 
