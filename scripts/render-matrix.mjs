@@ -22,7 +22,7 @@ function makeContext(search){
 let tested=0;
 const catCtx={window:{}};vm.createContext(catCtx);vm.runInContext(catalog,catCtx);const C=catCtx.window.CAIPORAH;
 for(const ov of C.overlays){
- if(ov.pack2)continue; // modelos com renderizador próprio em pack2.html
+ if(ov.pack2 || ov.pack4)continue; // modelos com renderizador próprio em arquivos de pacote
  const presets=ov.presets?.length?ov.presets.map(x=>x[0]):[''];
  const styles=ov.noStyle?['classico']:C.styles.map(x=>x[0]);
  for(const layout of ov.layouts.map(x=>x[0]))for(const preset of presets)for(const style of styles){
