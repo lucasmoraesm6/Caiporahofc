@@ -101,12 +101,12 @@ window.CAIPORAH={
  {id:'p2-bokeh',pack2:'bokeh',name:'Luzes flutuantes',cat:'Efeitos',desc:'Partículas luminosas flutuando na tela.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
  {id:'p2-rioluz',pack2:'rioluz',name:'Rio de luz',cat:'Efeitos',desc:'Linhas coloridas de luz em movimento.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
  {id:'p2-tochas',pack2:'tochas',name:'Tochas laterais',cat:'Efeitos',desc:'Partículas de fogo nas laterais.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
- {id:'p2-camredonda',pack2:'camredonda',name:'Câmera redonda',cat:'Câmera',desc:'Moldura circular neon para câmera.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
- {id:'p2-nomefogo',pack2:'nomefogo',name:'Nome fogo',cat:'Identidade',desc:'Nome do canal com efeito de fogo.',layouts:L('padrao:Padrão'),fields:['nome','marca'],noStyle:1},
- {id:'p2-meta',pack2:'meta',name:'Meta de seguidores neon',cat:'Metas',desc:'Barra animada de progresso de seguidores.',layouts:L('padrao:Padrão'),fields:['titulo','seguidores','metaseguidores'],noStyle:1},
- {id:'p2-doacao',pack2:'doacao',name:'Alerta de doação dourado',cat:'Alertas',desc:'Alerta animado de nova doação.',layouts:L('padrao:Padrão'),fields:['nome'],noStyle:1},
- {id:'p2-tempo',pack2:'tempo',name:'Tempo no ar',cat:'Widgets',desc:'Cronômetro de transmissão ao vivo.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
- {id:'p2-rodape',pack2:'rodape',name:'Rodapé rolante neon',cat:'Identidade',desc:'Faixa inferior com avisos em movimento.',layouts:L('padrao:Padrão'),fields:['texto'],noStyle:1},
+ {id:'p2-camredonda',pack2:'camredonda',name:'Câmera redonda',cat:'Efeitos',desc:'Moldura circular neon para câmera.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
+ {id:'p2-nomefogo',pack2:'nomefogo',name:'Nome fogo',cat:'Efeitos',desc:'Nome do canal com efeito de fogo.',layouts:L('padrao:Padrão'),fields:['nome','marca'],noStyle:1},
+ {id:'p2-meta',pack2:'meta',name:'Meta de seguidores neon',cat:'Efeitos',desc:'Barra animada de progresso de seguidores.',layouts:L('padrao:Padrão'),fields:['titulo','seguidores','metaseguidores'],noStyle:1},
+ {id:'p2-doacao',pack2:'doacao',name:'Alerta de doação dourado',cat:'Efeitos',desc:'Alerta animado de nova doação.',layouts:L('padrao:Padrão'),fields:['nome'],noStyle:1},
+ {id:'p2-tempo',pack2:'tempo',name:'Tempo no ar',cat:'Efeitos',desc:'Cronômetro de transmissão ao vivo.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
+ {id:'p2-rodape',pack2:'rodape',name:'Rodapé rolante neon',cat:'Efeitos',desc:'Faixa inferior com avisos em movimento.',layouts:L('padrao:Padrão'),fields:['texto'],noStyle:1},
  ]
 };
 })();
