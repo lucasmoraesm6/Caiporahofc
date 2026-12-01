@@ -363,15 +363,27 @@ export default {
     }
 
     if (url.pathname === "/api/webhook-check" && request.method === "GET") {
+      // Do not call GET /v2/webhooks here: LivePix rate-limits this endpoint
+      // and a health check must never consume webhook-management quota.
+      // The KV marker only confirms registration performed by this Worker;
+      // delivery itself must be verified in the LivePix dashboard.
+      const webhookUrl = new URL("/webhook/livepix", url.origin).toString();
+      const markerKey = "webhook:registered:" + webhookUrl;
       try {
-        const token = await accessToken(env);
-        const existing = await livepix("/v2/webhooks?limit=100", token);
-        const webhookUrl = new URL("/webhook/livepix", url.origin).toString();
-        const hooks = Array.isArray(existing.data) ? existing.data : [];
-        return json({ ok: true, stage: "webhooks-read", registered: hooks.some(hook => hook.url === webhookUrl),
-          webhook: webhookUrl, total: hooks.length });
+        const saved = await env.EVENTS.get(markerKey, "json");
+        return json({
+          ok: true,
+          stage: saved?.registered ? "registration-recorded" : "manual-confirmation",
+          registered: saved?.registered === true ? true : null,
+          deliveryVerified: false,
+          webhook: webhookUrl,
+          webhookId: saved?.webhookId || null,
+          note: saved?.registered
+            ? "Registro salvo pelo Worker. A entrega dos eventos deve ser conferida no histórico do painel LivePix."
+            : "Este diagnóstico não consulta nem cria webhooks. Confira o registro e as entregas no painel LivePix."
+        });
       } catch (error) {
-        return json({ ok: false, error: error.message }, 502);
+        return json({ ok: false, error: "Não foi possível consultar o marcador local do webhook: " + error.message }, 500);
       }
     }
 
