@@ -246,6 +246,13 @@ const meta=k=>C.fieldDefs[k]||COMMON[k];
 function url(withDemo,config=S){
  const cfg=config||{};
  const u=new URL(location.href.split('?')[0].split('#')[0]);
+ if(ov.pack4){
+  u.pathname=u.pathname.replace(/[^/]*$/,'pack4.html');
+  u.searchParams.set('tipo',ov.pack4);
+  const keys={nome:'nome',marca:'marca',titulo:'titulo',texto:'texto',timea:'timea',timeb:'timeb'};
+  Object.entries(keys).forEach(([k,param])=>{const v=cfg[k]!==undefined?cfg[k]:def(k);if(v!==''&&v!=null)u.searchParams.set(param,v)});
+  return u.href;
+ }
  if(ov.pack2){
   u.pathname=u.pathname.replace(/[^/]*$/,'pack2.html');
   u.searchParams.set('tipo',ov.pack2);
