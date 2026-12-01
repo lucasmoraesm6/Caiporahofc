@@ -184,23 +184,10 @@ function runLivePixAlerts(){
  const debug=P.get('debug')==='1',chip=document.createElement('div');if(debug){chip.className='dbg';chip.textContent='LivePix: conectando…';document.body.appendChild(chip)}
  const unit=P.get('unidade')==='reais'?1:100,dur=N('duracao',12,3,120),durBig=N('duracaograndes',20,3,180),bigMin=N('destaque',50,0,100000),minV=N('minimo',0,0,100000),maxMsg=N('maxmsg',140,0,500),every=N('intervalo',4,2,60)*1000,kinds=G('eventos','todos');
  const title=G('titulo','NOVO APOIO'),vol=N('volume',70,0,100)/100,seen=new Map(),queue=[];let playing=false,ac=null;
- // O widget oficial do LivePix gera e reproduz o TTS pelo próprio link.
- // Mantemos sua interface invisível e deixamos o alerta personalizado visível.
- let officialAudioBridge=false;
- const officialUrl=String(G('widgeturl','')||'').trim();
- if(officialUrl&&G('voz','on')==='on'){
-  try{
-   const u=new URL(officialUrl,location.href);
-   if(u.protocol==='https:'){
-    const audioFrame=document.createElement('iframe');
-    audioFrame.src=u.href;audioFrame.title='Áudio oficial LivePix';
-    audioFrame.setAttribute('aria-hidden','true');audioFrame.tabIndex=-1;
-    audioFrame.allow='autoplay; encrypted-media';
-    audioFrame.style.cssText='position:fixed;left:0;top:0;width:1920px;height:1080px;opacity:0.001;pointer-events:none;z-index:-1;border:0;background:transparent';
-    stage.appendChild(audioFrame);officialAudioBridge=true;
-   }
-  }catch(e){console.warn('CAIPORAH áudio LivePix: URL do widget inválida.',e)}
- }
+ // No modo personalizado, a voz é reproduzida pelo próprio overlay.
+ // Não carregar o widget oficial em iframe: ele não recebe a fila do Worker
+ // e sua presença bloqueava o TTS dos eventos reais.
+ const officialAudioBridge=false;
  const view=e=>{const reais=(Number(e.amount)||0)/unit;const msgRaw=e.flagged?'Mensagem ocultada pela moderação.':String(e.message||'').trim();const msg=maxMsg>0&&msgRaw.length>maxMsg?msgRaw.slice(0,maxMsg-1)+'…':msgRaw;return{name:esc(String(e.name||'Apoiador').slice(0,40)),rawName:String(e.name||'Apoiador').slice(0,40),amount:moneyBR(reais),reais,msg:esc(msg),speechMessage:msg,big:bigMin>0&&reais>=bigMin}};
  const tpl=(v)=>{const ttl=esc(v.big&&!P.get('titulo')?'SUPER APOIO':title),ico=v.big?'👑':'💜',cls='al'+(v.big?' gd':''),m=v.msg?`<div class="msg">${v.msg}</div>`:'';
   switch(layout){
