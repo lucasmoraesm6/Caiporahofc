@@ -183,7 +183,7 @@ function runLivePixAlerts(){
  if(G('modo')==='oficial'){const f=document.createElement('iframe');f.src=G('widgeturl');f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent';f.allowTransparency=true;stage.innerHTML='';stage.appendChild(f);return}
  const debug=P.get('debug')==='1',chip=document.createElement('div');if(debug){chip.className='dbg';chip.textContent='LivePix: conectando…';document.body.appendChild(chip)}
  const unit=P.get('unidade')==='reais'?1:100,dur=N('duracao',12,3,120),durBig=N('duracaograndes',20,3,180),bigMin=N('destaque',50,0,100000),minV=N('minimo',0,0,100000),maxMsg=N('maxmsg',140,0,500),every=N('intervalo',4,2,60)*1000,kinds=G('eventos','todos');
- const title=G('titulo','NOVO APOIO'),vol=N('volume',70,0,100)/100,seen=new Map(),queue=[];let playing=false,ac=null;
+ const title=G('titulo','NOVO APOIO'),vol=N('volume',70,0,100)/100,seen=new Map(),queue=[];let playing=false,ac=null,speechStatus=(window.LiveXNativeTTS&&typeof window.LiveXNativeTTS.speak==='function')?'ponte LiveX disponível':'ponte nativa ausente';
  // No modo personalizado, a voz é reproduzida pelo próprio overlay.
  // Não carregar o widget oficial em iframe: ele não recebe a fila do Worker
  // e sua presença bloqueava o TTS dos eventos reais.
@@ -200,7 +200,29 @@ function runLivePixAlerts(){
  function chime(big){if(officialAudioBridge||P.get('som')==='off'||vol===0)return;try{const u=G('somurl');if(u){const a=new Audio(u);a.volume=vol;a.play().catch(()=>{});return}
   ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const notes=big?[523,659,784,1047]:[659,880],t0=ac.currentTime;
   notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.14);g.gain.linearRampToValueAtTime(.25*vol,t0+i*.14+.03);g.gain.exponentialRampToValueAtTime(.001,t0+i*.14+.5);o.connect(g).connect(ac.destination);o.start(t0+i*.14);o.stop(t0+i*.14+.55)})}catch(e){}}
- function speak(v){if(officialAudioBridge||G('voz','on')!=='on')return;try{const amount=v.reais.toFixed(2).replace('.', ' reais e ')+' centavos';const message=String(v.speechMessage||'').trim();const phrase=`${v.rawName||'Apoiador'} enviou ${amount} pelo Pix.${message?' Mensagem: '+message:''}`;const native=window.LiveXNativeTTS;if(native&&typeof native.speak==='function'&&native.speak(phrase))return;if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;const u=new SpeechSynthesisUtterance(phrase);u.lang='pt-BR';u.volume=1;u.rate=1;u.pitch=1;const voices=speechSynthesis.getVoices();const pt=voices.find(x=>/^pt-BR$/i.test(x.lang))||voices.find(x=>/^pt/i.test(x.lang));if(pt)u.voice=pt;speechSynthesis.speak(u)}catch(e){console.warn('CAIPORAH voz:',e)}}
+ function speak(v){
+  if(officialAudioBridge||G('voz','on')!=='on')return;
+  try{
+   const amount=v.reais.toFixed(2).replace('.', ' reais e ')+' centavos';
+   const message=String(v.speechMessage||'').trim();
+   const phrase=(v.rawName||'Apoiador')+' enviou '+amount+' pelo Pix.'+(message?' Mensagem: '+message:'');
+   const native=window.LiveXNativeTTS;
+   if(native&&typeof native.speak==='function'){
+    const accepted=native.speak(phrase);
+    speechStatus=accepted?'ponte LiveX aceitou a fala':'ponte LiveX recusou a fala · confira Diagnóstico';
+    if(debug)chip.textContent='LivePix OK · '+speechStatus;
+    return;
+   }
+   speechStatus='ponte nativa ausente · voz do navegador';
+   if(debug)chip.textContent='LivePix OK · '+speechStatus;
+   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+   const u=new SpeechSynthesisUtterance(phrase);u.lang='pt-BR';u.volume=1;u.rate=1;u.pitch=1;
+   const voices=speechSynthesis.getVoices();
+   const pt=voices.find(x=>/^pt-BR$/i.test(x.lang))||voices.find(x=>/^pt/i.test(x.lang));
+   if(pt)u.voice=pt;
+   speechSynthesis.speak(u);
+  }catch(e){speechStatus='erro ao solicitar voz';console.warn('CAIPORAH voz:',e)}
+ }
  function confetti(){const cols=[acc,pal[1],'#ffd166','#fff'];for(let i=0;i<60;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%4]};--d:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`;stage.appendChild(c);setTimeout(()=>c.remove(),6500)}}
  async function play(e){const v=view(e);fx.innerHTML=tpl(v);if(!e._messageUpdate)chime(v.big);speak(v);if((v.big||layout==='palco')&&!e._messageUpdate)confetti();await enter();await wait((v.big?durBig:dur)*1000);await leave();await wait(500)}
  async function drain(){if(playing)return;playing=true;while(queue.length){try{await play(queue.shift())}catch(e){console.warn(e)}}playing=false}
@@ -210,7 +232,7 @@ function runLivePixAlerts(){
   [demo==='1'?[S0]:demo==='2'?[S1]:demo==='3'?[S2]:[S0,S1,S2]][0].forEach(push);return}
  let cursor=null;const replay=N('replay',0,0,20);
  async function poll(){try{const sep=API.includes('?')?'&':'?';const since=cursor===null?(replay?'0':'now'):String(Math.max(0,cursor-120000));const r=await fetch(API+sep+'since='+since,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.error||'API indisponível');
-   let ev=j.events||[];if(cursor===null&&replay)ev=ev.slice(-replay);cursor=j.now||Date.now();ev.forEach(push);if(debug)chip.textContent='LivePix OK · '+(officialAudioBridge?'áudio oficial conectado':'voz do navegador')+' · '+new Date().toLocaleTimeString()+' · fila '+queue.length}catch(e){console.warn('CAIPORAH LivePix:',e.message);if(debug)chip.textContent='LivePix ERRO: '+e.message}
+   let ev=j.events||[];if(cursor===null&&replay)ev=ev.slice(-replay);cursor=j.now||Date.now();ev.forEach(push);if(debug)chip.textContent='LivePix OK · '+speechStatus+' · '+new Date().toLocaleTimeString()+' · fila '+queue.length}catch(e){console.warn('CAIPORAH LivePix:',e.message);if(debug)chip.textContent='LivePix ERRO: '+e.message}
   setTimeout(poll,every)}
  poll()}
 /* ---------- início ---------- */
