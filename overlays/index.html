@@ -262,7 +262,25 @@ $('search').addEventListener('input',renderList);
 $('copy').onclick=async()=>{const u=url(false);try{await navigator.clipboard.writeText(u);$('status').textContent='Link copiado! Cole como Fonte de Navegador (1920×1080) no OBS: '+u}catch(e){$('status').textContent='Copie este link: '+u}};
 $('open').onclick=()=>window.open(url(true),'_blank','noopener');
 $('reset').onclick=()=>select(ov);
-document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{demo=b.dataset.demo;refresh();$('status').textContent='Exemplo visual na prévia. O link copiado usa eventos reais (sem demonstração).'});
+document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=async()=>{
+ const id=b.dataset.demo,tests={
+  '1':{name:'APOIADOR DE TESTE',amount:500,message:'Teste real de alerta CAIPORAH no LiveX!'},
+  '2':{name:'SUPER APOIADOR',amount:10000,message:'Este é um teste real de alerta grande na transmissão!'},
+  '3':{name:'Mensagem Longa',amount:1500,message:'Texto longo para testar quebra de linha, leitura em voz alta e limite de caracteres no LiveX.'}
+ };
+ const api=(S.apiurl||def('apiurl')),base=api.replace(/\\/api\\/events.*$/,'');
+ let token=sessionStorage.getItem('caiporahAdminToken')||'';
+ if(!token){token=prompt('Informe o ADMIN_TOKEN configurado nos Secrets do Worker Cloudflare. Ele será mantido somente nesta sessão:')||'';if(!token)return;sessionStorage.setItem('caiporahAdminToken',token)}
+ b.disabled=true;$('status').textContent='Enviando teste para a fila real do LivePix…';
+ try{
+  const r=await fetch(base+'/api/test',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify(tests[id])});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){sessionStorage.removeItem('caiporahAdminToken');throw new Error('ADMIN_TOKEN incorreto. Confira o Secret ADMIN_TOKEN no Worker Cloudflare e tente novamente.')}
+  if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));
+  $('status').textContent='✅ Teste enviado à fila real! Abra o LiveX com este link de overlay; o alerta deve chegar em alguns segundos. Não altera as estatísticas.';
+ }catch(e){$('status').textContent='❌ '+e.message}
+ finally{b.disabled=false}
+});
 $('diag').onclick=async()=>{const api=(S.apiurl||def('apiurl')),base=api.replace(/\/api\/events.*$/,''),st=[];$('status').textContent='Verificando…';
  for(const [n,p] of [['Config','/api/config-check'],['OAuth/conta','/api/health'],['Fila de eventos','/api/events?since=now']]){try{const r=await fetch(base+p,{cache:'no-store'}),j=await r.json();const scopes=j.scopeCheck?` · mensagens:${j.scopeCheck.messagesRead?'OK':'FALTA'} pagamentos:${j.scopeCheck.paymentsRead?'OK':'FALTA'}`:'';const scopeOk=!j.scopeCheck||(j.scopeCheck.messagesRead&&j.scopeCheck.paymentsRead);st.push((r.ok&&j.ok!==false&&scopeOk?'✅ ':'❌ ')+n+scopes+(j.registered===false?' (webhook NÃO registrado — abra /api/webhook-register)':'')+(j.error?': '+j.error.slice(0,160):''))}catch(e){st.push('❌ '+n+': '+e.message)}}
  st.push('ℹ️ Webhook: confira as entregas no histórico do painel LivePix. Esta verificação não consulta /v2/webhooks para evitar HTTP 429.');$('status').innerHTML=st.map(E).join('<br>')};
