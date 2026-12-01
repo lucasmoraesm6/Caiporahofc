@@ -268,7 +268,7 @@ document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=async()=>{
   '2':{name:'SUPER APOIADOR',amount:10000,message:'Este é um teste real de alerta grande na transmissão!'},
   '3':{name:'Mensagem Longa',amount:1500,message:'Texto longo para testar quebra de linha, leitura em voz alta e limite de caracteres no LiveX.'}
  };
- const api=(S.apiurl||def('apiurl')),base=api.replace(/\\/api\\/events.*$/,'');
+ const api=(S.apiurl||def('apiurl')),base=api.replace(/\/api\/events.*$/,'');
  let token=sessionStorage.getItem('caiporahAdminToken')||'';
  if(!token){token=prompt('Informe o ADMIN_TOKEN configurado nos Secrets do Worker Cloudflare. Ele será mantido somente nesta sessão:')||'';if(!token)return;sessionStorage.setItem('caiporahAdminToken',token)}
  b.disabled=true;$('status').textContent='Enviando teste para a fila real do LivePix…';
