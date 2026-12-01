@@ -200,13 +200,26 @@ function runLivePixAlerts(){
  function chime(big){if(officialAudioBridge||P.get('som')==='off'||vol===0)return;try{const u=G('somurl');if(u){const a=new Audio(u);a.volume=vol;a.play().catch(()=>{});return}
   ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const notes=big?[523,659,784,1047]:[659,880],t0=ac.currentTime;
   notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.14);g.gain.linearRampToValueAtTime(.25*vol,t0+i*.14+.03);g.gain.exponentialRampToValueAtTime(.001,t0+i*.14+.5);o.connect(g).connect(ac.destination);o.start(t0+i*.14);o.stop(t0+i*.14+.55)})}catch(e){}}
- function speak(v){
+ function claimAlertSound(e){
+  const native=window.LiveXNativeTTS;
+  if(native&&typeof native.claimAlertSound==='function'){
+   try{return native.claimAlertSound(String(e&&e.id||''))===true}catch(err){return false}
+  }
+  return true;
+ }
+ function speak(v,e){
   if(officialAudioBridge||G('voz','on')!=='on')return;
   try{
    const amount=v.reais.toFixed(2).replace('.', ' reais e ')+' centavos';
    const message=String(v.speechMessage||'').trim();
    const phrase=(v.rawName||'Apoiador')+' enviou '+amount+' pelo Pix.'+(message?' Mensagem: '+message:'');
    const native=window.LiveXNativeTTS;
+   if(native&&typeof native.speakAlert==='function'){
+    const accepted=native.speakAlert(phrase,String(e&&e.id||''));
+    speechStatus=accepted?'ponte LiveX aceitou a fala':'ponte LiveX recusou a fala · confira Diagnóstico';
+    if(debug)chip.textContent='LivePix OK · '+speechStatus;
+    return;
+   }
    if(native&&typeof native.speak==='function'){
     const accepted=native.speak(phrase);
     speechStatus=accepted?'ponte LiveX aceitou a fala':'ponte LiveX recusou a fala · confira Diagnóstico';
@@ -224,7 +237,7 @@ function runLivePixAlerts(){
   }catch(e){speechStatus='erro ao solicitar voz';console.warn('CAIPORAH voz:',e)}
  }
  function confetti(){const cols=[acc,pal[1],'#ffd166','#fff'];for(let i=0;i<60;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%4]};--d:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`;stage.appendChild(c);setTimeout(()=>c.remove(),6500)}}
- async function play(e){const v=view(e);fx.innerHTML=tpl(v);if(!e._messageUpdate)chime(v.big);speak(v);if((v.big||layout==='palco')&&!e._messageUpdate)confetti();await enter();await wait((v.big?durBig:dur)*1000);await leave();await wait(500)}
+ async function play(e){const v=view(e);fx.innerHTML=tpl(v);if(!e._messageUpdate&&claimAlertSound(e))chime(v.big);speak(v,e);if((v.big||layout==='palco')&&!e._messageUpdate)confetti();await enter();await wait((v.big?durBig:dur)*1000);await leave();await wait(500)}
  async function drain(){if(playing)return;playing=true;while(queue.length){try{await play(queue.shift())}catch(e){console.warn(e)}}playing=false}
  const push=e=>{if(!e||!e.id)return;const id=String(e.id),previous=seen.get(id);if(previous){const oldMessage=String(previous.message||'').trim(),newMessage=String(e.message||'').trim();if(!oldMessage&&newMessage&&e.type==='message'&&kinds!=='pagamentos'){seen.set(id,{...previous,...e});queue.push({...e,_messageUpdate:true});drain()}return}if(kinds==='mensagens'&&e.type!=='message')return;if(kinds==='pagamentos'&&e.type!=='payment')return;if(((Number(e.amount)||0)/unit)<minV)return;seen.set(id,e);if(seen.size>300)seen.delete(seen.keys().next().value);queue.push(e);drain()};
  an.style.opacity=0;
