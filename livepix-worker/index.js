@@ -203,9 +203,12 @@ export class LivePixEventStore {
       this.sql.exec("UPDATE event_log SET payload=?, ts=? WHERE transaction_key=?", JSON.stringify(merged), now, transactionKey);
     }
 
-    if (!current) this.applyStats(merged, true);
-    else if (type === "message" || merged.amount > current.amount) {
-      this.applyStats({ ...merged, amount: Math.max(0, merged.amount - current.amount) }, false, merged);
+    // Test events share the real alert queue but never affect donation totals/counts.
+    if (!merged.test) {
+      if (!current) this.applyStats(merged, true);
+      else if (type === "message" || merged.amount > current.amount) {
+        this.applyStats({ ...merged, amount: Math.max(0, merged.amount - current.amount) }, false, merged);
+      }
     }
 
     await this.scheduleNextAlarm();
@@ -444,6 +447,7 @@ export default {
         currency: "BRL",
         flagged: false
       });
+      record.test = true;
       const response = await storeRequest(env, "/ingest", "POST", record);
       if (!response.ok) return json({ ok: false, error: await response.text() }, 502);
       return json({ ok: true, event: record, store: await response.json() });
