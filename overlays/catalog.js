@@ -95,18 +95,6 @@ window.CAIPORAH={
  {id:'p4-titulo',pack4:'titulo',name:'Título da live',cat:'Identidade',desc:'Título animado com efeito de digitação.',layouts:L('padrao:Padrão'),fields:['titulo'],noStyle:1},
  {id:'sponsors',name:'Patrocinadores',cat:'Social',anchor:'bc',desc:'Área para marcas parceiras.',
   layouts:L('faixa:Faixa','grade:Grade'),fields:['titulo','linha1','linha2','linha3']},
- {id:'p2-aurora',pack2:'aurora',name:'Aurora',cat:'Efeitos',desc:'Camadas animadas de aurora em cores neon.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
- {id:'p2-lava',pack2:'lava',name:'Lava',cat:'Efeitos',desc:'Ondas de lava e brasas animadas.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
- {id:'p2-chuva',pack2:'chuva',name:'Chuva neon',cat:'Efeitos',desc:'Chuva de traços neon em movimento.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
- {id:'p2-bokeh',pack2:'bokeh',name:'Luzes flutuantes',cat:'Efeitos',desc:'Partículas luminosas flutuando na tela.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
- {id:'p2-rioluz',pack2:'rioluz',name:'Rio de luz',cat:'Efeitos',desc:'Linhas coloridas de luz em movimento.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
- {id:'p2-tochas',pack2:'tochas',name:'Tochas laterais',cat:'Efeitos',desc:'Partículas de fogo nas laterais.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
- {id:'p2-camredonda',pack2:'camredonda',name:'Câmera redonda',cat:'Efeitos',desc:'Moldura circular neon para câmera.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
- {id:'p2-nomefogo',pack2:'nomefogo',name:'Nome fogo',cat:'Efeitos',desc:'Nome do canal com efeito de fogo.',layouts:L('padrao:Padrão'),fields:['nome','marca'],noStyle:1},
- {id:'p2-meta',pack2:'meta',name:'Meta de seguidores neon',cat:'Efeitos',desc:'Barra animada de progresso de seguidores.',layouts:L('padrao:Padrão'),fields:['titulo','seguidores','metaseguidores'],noStyle:1},
- {id:'p2-doacao',pack2:'doacao',name:'Alerta de doação dourado',cat:'Efeitos',desc:'Alerta animado de nova doação.',layouts:L('padrao:Padrão'),fields:['nome'],noStyle:1},
- {id:'p2-tempo',pack2:'tempo',name:'Tempo no ar',cat:'Efeitos',desc:'Cronômetro de transmissão ao vivo.',layouts:L('padrao:Padrão'),fields:[],noStyle:1},
- {id:'p2-rodape',pack2:'rodape',name:'Rodapé rolante neon',cat:'Efeitos',desc:'Faixa inferior com avisos em movimento.',layouts:L('padrao:Padrão'),fields:['texto'],noStyle:1},
  ]
 };
 })();
