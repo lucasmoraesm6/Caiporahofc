@@ -246,6 +246,13 @@ const meta=k=>C.fieldDefs[k]||COMMON[k];
 function url(withDemo,config=S){
  const cfg=config||{};
  const u=new URL(location.href.split('?')[0].split('#')[0]);
+ if(ov.pack6){
+  u.pathname=u.pathname.replace(/[^/]*$/,'pack6.html');
+  const defaults={nome:'Marina',rede:'@seucanal',timer:'2',viewers:'1284',plataforma:'yt',convidado:'Julia Santos|Convidada|@juliasantos'};
+  u.searchParams.set('tipo',ov.pack6);
+  Object.entries(defaults).forEach(([k,v])=>u.searchParams.set(k,(cfg[k]!==undefined&&cfg[k]!==''?cfg[k]:v)));
+  return u.href;
+ }
  if(ov.pack4){
   u.pathname=u.pathname.replace(/[^/]*$/,'pack4.html');
   u.searchParams.set('tipo',ov.pack4);
