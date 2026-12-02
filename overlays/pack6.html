@@ -153,7 +153,7 @@ const SN={
 const snd=k=>{if(SOUND)try{SN[k]()}catch(e){}};
 addEventListener('pointerdown',()=>ac(),{once:true});addEventListener('keydown',()=>ac(),{once:true});
 
-const ovs=$$('.ov');let cur=0,tI;
+const ovs=$('.ov');let cur=0,tI;
 function replay(el){el.querySelectorAll('*').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''})}
 const restart=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
 
@@ -183,7 +183,7 @@ function setView(n){const s=String(Math.max(0,n)).padStart(5,'0').slice(-5);let 
 
 function route(){clearInterval(tI);const h=Q.get('tipo')||location.hash.slice(1),clean=Q.has('tipo')||/-limpo$/.test(h),n=h.replace(/-limpo$/,''),k=ovs.findIndex(o=>o.dataset.h===n);
  document.body.classList.toggle('clean',clean);cur=k<0?0:k;
- ovs.forEach((o,i)=>o.classList.toggle('on',i===cur));$$('#bs button').forEach((b,i)=>b.classList.toggle('on',i===cur));replay(ovs[cur]);
+ ovs.forEach((o,i)=>o.classList.toggle('on',i===cur));$('#bs button').forEach((b,i)=>b.classList.toggle('on',i===cur));replay(ovs[cur]);
  ({noar:()=>snd('noar'),alerta:()=>alerta('f'),convidado:guest,timer:timer,viewers:()=>{setView(0);setTimeout(()=>setView(+in4.value||0),400)}}[ovs[cur].dataset.h]||(()=>{}))()}
 ovs.forEach(o=>{const b=document.createElement('button');b.textContent=o.dataset.l;b.onclick=()=>location.hash=o.dataset.h;document.getElementById('bs').append(b)});
 addEventListener('hashchange',route);
