@@ -140,7 +140,7 @@ C.defs={
 };
 /* campo: [rótulo, tipo, padrão] — tipos: text, number, url, color, select:a,b */
 C.fieldDefs={
- nome:['Nome / valor principal','text','Seu Nome'],marca:['Marca / canal','text','CAIPORAH'],titulo:['Título','text',''],texto:['Mensagem / texto','text',''],
+ nome:['Nome / valor principal','text','Seu Nome'],rede:['Identificação da rede (@)','text','@seucanal'],timer:['Duração do timer (minutos)','number','2'],viewers:['Espectadores iniciais','number','1284'],plataforma:['Rede social','select:yt,tw,tt,ig,dc,x','yt'],convidado:['Convidado (nome|função|@)','text','Julia Santos|Convidada|@juliasantos'],marca:['Marca / canal','text','CAIPORAH'],titulo:['Título','text',''],texto:['Mensagem / texto','text',''],
  seguidores:['Seguidores atuais','number','742'],metaseguidores:['Meta de seguidores','number','1000'],
  icone:['Ícone (emoji)','text','✦'],valor:['Progresso (%)','text','63'],atual:['Valor atual (R$)','number',''],meta:['Meta (R$)','number',''],
  numero:['Tempo (mm:ss ou hh:mm:ss)','text','05:00'],participantes:['Participantes (separados por vírgula)','text','Ana,Bruno,Carla,Diego'],timea:['Equipe A','text','CAIPORAH'],timeb:['Equipe B','text','OPONENTE'],scorea:['Placar A','number','0'],scoreb:['Placar B','number','0'],
