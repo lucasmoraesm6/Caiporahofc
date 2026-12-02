@@ -100,7 +100,14 @@ nav p{text-align:center;opacity:.65;font-size:12px}
 </style>
 </head>
 <body>
-<script>if(new URLSearchParams(location.search).has('tipo'))document.documentElement.classList.add('clean');</script>
+<script>
+if(new URLSearchParams(location.search).has('tipo')){
+ document.documentElement.classList.add('clean');
+ document.documentElement.style.setProperty('background','transparent','important');
+ document.body.classList.add('clean');
+ document.body.style.setProperty('background','transparent','important');
+}
+</script>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs></svg>
 <div id="stage">
  <section class="ov" id="o1" data-h="noar" data-l="No ar (com som)"><div class="cd np"><span class="rd"></span><b>AO VIVO</b><span class="lgo" id="npl"></span></div></section>
@@ -182,7 +189,7 @@ function setView(n){const s=String(Math.max(0,n)).padStart(5,'0').slice(-5);let 
  [...od.children].forEach((c,i)=>{const d=+s[i];if(d)lead=false;c.classList.toggle('z',lead&&i<4);c.firstChild.style.transform='translateY('+(-d*10)+'%)'})}
 
 function route(){clearInterval(tI);const h=Q.get('tipo')||location.hash.slice(1),clean=Q.has('tipo')||/-limpo$/.test(h),n=h.replace(/-limpo$/,''),k=ovs.findIndex(o=>o.dataset.h===n);
- document.body.classList.toggle('clean',clean);cur=k<0?0:k;
+ document.documentElement.classList.toggle('clean',clean);document.body.classList.toggle('clean',clean);if(clean){document.documentElement.style.setProperty('background','transparent','important');document.body.style.setProperty('background','transparent','important')}else{document.documentElement.style.removeProperty('background');document.body.style.removeProperty('background')}cur=k<0?0:k;
  ovs.forEach((o,i)=>o.classList.toggle('on',i===cur));$('#bs button').forEach((b,i)=>b.classList.toggle('on',i===cur));replay(ovs[cur]);
  ({noar:()=>snd('noar'),alerta:()=>alerta('f'),convidado:guest,timer:timer,viewers:()=>{setView(0);setTimeout(()=>setView(+in4.value||0),400)}}[ovs[cur].dataset.h]||(()=>{}))()}
 ovs.forEach(o=>{const b=document.createElement('button');b.textContent=o.dataset.l;b.onclick=()=>location.hash=o.dataset.h;document.getElementById('bs').append(b)});
