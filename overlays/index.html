@@ -250,7 +250,7 @@ function url(withDemo,config=S){
   u.pathname=u.pathname.replace(/[^/]*$/,'pack6.html');
   const defaults={nome:'Marina',rede:'@seucanal',timer:'2',viewers:'1284',plataforma:'yt',convidado:'Julia Santos|Convidada|@juliasantos'};
   u.searchParams.set('tipo',ov.pack6);
-  u.searchParams.set('v','20261202-fix1');
+  u.searchParams.set('v','20261202-fix2');
   Object.entries(defaults).forEach(([k,v])=>u.searchParams.set(k,(cfg[k]!==undefined&&cfg[k]!==''?cfg[k]:v)));
   return u.href;
  }
