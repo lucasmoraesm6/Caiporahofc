@@ -103,8 +103,8 @@
 </script>
 
 <script>
-(()=>{const API="https://caiporah-social-api.caiporah.workers.dev";const params=new URLSearchParams(location.hash.slice(1));const incoming=params.get("session");if(incoming){sessionStorage.setItem("caiporah_session",incoming);history.replaceState(null,"",location.pathname+location.search)}const token=sessionStorage.getItem("caiporah_session");if(!token)return;fetch(API+"/api/me",{headers:{Authorization:"Bearer "+token}}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{if(!data.authenticated)return;const b=document.getElementById("accountButton");if(b){b.href="#inicio";b.textContent="Minha conta";b.setAttribute("aria-label","Conta de "+(data.user.display_name||data.user.username))}}).catch(()=>sessionStorage.removeItem("caiporah_session"))})();
-</script>>
+(()=>{const API="https://caiporah-social-api.caiporah.workers.dev";const params=new URLSearchParams(location.hash.slice(1));const incoming=params.get("session");if(incoming){sessionStorage.setItem("caiporah_session",incoming);history.replaceState(null,"",location.pathname+location.search)}const token=sessionStorage.getItem("caiporah_session");if(!token)return;fetch(API+"/api/me",{headers:{Authorization:"Bearer "+token}}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{if(!data.authenticated)return;const b=document.getElementById("accountButton");if(b){b.href="#feedSection";b.textContent="Minha conta";b.setAttribute("aria-label","Conta de "+(data.user.display_name||data.user.username))}}).catch(()=>sessionStorage.removeItem("caiporah_session"))})();
+</script>
 
 
 <script>
