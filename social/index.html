@@ -89,4 +89,9 @@
 <script>
 (()=>{const canvas=document.getElementById('particles');if(!canvas||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ctx=canvas.getContext('2d');let w=0,h=0,pts=[];const mobile=()=>window.innerWidth<600;function resize(){const d=Math.min(window.devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);const count=mobile()?28:55;pts=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,v:Math.random()*.22+.06,a:Math.random()*.45+.15,phase:Math.random()*6.28}))}function draw(){ctx.clearRect(0,0,w,h);for(const p of pts){p.y-=p.v;p.phase+=.012;if(p.y< -5){p.y=h+5;p.x=Math.random()*w}const alpha=p.a*(.65+.35*Math.sin(p.phase));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(195,145,230,'+alpha+')';ctx.fill()}requestAnimationFrame(draw)}addEventListener('resize',resize,{passive:true});resize();draw()})();
 </script>
+
+<script>
+(()=>{const API="https://caiporah-social-api.caiporah.workers.dev";const params=new URLSearchParams(location.hash.slice(1));const incoming=params.get("session");if(incoming){sessionStorage.setItem("caiporah_session",incoming);history.replaceState(null,"",location.pathname+location.search)}const token=sessionStorage.getItem("caiporah_session");if(!token)return;fetch(API+"/api/me",{headers:{Authorization:"Bearer "+token}}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{if(!data.authenticated)return;document.querySelectorAll('a[href*="/auth/discord"]').forEach(a=>{a.href="#inicio";a.textContent="✓ "+(data.user.display_name||data.user.username)});const micro=document.querySelector(".micro");if(micro)micro.innerHTML="<span>✦</span> Conectado como <b>"+(data.user.display_name||data.user.username).replace(/[&<>"]/g,"")+"</b> · Bem-vindo à CAIPORAH SOCIAL."}).catch(()=>sessionStorage.removeItem("caiporah_session"))})();
+</script>
+
 </body></html>
