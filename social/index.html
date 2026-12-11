@@ -3,45 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0f">
+<meta name="theme-color" content="#08050f">
 <meta name="description" content="Caiporah Social — sua comunidade gamer. Seu jogo. Sua conexão.">
 <title>Caiporah Social — Sua comunidade gamer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0b0f;--panel:#12121a;--panel2:#181822;--line:#292936;--purple:#8a2be2;--purple2:#a855f7;--silver:#c0c0c8;--muted:#888895;--white:#f6f4fa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#291044 0,transparent 36%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,a{font:inherit}a{color:inherit;text-decoration:none}.wrap{max-width:1200px;margin:auto;padding:0 22px}.top{height:72px;border-bottom:1px solid #ffffff12;background:#0b0b0feF;position:sticky;top:0;z-index:5;backdrop-filter:blur(18px)}.topin{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.02em}.mark{height:39px;width:39px;border-radius:12px;background:linear-gradient(145deg,#a855f7,#6817b8);display:grid;place-items:center;box-shadow:0 6px 25px #8a2be255;font-size:21px}.brand small{display:block;color:var(--silver);font-size:10px;letter-spacing:.19em;font-weight:700}.nav{display:flex;gap:24px;color:#b9b8c4;font-size:13px}.nav a:hover{color:white}.actions{display:flex;gap:10px;align-items:center}.btn{border:1px solid var(--line);border-radius:11px;padding:10px 15px;background:#171720;color:white;font-weight:750;cursor:pointer}.btn.primary{border:0;background:linear-gradient(120deg,#8a2be2,#a855f7);box-shadow:0 8px 25px #8a2be233}.hero{padding:64px 0 35px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:38px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d8b8ff;border:1px solid #8a2be255;background:#8a2be218;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#b76aff;box-shadow:0 0 12px #b76aff}.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.055em;margin:20px 0 17px}.hero h1 span{background:linear-gradient(90deg,#fff,#bd82ff 65%,#8a2be2);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{max-width:540px;color:#aaa9b6;font-size:17px;line-height:1.7}.heroBtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.heroBtns .btn{padding:13px 18px}.micro{color:#777684;font-size:12px;margin-top:15px}.preview{border:1px solid #ffffff18;background:linear-gradient(145deg,#1b1425,#111119 60%);border-radius:22px;padding:18px;box-shadow:0 25px 80px #0008;transform:rotate(1deg)}.previewHead{display:flex;justify-content:space-between;align-items:center;padding:3px 2px 15px;border-bottom:1px solid var(--line)}.miniBrand{font-size:12px;font-weight:900;letter-spacing:.08em}.live{font-size:10px;color:#d8b8ff;background:#8a2be222;padding:5px 9px;border-radius:99px}.profile{display:flex;align-items:center;gap:11px;padding:16px 0}.avatar{height:39px;width:39px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#252032);display:grid;place-items:center;font-size:19px;border:2px solid #9d4edd}.profile b{font-size:12px}.profile small{display:block;color:#8b8998;font-size:10px}.post{background:#171720;border:1px solid #2a2935;border-radius:14px;padding:14px;margin-bottom:11px}.posttop{display:flex;align-items:center;gap:9px}.posttop .avatar{height:31px;width:31px;font-size:15px}.posttop b{font-size:11px}.posttop small{display:block;color:#858391;font-size:9px}.post p{font-size:12px;color:#d2d0da;margin:12px 0}.gameart{height:112px;border-radius:10px;background:linear-gradient(125deg,#24113d,#3b1d56 45%,#171725);display:flex;align-items:end;padding:12px;overflow:hidden;position:relative}.gameart:before{content:'GG';position:absolute;right:18px;top:-22px;font-size:100px;font-weight:1000;color:#ffffff0b}.gameart span{font-size:10px;font-weight:850;letter-spacing:.13em;background:#09090dbb;padding:6px 9px;border-radius:7px}.postfoot{display:flex;gap:17px;color:#9997a5;font-size:10px;padding-top:11px}.sectionTitle{font-size:23px;letter-spacing:-.03em;margin:18px 0 7px}.sectionSub{color:#8e8c99;margin:0 0 22px}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0 62px}.feature{background:linear-gradient(145deg,#171720,#101016);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:145px}.feature .ico{height:36px;width:36px;border-radius:10px;background:#8a2be222;color:#c99aff;display:grid;place-items:center;font-size:18px;margin-bottom:13px}.feature b{font-size:14px}.feature p{font-size:12px;color:#92909e;line-height:1.55;margin:6px 0 0}.bottom{border-top:1px solid var(--line);padding:23px 0 32px;color:#777582;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.notice{display:none;margin-top:15px;padding:12px;border:1px solid #8a2be255;background:#8a2be21c;border-radius:10px;color:#e6d2ff;font-size:13px}.notice.show{display:block}
-@media(max-width:800px){.nav{display:none}.hero{grid-template-columns:1fr;padding-top:43px;gap:30px}.preview{max-width:540px;width:100%;margin:auto}.features{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.wrap{padding:0 15px}.top{height:64px}.actions .btn:first-child{display:none}.brand{font-size:13px}.brand small{font-size:9px}.hero h1{font-size:43px}.lead{font-size:15px}.features{gap:9px}.feature{padding:14px;min-height:150px}.bottom{padding-bottom:85px}}
+:root{color-scheme:dark;--bg:#08050f;--panel:#100b1b;--panel2:#171025;--line:#30213f;--purple:#57208a;--violet:#7d35b5;--silver:#c9cbd4;--muted:#91899d;--white:#f7f4fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -22%,#35134f 0,transparent 48%),radial-gradient(ellipse at 100% 55%,#1a0c29 0,transparent 40%),var(--bg);color:var(--white);font:14px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7}.site{position:relative;z-index:1}
+.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+.top{height:82px;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff10;background:#090610d9;backdrop-filter:blur(20px)}
+.topin{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}.brandmark{width:48px;height:48px;filter:drop-shadow(0 0 13px #a56ad955)}.brandname{font:800 15px/1 Orbitron, sans-serif;letter-spacing:.09em}.brandname small{display:block;margin-top:7px;color:#aaa3b6;font:700 8px/1 Manrope,sans-serif;letter-spacing:.27em}
+.nav{display:flex;gap:30px;color:#b9b1c4;font-size:12px;font-weight:700}.nav a{transition:color .2s}.nav a:hover{color:#e0c0ff}
+.actions{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #49335b;border-radius:12px;padding:11px 16px;background:#150e20;color:#f8f4ff;font-weight:800;font-size:12px;transition:transform .2s,border-color .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);border-color:#a36ad0;box-shadow:0 8px 26px #6d2b9b30}.btn.primary{border:1px solid #9c61c7;background:linear-gradient(135deg,#54217e,#7834a8 60%,#4a1b70);box-shadow:0 7px 28px #7026a344}
+.hero{min-height:640px;padding:90px 0 70px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:64px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#d8b8ef;border:1px solid #75439a77;background:#32164b66;border-radius:99px;padding:8px 13px;font-size:9px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#c58af3;box-shadow:0 0 14px #c58af3}
+.hero h1{font:900 clamp(39px,5.3vw,66px)/1.08 Orbitron,Manrope,sans-serif;letter-spacing:-.055em;margin:25px 0 19px}.hero h1 span{display:inline-block;background:linear-gradient(100deg,#f2f1f5 5%,#c7b4d8 42%,#9c60c7 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:510px;color:#aaa1b5;font-size:15px;line-height:1.9}.heroBtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}.heroBtns .btn{padding:14px 19px;font-size:12px}.micro{display:flex;align-items:center;gap:8px;color:#81788d;font-size:10px;margin-top:18px}.micro span{color:#bd91dc}
+.stage{position:relative;min-height:440px;display:grid;place-items:center}.halo{position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle,#62278b40 0,transparent 68%);filter:blur(12px)}
+.emblem{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:145px;height:145px;z-index:2;filter:drop-shadow(0 0 28px #9d55d555)}
+.mock{position:relative;width:min(100%,455px);margin-top:110px;border:1px solid #69478488;border-radius:22px;padding:17px;background:linear-gradient(145deg,#1b1028ed,#0e0a16f2 72%);box-shadow:0 30px 100px #0009,0 0 55px #57217a25;backdrop-filter:blur(14px)}
+.mock:before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(130deg,#b58acb66,transparent 35%,#6b3b8a66);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.mockhead{display:flex;align-items:center;justify-content:space-between;padding:1px 2px 14px;border-bottom:1px solid #ffffff12}.mockbrand{font:700 10px Orbitron,sans-serif;letter-spacing:.13em;color:#d7c8e4}.online{font-size:9px;color:#c6a3e0;background:#54287855;border:1px solid #8154a066;padding:5px 9px;border-radius:99px}
+.profile{display:flex;align-items:center;gap:10px;padding:15px 2px}.avatar{height:37px;width:37px;border-radius:12px;background:linear-gradient(145deg,#78429a,#24162f);display:grid;place-items:center;font-size:17px;border:1px solid #a16dc1}.profile b{font-size:11px}.profile small{display:block;color:#8f859a;font-size:9px}
+.post{background:#130d1d;border:1px solid #332340;border-radius:13px;padding:13px;margin-bottom:10px}.posttop{display:flex;align-items:center;gap:9px}.posttop .avatar{height:29px;width:29px;font-size:14px}.posttop b{font-size:10px}.posttop small{display:block;color:#8c8297;font-size:9px}.post p{font-size:10px;color:#d2c9da;margin:11px 0}.gameart{height:100px;border-radius:9px;background:radial-gradient(circle at 75% 25%,#74428b66,transparent 36%),linear-gradient(125deg,#1a1027,#301740 55%,#100b18);display:flex;align-items:end;padding:11px;overflow:hidden;position:relative;border:1px solid #ffffff0b}.gameart:before{content:"";position:absolute;width:140px;height:140px;border:1px solid #d8b7f322;border-radius:50%;right:18px;top:-56px;box-shadow:0 0 0 18px #d8b7f308,0 0 0 38px #d8b7f306}.gameart span{font:700 9px Orbitron,sans-serif;letter-spacing:.12em;color:#e6d6ef;background:#090610c9;padding:7px 9px;border-radius:6px}.postfoot{display:flex;gap:18px;color:#96899f;font-size:9px;padding-top:10px}
+.section{padding:24px 0 75px}.sectionHead{text-align:center;margin-bottom:27px}.kicker{font:700 9px Orbitron,sans-serif;letter-spacing:.2em;color:#a77ac5}.sectionTitle{font:800 clamp(22px,3vw,30px) Orbitron,sans-serif;letter-spacing:-.04em;margin:10px 0 8px}.sectionSub{color:#94899e;margin:0;font-size:12px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.feature{position:relative;overflow:hidden;background:linear-gradient(145deg,#171020eF,#0f0a17f2);border:1px solid #392647;border-radius:16px;padding:20px;min-height:158px;transition:transform .25s,border-color .25s}.feature:hover{transform:translateY(-5px);border-color:#8052a0}.feature:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-45px;bottom:-50px;background:#6b2b8b22;filter:blur(3px)}.ico{height:39px;width:39px;border-radius:12px;background:linear-gradient(145deg,#4d2865,#241331);border:1px solid #724b8a;color:#e0c5f2;display:grid;place-items:center;font-size:18px;margin-bottom:15px}.feature b{font-size:12px}.feature p{font-size:10px;color:#9a90a3;line-height:1.7;margin:7px 0 0}
+.bottom{border-top:1px solid #ffffff12;padding:24px 0 34px;color:#777080;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.bottom strong{font-family:Orbitron,sans-serif;color:#aaa0b4;font-size:9px;letter-spacing:.13em}
+@media(max-width:850px){.nav{display:none}.hero{grid-template-columns:1fr;padding:68px 0 42px;gap:20px}.heroCopy{text-align:center}.lead{margin:0 auto}.heroBtns,.micro{justify-content:center}.stage{min-height:420px}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.wrap{width:calc(100% - 30px)}.top{height:70px}.brandmark{width:42px;height:42px}.brandname{font-size:12px}.brandname small{font-size:7px}.actions .btn{padding:10px 11px;font-size:10px}.hero{padding:56px 0 30px}.hero h1{font-size:clamp(34px,9vw,45px)}.lead{font-size:13px}.heroBtns{gap:8px}.heroBtns .btn{padding:12px 13px;font-size:10px}.stage{min-height:365px}.halo{width:290px;height:290px}.emblem{width:115px;height:115px}.mock{margin-top:88px;padding:13px}.features{gap:9px}.feature{padding:15px;min-height:150px}.section{padding-bottom:55px}.bottom{padding-bottom:28px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}#particles{display:none}}
 </style>
 </head>
 <body>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="site">
 <header class="top"><div class="wrap topin">
-<a class="brand" href="#"><span class="mark">🎮</span><span>CAIPORAH SOCIAL<small>SUA COMUNIDADE GAMER</small></span></a>
+<a class="brand" href="#inicio" aria-label="Caiporah Social início">
+<svg class="brandmark" viewBox="0 0 100 100" role="img" aria-label="C prateado com coroa">
+<defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#c7cbd4"/><stop offset=".72" stop-color="#777e8b"/><stop offset="1" stop-color="#f0edf5"/></linearGradient><linearGradient id="crown" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6f2fb"/><stop offset=".5" stop-color="#a9afbd"/><stop offset="1" stop-color="#626978"/></linearGradient></defs>
+<path d="M20 33 14 12 32 24 49 7 66 24 85 12 79 36" fill="url(#crown)" stroke="#f0eaf8" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 35H80L76 43H24Z" fill="url(#metal)"/>
+<path d="M75 51C67 39 56 34 43 36 25 38 14 52 14 69c0 17 13 28 30 28 13 0 24-6 31-17l-13-8c-4 7-10 11-18 11-10 0-17-6-17-15 0-10 7-17 17-17 7 0 13 3 17 9Z" fill="url(#metal)" stroke="#f1edf7" stroke-width="1.2"/>
+<path d="M25 31 20 18 32 26 49 10 66 26 80 18 75 31" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/>
+</svg>
+<span class="brandname">CAIPORAH SOCIAL<small>SUA COMUNIDADE GAMER</small></span>
+</a>
 <nav class="nav"><a href="#inicio">Início</a><a href="#comunidade">Comunidade</a><a href="#recursos">Recursos</a></nav>
-<div class="actions"><a class="btn" href="https://caiporah-social-api.caiporah.workers.dev/auth/discord">Entrar</a><a class="btn primary" href="https://caiporah-social-api.caiporah.workers.dev/auth/discord">Conectar Discord ↗</a></div>
+<div class="actions"><a class="btn" href="https://caiporah-social-api.caiporah.workers.dev/auth/discord">Entrar</a><a class="btn primary" href="https://caiporah-social-api.caiporah.workers.dev/auth/discord">Discord ↗</a></div>
 </div></header>
 <main class="wrap" id="inicio">
 <section class="hero">
-<div><div class="eyebrow"><i class="dot"></i> UM NOVO PONTO DE ENCONTRO GAMER</div>
-<h1>Seu mundo gamer.<br><span>Sua comunidade.</span></h1>
-<p class="lead">Compartilhe suas jogadas, encontre parceiros, troque conhecimento e faça parte de uma comunidade feita por quem vive games.</p>
-<div class="heroBtns"><a class="btn primary" href="https://caiporah-social-api.caiporah.workers.dev/auth/discord">Entrar com Discord <span aria-hidden="true">↗</span></a><a class="btn" href="#recursos">Conhecer a plataforma ↓</a></div>
-<p class="micro">Acesso exclusivo para membros do servidor CAIPORAH.</p>
-
+<div class="heroCopy"><div class="eyebrow"><i class="dot"></i> O UNIVERSO GAMER DA CAIPORAH</div>
+<h1>Seu jogo.<br><span>Sua conexão.</span></h1>
+<p class="lead">Um ponto de encontro para quem vive games. Compartilhe suas jogadas, encontre seu próximo squad e faça parte de uma comunidade feita por jogadores.</p>
+<div class="heroBtns"><a class="btn primary" href="https://caiporah-social-api.caiporah.workers.dev/auth/discord">ENTRAR COM DISCORD <span aria-hidden="true">↗</span></a><a class="btn" href="#recursos">EXPLORAR A SOCIAL ↓</a></div>
+<p class="micro"><span>✦</span> Acesso exclusivo para membros do servidor CAIPORAH.</p>
 </div>
-<div class="preview" aria-label="Prévia ilustrativa do feed"><div class="previewHead"><span class="miniBrand">✦ CAIPORAH SOCIAL</span><span class="live">● COMUNIDADE</span></div>
+<div class="stage" aria-label="Prévia ilustrativa da comunidade">
+<div class="halo"></div>
+<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true">
+<defs><linearGradient id="bigmetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#c5c9d2"/><stop offset=".75" stop-color="#747b88"/><stop offset="1" stop-color="#eeeaf4"/></linearGradient></defs>
+<path d="M14 30 9 9 29 22 50 3 71 22 91 9 86 34" fill="url(#bigmetal)" stroke="#f8f4ff" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 35H85L80 44H20Z" fill="url(#bigmetal)"/>
+<path d="M78 53C69 39 58 34 44 36 24 39 12 54 12 72c0 17 14 27 31 27 15 0 27-7 34-19L63 71c-4 7-10 11-19 11-10 0-17-6-17-15 0-10 7-17 18-17 7 0 13 3 18 9Z" fill="url(#bigmetal)" stroke="#f8f4ff" stroke-width="1.2"/>
+</svg>
+<div class="mock"><div class="mockhead"><span class="mockbrand">✦ CAIPORAH SOCIAL</span><span class="online">● MEMBROS ONLINE</span></div>
 <div class="profile"><div class="avatar">👾</div><div><b>Seu próximo squad começa aqui</b><small>Feed da comunidade · Prévia</small></div></div>
 <article class="post"><div class="posttop"><div class="avatar">⚡</div><div><b>player_nova</b><small>há 12 minutos · GTA / RP</small></div></div><p>Finalmente fechei essa missão com o squad! Quem mais joga? 🎮</p><div class="gameart"><span>CLIP DA COMUNIDADE</span></div><div class="postfoot"><span>♡ Curtir</span><span>◌ Comentar</span><span>↗ Compartilhar</span></div></article>
 <article class="post"><div class="posttop"><div class="avatar">🛡️</div><div><b>luna_games</b><small>há 38 minutos · Ajuda e suporte</small></div></div><p>Alguém pode ajudar com uma configuração para melhorar o desempenho?</p><div class="postfoot"><span>♡ Curtir</span><span>◌ Comentar</span><span>↗ Compartilhar</span></div></article>
-</div>
+</div></div>
 </section>
-<section id="comunidade"><h2 class="sectionTitle">Muito mais que um feed.</h2><p class="sectionSub">Um espaço para jogar, compartilhar e se conectar.</p></section>
-<section class="features" id="recursos">
+<section class="section" id="comunidade"><div class="sectionHead"><span class="kicker">FEITA PARA JOGADORES</span><h2 class="sectionTitle">Sua comunidade. Seu espaço.</h2><p class="sectionSub">Tudo conectado em um só lugar.</p></div>
+<div class="features" id="recursos">
 <div class="feature"><div class="ico">▤</div><b>Feed gamer</b><p>Publique textos, imagens, vídeos e clipes das suas partidas.</p></div>
 <div class="feature"><div class="ico">◉</div><b>Perfis de jogadores</b><p>Mostre seus jogos favoritos, conquistas e publicações.</p></div>
 <div class="feature"><div class="ico">✉</div><b>Mensagens privadas</b><p>Converse e combine partidas com outros membros.</p></div>
 <div class="feature"><div class="ico">♧</div><b>Encontre seu squad</b><p>Descubra jogadores, equipes, dicas e comunidades.</p></div>
-</section>
-<footer class="bottom"><span>© 2026 CAIPORAH SOCIAL · Uma marca independente da comunidade CAIPORAH.</span><span>ROXO · PRETO · PRATA</span></footer>
+</div></section>
+<footer class="bottom"><span>© 2026 CAIPORAH SOCIAL · Uma marca independente da comunidade CAIPORAH.</span><strong>ROXO · PRETO · PRATA</strong></footer>
 </main>
-
+</div>
+<script>
+(()=>{const canvas=document.getElementById('particles');if(!canvas||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ctx=canvas.getContext('2d');let w=0,h=0,pts=[];const mobile=()=>window.innerWidth<600;function resize(){const d=Math.min(window.devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);const count=mobile()?28:55;pts=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,v:Math.random()*.22+.06,a:Math.random()*.45+.15,phase:Math.random()*6.28}))}function draw(){ctx.clearRect(0,0,w,h);for(const p of pts){p.y-=p.v;p.phase+=.012;if(p.y< -5){p.y=h+5;p.x=Math.random()*w}const alpha=p.a*(.65+.35*Math.sin(p.phase));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(195,145,230,'+alpha+')';ctx.fill()}requestAnimationFrame(draw)}addEventListener('resize',resize,{passive:true});resize();draw()})();
+</script>
 </body></html>
