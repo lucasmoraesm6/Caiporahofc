@@ -53,15 +53,15 @@
 <span class="brandname">CAIPORAH SOCIAL<small>SUA COMUNIDADE GAMER</small></span>
 </a>
 <nav class="nav"><a href="#inicio">Início</a><a href="#comunidade">Comunidade</a><a href="#recursos">Recursos</a></nav>
-<div class="actions"><a class="btn" href="https://caiporah-social-api.caiporah.workers.dev/auth/discord">Entrar</a><a class="btn primary" href="https://caiporah-social-api.caiporah.workers.dev/auth/discord">Discord ↗</a></div>
+<div class="actions"><a class="btn primary" id="accountButton" href="https://caiporah-social-api.caiporah.workers.dev/auth/discord">Entrar com Discord</a></div>
 </div></header>
 <main class="wrap" id="inicio">
 <section class="hero">
 <div class="heroCopy"><div class="eyebrow"><i class="dot"></i> O UNIVERSO GAMER DA CAIPORAH</div>
 <h1>Seu jogo.<br><span>Sua conexão.</span></h1>
 <p class="lead">Um ponto de encontro para quem vive games. Compartilhe suas jogadas, encontre seu próximo squad e faça parte de uma comunidade feita por jogadores.</p>
-<div class="heroBtns"><a class="btn primary" href="https://caiporah-social-api.caiporah.workers.dev/auth/discord">ENTRAR COM DISCORD <span aria-hidden="true">↗</span></a><a class="btn" href="#recursos">EXPLORAR A SOCIAL ↓</a></div>
-<p class="micro"><span>✦</span> Acesso exclusivo para membros do servidor CAIPORAH.</p>
+<div class="heroBtns"><a class="btn primary" href="#recursos">CONHECER A COMUNIDADE ↓</a></div>
+
 </div>
 <div class="stage" aria-label="Prévia ilustrativa da comunidade">
 <div class="halo"></div>
@@ -83,7 +83,7 @@
 <div class="feature"><div class="ico">✉</div><b>Mensagens privadas</b><p>Converse e combine partidas com outros membros.</p></div>
 <div class="feature"><div class="ico">♧</div><b>Encontre seu squad</b><p>Descubra jogadores, equipes, dicas e comunidades.</p></div>
 </div></section>
-<footer class="bottom"><span>© 2026 CAIPORAH SOCIAL · Uma marca independente da comunidade CAIPORAH.</span><strong>ROXO · PRETO · PRATA</strong></footer>
+<footer class="bottom"><span>© 2026 CAIPORAH SOCIAL · Sua comunidade. Seu jogo. Sua conexão.</span><span>Comunidade gamer CAIPORAH</span></footer>
 </main>
 </div>
 <script>
@@ -91,7 +91,7 @@
 </script>
 
 <script>
-(()=>{const API="https://caiporah-social-api.caiporah.workers.dev";const params=new URLSearchParams(location.hash.slice(1));const incoming=params.get("session");if(incoming){sessionStorage.setItem("caiporah_session",incoming);history.replaceState(null,"",location.pathname+location.search)}const token=sessionStorage.getItem("caiporah_session");if(!token)return;fetch(API+"/api/me",{headers:{Authorization:"Bearer "+token}}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{if(!data.authenticated)return;document.querySelectorAll('a[href*="/auth/discord"]').forEach(a=>{a.href="#inicio";a.textContent="✓ "+(data.user.display_name||data.user.username)});const micro=document.querySelector(".micro");if(micro)micro.innerHTML="<span>✦</span> Conectado como <b>"+(data.user.display_name||data.user.username).replace(/[&<>"]/g,"")+"</b> · Bem-vindo à CAIPORAH SOCIAL."}).catch(()=>sessionStorage.removeItem("caiporah_session"))})();
-</script>
+(()=>{const API="https://caiporah-social-api.caiporah.workers.dev";const params=new URLSearchParams(location.hash.slice(1));const incoming=params.get("session");if(incoming){sessionStorage.setItem("caiporah_session",incoming);history.replaceState(null,"",location.pathname+location.search)}const token=sessionStorage.getItem("caiporah_session");if(!token)return;fetch(API+"/api/me",{headers:{Authorization:"Bearer "+token}}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{if(!data.authenticated)return;const b=document.getElementById("accountButton");if(b){b.href="#inicio";b.textContent="Minha conta";b.setAttribute("aria-label","Conta de "+(data.user.display_name||data.user.username))}}).catch(()=>sessionStorage.removeItem("caiporah_session"))})();
+</script>>
 
 </body></html>
