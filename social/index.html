@@ -45,6 +45,25 @@
 .eventForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.eventForm textarea,.eventForm button{grid-column:1/-1}.eventCard,.notificationItem,.adminItem{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff12}.eventInfo,.notificationInfo{min-width:0;flex:1}.eventInfo b,.notificationInfo b{display:block;font-size:11px}.eventInfo small,.notificationInfo small{display:block;color:#9d91a8;font-size:9px}.adminStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.adminStat{padding:12px;border:1px solid #4a315e;border-radius:10px;background:#1b1027;text-align:center}.adminStat b{display:block;font:800 18px Orbitron;color:#e2c7f4}.adminStat small{font-size:8px;color:#aa9bb6}.adminItem .hubUser{flex:1}.notificationItem.unread{background:#271735;border-radius:8px;padding-left:8px}.publicCover{height:120px;border-radius:12px;background:linear-gradient(120deg,#4c216c,#100b18);background-size:cover;background-position:center;margin:12px 0}.publicHead{display:flex;align-items:center;gap:12px}.publicHead .feedAvatar{width:58px;height:58px}.publicStats{display:flex;gap:18px;color:#cbb2dc;font-size:10px;padding:10px 0}.publicPost{padding:10px;border:1px solid #392647;border-radius:10px;margin:8px 0;font-size:11px}@media(max-width:560px){.eventForm{grid-template-columns:1fr}.eventForm>*{grid-column:1}.adminStats{grid-template-columns:repeat(2,1fr)}}
 .topIcon,.topAvatar{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #49335b;border-radius:50%;background:#171020;color:#e9d8f5;transition:.2s;flex:0 0 auto}.topIcon:hover,.topAvatar:hover{border-color:#b17bd4;background:#291638;transform:translateY(-1px)}.topIcon svg{width:20px;height:20px}.topAvatar{overflow:hidden;padding:2px}.topAvatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}.topAvatarFallback{font-weight:900;color:#e8d3f5}.topAvatarFallback:after{content:attr(data-initial)}#profileCard,#dmCard{scroll-margin-top:100px}.actions [hidden]{display:none!important}.profilePhotoEdit{display:flex;align-items:center;gap:14px;padding:7px 0 18px}.profilePhotoCircle{width:88px;height:88px;flex:0 0 88px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#d8b1f0,#7839a5 55%,#3b1a52);box-shadow:0 0 0 3px #2a1937,0 5px 22px #0007;display:grid;place-items:center;overflow:hidden}.profilePhotoCircle img{width:100%;height:100%;border-radius:50%;object-fit:cover}.profilePhotoCircle span{font-size:30px}.profilePhotoText{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.profilePhotoText b{font-size:12px}.profilePhotoText small{font-size:9px;color:#a99bb5}.photoPick{display:inline-flex;align-items:center;justify-content:center;border:1px solid #71478b;background:#281638;color:#e9d8f5;border-radius:8px;padding:8px 12px;font:800 9px Manrope;letter-spacing:.05em;cursor:pointer}.photoPick input{display:none}.coverPreview{height:92px;border-radius:11px;border:1px solid #44304f;background:linear-gradient(120deg,#44215f,#160e20);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#a99bb5;font-size:10px;margin:5px 0 8px}.coverPick{margin-bottom:12px}
 @media(max-width:600px){.hero{min-height:390px;padding:65px 0 45px}.actions{gap:7px}.topIcon,.topAvatar{width:38px;height:38px}.profilePhotoCircle{width:78px;height:78px;flex-basis:78px}}
+/* Páginas independentes — sem blocos vazios antes do conteúdo */
+body.authenticated .hero{display:none!important;min-height:0!important;height:0!important;padding:0!important;margin:0!important}
+body.authenticated #pageHeading{display:block!important;margin:0 auto!important;padding:24px 0 18px!important;max-width:900px!important;text-align:left!important}
+body.authenticated #feedSection{padding-top:0!important;margin-top:0!important}
+body.authenticated #socialHub{padding-top:0!important;margin-top:0!important;min-height:0!important}
+body.authenticated #socialHub .hubGrid{display:block!important}
+body.authenticated #socialHub .hubCard{display:none}
+body.authenticated[data-page="perfil"] #profileCard,
+body.authenticated[data-page="mensagens"] #dmCard,
+body.authenticated[data-page="configuracoes"] #notificationsCard,
+body.authenticated[data-page="configuracoes"] #eventsCard,
+body.authenticated[data-page="configuracoes"] #adminPanel,
+body.authenticated[data-page="explorar"] #searchCard{display:block!important;margin:0 0 14px!important}
+body.authenticated[data-page="perfil"] #socialHub,
+body.authenticated[data-page="mensagens"] #socialHub,
+body.authenticated[data-page="configuracoes"] #socialHub,
+body.authenticated[data-page="explorar"] #socialHub{display:block!important}
+body.authenticated[data-page="inicio"] #socialHub{display:none!important}
+body.authenticated[data-page="inicio"] #feedSection{display:block!important}
 /* Páginas independentes da rede social */
 body.authenticated #welcomeHero,body.authenticated #comunidade,body.authenticated footer{display:none!important}
 body.authenticated #feedSection{display:block}
