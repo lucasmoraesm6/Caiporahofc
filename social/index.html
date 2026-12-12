@@ -73,7 +73,7 @@ body.authenticated #socialHub .hubGrid{display:block;max-width:900px}
 body.authenticated #socialHub .hubCard{display:none}
 body.authenticated[data-page="perfil"] #profileCard,body.authenticated[data-page="perfil"] #publicProfile{display:block}
 body.authenticated[data-page="mensagens"] #dmCard{display:block}
-body.authenticated[data-page="configuracoes"] #notificationsCard,body.authenticated[data-page="configuracoes"] #eventsCard,body.authenticated[data-page="configuracoes"] #adminPanel{display:block}
+body.authenticated[data-page="configuracoes"] #settingsCard,body.authenticated[data-page="configuracoes"] #notificationsCard,body.authenticated[data-page="configuracoes"] #eventsCard,body.authenticated[data-page="configuracoes"] #adminPanel{display:block}
 body.authenticated[data-page="explorar"] #searchCard{display:block}
 body.authenticated[data-page="inicio"] #socialHub{display:none}
 body.authenticated[data-page="perfil"] #feedSection,body.authenticated[data-page="mensagens"] #feedSection,body.authenticated[data-page="configuracoes"] #feedSection,body.authenticated[data-page="explorar"] #feedSection{display:none}
@@ -101,7 +101,9 @@ body.authenticated{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.authenticated .appNav{bottom:16px;border:1px solid #65427b;border-radius:18px;width:430px;padding:7px 18px}.authenticated{padding-bottom:90px}}
 @media(max-width:600px){.top .actions{gap:8px}.topIcon,.topAvatar{width:39px;height:39px}}
 </style>
-</head>
+<style>
+.settingsHub{padding:18px!important}.settingsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.settingsGroup{min-width:0;border:1px solid #3d2b4c;border-radius:15px;padding:14px;background:linear-gradient(145deg,#171020,#0e0a15)}.settingsGroup h4{margin:0 0 12px;color:#e8d4f7;font:800 12px Manrope,sans-serif}.settingsGroup>label:not(.settingsToggle){display:block;color:#bfb0ca;font-size:10px;font-weight:700;margin:10px 0}.settingsGroup .hubField{margin-top:6px}.settingsToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #302238;color:#eee}.settingsToggle:last-child{border-bottom:0}.settingsToggle span{display:flex;flex-direction:column;gap:3px;min-width:0}.settingsToggle b{font-size:10px}.settingsToggle small,.settingsNote{font-size:9px;line-height:1.5;color:#9e90aa}.settingsToggle input{width:19px;height:19px;accent-color:#9a45c9;flex:0 0 auto}.settingsFooter{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid #3d2b4c;color:#a99ab5;font-size:10px}body.pref-light{background:#eeeaf2!important;color:#21152a!important}body.pref-light .site,body.pref-light .hubCard,body.pref-light .settingsGroup{background:#fff!important;color:#21152a!important}body.pref-large{font-size:112%}body.pref-reduce-motion *,body.pref-reduce-motion *:before,body.pref-reduce-motion *:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}@media(max-width:650px){.settingsGrid{grid-template-columns:1fr}.settingsHub{padding:13px!important}}
+</style></head>
 <body>
 <canvas id="particles" aria-hidden="true"></canvas>
 <div class="site">
@@ -163,7 +165,50 @@ body.authenticated{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <div class="hubCard" id="searchCard"><h3>⌕ Encontrar jogadores</h3><form class="hubSearch" id="playerSearch"><input class="hubField" id="playerQuery" minlength="2" placeholder="Buscar por nome..." required><button class="feedBtn" type="submit">BUSCAR</button></form><div class="hubStatus" id="searchStatus">Pesquise membros da CAIPORAH.</div><div id="playerResults"></div></div>
 <div class="hubCard" id="dmCard" style="grid-column:1/-1"><h3>✉ Mensagens privadas</h3><div class="hubStatus" id="dmStatus">Suas conversas aparecem aqui.</div><div id="conversationList"></div><div class="chatPanel" id="chatPanel" hidden><b id="chatTitle" style="font-size:11px"></b><div class="chatMessages" id="chatMessages"></div><form class="chatSend" id="chatForm"><input class="hubField" id="chatInput" maxlength="2000" placeholder="Digite sua mensagem..." required><button class="feedBtn" type="submit">ENVIAR</button></form></div></div>
 <div class="hubCard" id="notificationsCard" style="grid-column:1/-1"><h3>◆ Central de notificações <button class="hubAction" id="markNotifications">MARCAR COMO LIDAS</button></h3><div class="hubStatus" id="notificationStatus">Carregando notificações...</div><div id="notificationList"></div></div>
-<div class="hubCard" id="eventsCard" style="grid-column:1/-1"><h3>◆ Eventos gamer e partidas</h3><form id="eventForm" class="eventForm"><input class="hubField" id="eventTitle" maxlength="90" placeholder="Nome do evento ou partida" required><input class="hubField" id="eventGame" maxlength="50" placeholder="Jogo"><input class="hubField" id="eventDate" type="datetime-local" required><input class="hubField" id="eventLocation" maxlength="100" placeholder="Servidor, sala ou local (opcional)"><textarea class="hubField" id="eventDescription" maxlength="800" rows="2" placeholder="Descrição do evento"></textarea><button class="feedBtn" id="createEvent">CRIAR EVENTO</button></form><div class="hubStatus" id="eventStatus">Eventos da comunidade.</div><div id="eventList"></div></div>
+<div class="hubCard settingsHub" id="settingsCard" style="grid-column:1/-1">
+<h3>⚙ Configurações da CAIPORAH</h3>
+<p class="hubStatus">Personalize sua conta, privacidade e experiência na comunidade.</p>
+<div class="settingsGrid">
+<section class="settingsGroup"><h4>👤 Conta e perfil</h4>
+<label>Nome de exibição<input class="hubField" id="prefDisplayName" maxlength="40" placeholder="Seu nome na comunidade"></label>
+<label>Biografia<textarea class="hubField" id="prefBio" maxlength="180" rows="2" placeholder="Conte um pouco sobre você"></textarea></label>
+<label>Jogos favoritos<input class="hubField" id="prefGames" maxlength="180" placeholder="GTA RP, Free Fire, Minecraft"></label>
+<button class="feedBtn" id="saveBasicPrefs" type="button">SALVAR PERFIL</button><small id="basicPrefsStatus" class="settingsNote"></small>
+</section>
+<section class="settingsGroup"><h4>🔒 Privacidade</h4>
+<label class="settingsToggle"><span><b>Mostrar status online</b><small>Permitir que outros saibam quando você está ativo.</small></span><input type="checkbox" data-pref="showOnline" checked></label>
+<label class="settingsToggle"><span><b>Permitir mensagens de membros</b><small>Controla quem pode iniciar conversas com você.</small></span><input type="checkbox" data-pref="allowMessages" checked></label>
+<label class="settingsToggle"><span><b>Permitir marcações</b><small>Permite que outros membros mencionem seu perfil.</small></span><input type="checkbox" data-pref="allowMentions" checked></label>
+<label class="settingsToggle"><span><b>Perfil descobrível</b><small>Seu perfil pode aparecer nas buscas de jogadores.</small></span><input type="checkbox" data-pref="discoverable" checked></label>
+</section>
+<section class="settingsGroup"><h4>🔔 Notificações</h4>
+<label class="settingsToggle"><span><b>Curtidas e comentários</b><small>Atividade nas suas publicações.</small></span><input type="checkbox" data-pref="notifyInteractions" checked></label>
+<label class="settingsToggle"><span><b>Novos seguidores</b><small>Quando alguém começar a seguir você.</small></span><input type="checkbox" data-pref="notifyFollows" checked></label>
+<label class="settingsToggle"><span><b>Mensagens privadas</b><small>Alertas de novas mensagens.</small></span><input type="checkbox" data-pref="notifyMessages" checked></label>
+<label class="settingsToggle"><span><b>Lives e clipes</b><small>Novas transmissões e vídeos de criadores.</small></span><input type="checkbox" data-pref="notifyLiveClips" checked></label>
+<label class="settingsToggle"><span><b>Eventos da comunidade</b><small>Convites e novidades de eventos.</small></span><input type="checkbox" data-pref="notifyEvents" checked></label>
+</section>
+<section class="settingsGroup"><h4>🎨 Aparência e acessibilidade</h4>
+<label>Tema<select class="hubField" id="prefTheme"><option value="dark">Escuro CAIPORAH</option><option value="light">Claro</option><option value="system">Automático do aparelho</option></select></label>
+<label>Tamanho do texto<select class="hubField" id="prefTextSize"><option value="normal">Normal</option><option value="large">Grande</option></select></label>
+<label class="settingsToggle"><span><b>Reduzir animações</b><small>Menos efeitos para melhorar conforto e desempenho.</small></span><input type="checkbox" data-pref="reduceMotion"></label>
+<label class="settingsToggle"><span><b>Economizar dados</b><small>Evitar reprodução automática de vídeos.</small></span><input type="checkbox" data-pref="saveData"></label>
+</section>
+<section class="settingsGroup"><h4>🎮 Experiência gamer</h4>
+<label class="settingsToggle"><span><b>Mostrar jogos favoritos no perfil</b><small>Exibir seus jogos para outros membros.</small></span><input type="checkbox" data-pref="showGames" checked></label>
+<label class="settingsToggle"><span><b>Recomendações de jogadores</b><small>Mostrar sugestões de pessoas para seguir.</small></span><input type="checkbox" data-pref="playerSuggestions" checked></label>
+<label class="settingsToggle"><span><b>Prévia de vídeos</b><small>Permitir prévias animadas ao navegar pelos clipes.</small></span><input type="checkbox" data-pref="videoPreview" checked></label>
+</section>
+<section class="settingsGroup"><h4>🛡️ Segurança e suporte</h4>
+<p class="settingsNote">Seu acesso é vinculado ao Discord CAIPORAH. Nunca compartilhe códigos de login ou links suspeitos.</p>
+<button class="hubAction" id="openNotifications" type="button">CENTRAL DE NOTIFICAÇÕES</button>
+<button class="hubAction" id="openEvents" type="button">EVENTOS DA COMUNIDADE</button>
+<button class="hubAction danger" id="logoutFromSettings" type="button">SAIR DA CONTA</button>
+</section>
+</div>
+<div class="settingsFooter"><span id="settingsSaveStatus">Preferências salvas neste aparelho.</span><button class="feedBtn" id="saveAllPrefs" type="button">SALVAR CONFIGURAÇÕES</button></div>
+</div>
+<div class="hubCard" id="eventsCard"tsCard" style="grid-column:1/-1"><h3>◆ Eventos gamer e partidas</h3><form id="eventForm" class="eventForm"><input class="hubField" id="eventTitle" maxlength="90" placeholder="Nome do evento ou partida" required><input class="hubField" id="eventGame" maxlength="50" placeholder="Jogo"><input class="hubField" id="eventDate" type="datetime-local" required><input class="hubField" id="eventLocation" maxlength="100" placeholder="Servidor, sala ou local (opcional)"><textarea class="hubField" id="eventDescription" maxlength="800" rows="2" placeholder="Descrição do evento"></textarea><button class="feedBtn" id="createEvent">CRIAR EVENTO</button></form><div class="hubStatus" id="eventStatus">Eventos da comunidade.</div><div id="eventList"></div></div>
 <div class="hubCard" id="adminPanel" style="grid-column:1/-1" hidden><h3>◆ Painel administrativo CAIPORAH</h3><div class="adminStats" id="adminStats"></div><h4>Gerenciar membros</h4><form id="adminSearch" class="hubSearch"><input class="hubField" id="adminQuery" placeholder="Buscar membro por nick"><button class="feedBtn">BUSCAR</button></form><div id="adminUsers"></div><h4>Denúncias recebidas</h4><div id="adminReports"></div><div class="hubStatus" id="adminStatus"></div></div>
 <div class="hubCard" id="publicProfile" style="grid-column:1/-1" hidden><button class="hubAction" id="closePublicProfile">VOLTAR</button><div id="publicProfileContent"></div></div></div></section><section class="section" id="comunidade"><div class="sectionHead"><span class="kicker">FEITA PARA JOGADORES</span><h2 class="sectionTitle">Sua comunidade. Seu espaço.</h2><p class="sectionSub">Tudo conectado em um só lugar.</p></div>
 <div class="features" id="recursos">
@@ -235,7 +280,7 @@ $("adminPanel").addEventListener("click",async e=>{const r=e.target.closest("[da
 loadNotifications();loadEvents();loadAdmin();setInterval(()=>{if(!document.hidden){loadConversations();if(activeConversation)loadMessages();loadNotifications()}},15000);
 loadProfile();loadConversations();})();
 </script><script>
-(()=>{if(!localStorage.getItem("caiporah_session"))return;const pages=["inicio","perfil","mensagens","configuracoes","explorar","live","clips"];function route(){let p=location.hash.slice(1)||"inicio";if(!pages.includes(p))p="inicio";document.body.classList.add("authenticated");document.body.dataset.page=p;const t={inicio:["Feed","Publicações da comunidade gamer."],perfil:["Meu perfil","Sua identidade na CAIPORAH Social."],mensagens:["Mensagens","Suas conversas privadas."],configuracoes:["Configurações","Notificações, eventos e administração."],explorar:["Encontrar jogadores","Descubra membros e encontre seu próximo squad."],live:["CAIPORAH LIVE","Transmissões de criadores verificados, com player e chat integrados."],clips:["CAIPORAH CLIPS","Vídeos curtos e melhores momentos da comunidade."]}[p];let x=document.getElementById("pageHeading");if(!x){x=document.createElement("div");x.id="pageHeading";x.className="sectionHead pageHeading";document.getElementById("inicio").insertBefore(x,document.getElementById("feedSection"));}x.innerHTML="<h1>"+t[0]+"</h1><p>"+t[1]+"</p>";window.scrollTo(0,0)}addEventListener("hashchange",route);route()})();
+(()=>{if(!localStorage.getItem("caiporah_session"))return;const pages=["inicio","perfil","mensagens","configuracoes","explorar","live","clips"];function route(){let p=location.hash.slice(1)||"inicio";if(!pages.includes(p))p="inicio";document.body.classList.add("authenticated");document.body.dataset.page=p;const t={inicio:["Feed","Publicações da comunidade gamer."],perfil:["Meu perfil","Sua identidade na CAIPORAH Social."],mensagens:["Mensagens","Suas conversas privadas."],configuracoes:["Configurações","Sua conta, privacidade, notificações e aparência."],explorar:["Encontrar jogadores","Descubra membros e encontre seu próximo squad."],live:["CAIPORAH LIVE","Transmissões de criadores verificados, com player e chat integrados."],clips:["CAIPORAH CLIPS","Vídeos curtos e melhores momentos da comunidade."]}[p];let x=document.getElementById("pageHeading");if(!x){x=document.createElement("div");x.id="pageHeading";x.className="sectionHead pageHeading";document.getElementById("inicio").insertBefore(x,document.getElementById("feedSection"));}x.innerHTML="<h1>"+t[0]+"</h1><p>"+t[1]+"</p>";window.scrollTo(0,0)}addEventListener("hashchange",route);route()})();
 </script>
 <script>
 (()=>{const API="https://caiporah-social-api.caiporah.workers.dev",token=localStorage.getItem("caiporah_session");if(!token)return;const H={"Authorization":"Bearer "+token,"Content-Type":"application/json"},$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));async function api(path,opts={}){const r=await fetch(API+path,{...opts,headers:{...H,...opts.headers}});const d=r.status===204?{}:await r.json();if(!r.ok)throw Error(d.error||"Falha na solicitação");return d}
@@ -259,4 +304,21 @@ addEventListener("hashchange",()=>{if(page()==="live")loadLives();if(page()==="c
 <script>
 (()=>{const b=document.getElementById("createNavButton");if(!b)return;b.addEventListener("click",()=>{if(location.hash!=="#inicio")location.hash="inicio";const f=document.getElementById("postBody");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>f.focus({preventScroll:true}),250)}})})();
 </script>
-</body></html>
+<script>
+(()=>{if(!localStorage.getItem("caiporah_session"))return;const $=id=>document.getElementById(id),key="caiporah_preferences_v1";let prefs={};try{prefs=JSON.parse(localStorage.getItem(key)||"{}")}catch{prefs={}}
+const defaults={showOnline:true,allowMessages:true,allowMentions:true,discoverable:true,notifyInteractions:true,notifyFollows:true,notifyMessages:true,notifyLiveClips:true,notifyEvents:true,reduceMotion:false,saveData:false,showGames:true,playerSuggestions:true,videoPreview:true,theme:"dark",textSize:"normal"};
+prefs={...defaults,...prefs};
+function apply(){document.body.classList.toggle("pref-light",prefs.theme==="light"||(prefs.theme==="system"&&matchMedia("(prefers-color-scheme: light)").matches));document.body.classList.toggle("pref-large",prefs.textSize==="large");document.body.classList.toggle("pref-reduce-motion",!!prefs.reduceMotion)}
+function sync(){document.querySelectorAll("[data-pref]").forEach(x=>x.checked=!!prefs[x.dataset.pref]);if($("prefTheme"))$("prefTheme").value=prefs.theme;if($("prefTextSize"))$("prefTextSize").value=prefs.textSize;apply()}
+function save(){document.querySelectorAll("[data-pref]").forEach(x=>prefs[x.dataset.pref]=x.checked);if($("prefTheme"))prefs.theme=$("prefTheme").value;if($("prefTextSize"))prefs.textSize=$("prefTextSize").value;localStorage.setItem(key,JSON.stringify(prefs));apply();$("settingsSaveStatus").textContent="Configurações salvas neste aparelho ✓"}
+sync();
+document.addEventListener("change",e=>{if(e.target.matches("[data-pref],#prefTheme,#prefTextSize"))save()});
+$("saveAllPrefs")?.addEventListener("click",save);
+$("openNotifications")?.addEventListener("click",()=>{const x=$("notificationsCard");x?.scrollIntoView({behavior:"smooth",block:"start"})});
+$("openEvents")?.addEventListener("click",()=>{$("eventsCard")?.scrollIntoView({behavior:"smooth",block:"start"})});
+$("logoutFromSettings")?.addEventListener("click",()=>{if(confirm("Deseja sair da sua conta CAIPORAH?")){localStorage.removeItem("caiporah_session");location.href=location.pathname}});
+$("saveBasicPrefs")?.addEventListener("click",async()=>{const b=$("saveBasicPrefs"),status=$("basicPrefsStatus");b.disabled=true;try{const token=localStorage.getItem("caiporah_session"),fd=new FormData();const games=$("prefGames").value.split(",").map(x=>x.trim()).filter(Boolean);const r=await fetch("https://caiporah-social-api.caiporah.workers.dev/api/profile",{method:"PATCH",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({display_name:$("prefDisplayName").value,bio:$("prefBio").value,favorite_games:games})});const d=await r.json();if(!r.ok)throw Error(d.error||"Não foi possível salvar");status.textContent="Perfil atualizado com sucesso ✓"}catch(e){status.textContent=e.message}finally{b.disabled=false}});
+const oldHash=location.hash;addEventListener("hashchange",()=>{if(document.body.dataset.page==="configuracoes")sync()});
+const token=localStorage.getItem("caiporah_session");fetch("https://caiporah-social-api.caiporah.workers.dev/api/me",{headers:{Authorization:"Bearer "+token}}).then(r=>r.json()).then(d=>{if(d.user){$("prefDisplayName").value=d.user.display_name||"";$("prefBio").value=d.user.bio||"";try{$("prefGames").value=JSON.parse(d.user.favorite_games||"[]").join(", ")}catch{}}}).catch(()=>{});
+})();
+</script></body></html>
